@@ -31,8 +31,8 @@ export function Home() {
           <a className="mode-card mode-quotidien" href="#quotidien">
             <span className="mode-icon"><MapPin size={30} strokeWidth={2.4} /></span>
             <strong>Le programme au quotidien</strong>
-            <span>Une gare, une cantine, une bibliothèque… Choisis un lieu pour découvrir ce que propose le programme.</span>
-            <span className="mode-cta">Choisir un lieu <ArrowRight size={18} strokeWidth={2.6} /></span>
+            <span>Explore les propositions par lieu, par moment de la journée ou par étape de vie.</span>
+            <span className="mode-cta">Explorer le quotidien <ArrowRight size={18} strokeWidth={2.6} /></span>
           </a>
         </section>
         <a className="explorer-link" href="#explorer">

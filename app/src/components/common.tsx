@@ -23,13 +23,15 @@ export function Sticker({ children, tone = 'red', tilt = -3 }: { children: React
 }
 
 /** Exact measure text with its place in the book and a link to that page: never paraphrased. */
-export function MeasureQuote({ mesure, compact = false }: { mesure: Mesure; compact?: boolean }) {
+export function MeasureQuote({ mesure, compact = false, contexteSource }: { mesure: Mesure; compact?: boolean; contexteSource?: string }) {
   return (
     <figure className={`quote ${compact ? 'quote-compact' : ''}`}>
       <blockquote>{mesure.texte}</blockquote>
       <figcaption>
         <span>{emplacement(mesure)}</span>
-        <a href={mesure.url} target="_blank" rel="noreferrer">{SITE_LABEL} <ExternalLink size={11} /></a>
+        <a href={mesure.url} target="_blank" rel="noreferrer" aria-label={contexteSource ? `${SITE_LABEL} · ${contexteSource}` : undefined}>
+          {SITE_LABEL} <ExternalLink size={11} aria-hidden="true" />
+        </a>
       </figcaption>
     </figure>
   );

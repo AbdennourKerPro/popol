@@ -5,36 +5,33 @@ import { Home } from './screens/Home';
 import { Explorer } from './screens/Explorer';
 import { Mentions } from './screens/Mentions';
 import { Quotidien } from './screens/Quotidien';
-
-type Page = 'jeu' | 'quotidien' | 'militant' | 'mentions' | 'explorer';
-
-const readMode = (): Page | null => {
-  const hash = window.location.hash.slice(1);
-  return hash === 'jeu' || hash === 'quotidien' || hash === 'militant' || hash === 'mentions' || hash === 'explorer' ? hash : null;
-};
+import { lireRoute } from './lib/navigation';
 
 export default function App() {
-  const [mode, setMode] = useState<Page | null>(readMode);
+  const [hash, setHash] = useState(() => window.location.hash);
+  const route = lireRoute(hash);
 
   useEffect(() => {
-    const sync = () => setMode(readMode());
+    const sync = () => setHash(window.location.hash);
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [mode]);
+  }, [route.page]);
 
-  const go = (next: Page | null) => {
-    window.location.hash = next ?? '';
-    setMode(next);
+  const go = (next: string) => {
+    window.location.hash = next;
+    setHash(window.location.hash);
   };
 
-  if (mode === 'jeu') return <Game onHome={() => go(null)} onExplore={() => go('explorer')} />;
-  if (mode === 'quotidien') return <Quotidien onHome={() => go(null)} />;
-  if (mode === 'explorer') return <Explorer onHome={() => go(null)} />;
-  if (mode === 'mentions') return <Mentions onHome={() => go(null)} />;
-  if (mode === 'militant') return <Militant onHome={() => go(null)} onExplore={() => go('explorer')} />;
+  const onHome = () => go('');
+  const onExplore = () => go('explorer');
+  if (route.page === 'jeu') return <Game onHome={onHome} onExplore={onExplore} />;
+  if (route.page === 'quotidien') return <Quotidien axe={route.axe} zone={route.zone} onHome={onHome} />;
+  if (route.page === 'explorer') return <Explorer onHome={onHome} />;
+  if (route.page === 'mentions') return <Mentions onHome={onHome} />;
+  if (route.page === 'militant') return <Militant onHome={onHome} onExplore={onExplore} />;
   return <Home />;
 }

@@ -1,43 +1,396 @@
-.page > .quotidien-main { max-width: 860px; }
 .quotidien-main h1 {
   margin: 8px 0 12px;
   color: var(--frame);
-  font-size: clamp(30px, 5vw, 44px);
+  font-size: clamp(30px, 5vw, 48px);
   font-weight: 900;
   letter-spacing: -1.4px;
+  line-height: 1.1;
 }
-.quotidien-lieux { display: grid; gap: 14px; margin: 24px 0; }
-.quotidien-lieu {
-  border: var(--line);
-  border-radius: 18px;
+
+.quotidien-axes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 24px;
+}
+
+.quotidien-axes a,
+.quotidien-changer-vue,
+.quotidien-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--purple);
+  font-size: .875rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.quotidien-axes a {
+  border: 2px solid var(--frame);
+  border-radius: 100px;
   background: #fff;
+}
+
+.quotidien-axes a[aria-current] {
+  background: var(--purple);
+  color: #fff;
   box-shadow: var(--shadow-sm);
 }
-.quotidien-lieu > summary {
-  padding: 14px;
-  border-radius: 15px;
-  color: var(--frame);
-  cursor: pointer;
+
+.quotidien-axes a:not([aria-current]):hover,
+.quotidien-liste a:hover,
+.quotidien-frise a:hover {
+  background: var(--lilac);
+}
+
+.quotidien-selection,
+.quotidien-detail {
+  min-width: 0;
+}
+
+.quotidien-parcours[data-axe="lieux"][data-zone-active="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.quotidien-parcours[data-zone-active="false"] .quotidien-selection,
+.quotidien-parcours:not([data-axe="lieux"]) .quotidien-detail {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.quotidien-parcours:not([data-axe="lieux"]) .quotidien-detail {
+  margin-top: 18px;
+}
+
+.quotidien-changer-vue,
+.quotidien-retour {
+  padding-inline: 3px;
+  background: transparent;
+}
+
+.quotidien-changer-vue:hover,
+.quotidien-retour:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.quotidien-changer-vue span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.quotidien-selection .quotidien-liste,
+.quotidien-selection .quotidien-texte-carte,
+.quotidien-selection[data-vue="liste"] .quotidien-carte,
+.quotidien-selection[data-vue="liste"] .quotidien-texte-liste {
+  display: none;
+}
+
+.quotidien-selection[data-vue="liste"] .quotidien-liste {
+  display: grid;
+}
+
+.quotidien-selection[data-vue="liste"] .quotidien-texte-carte {
+  display: inline-flex;
+}
+
+.quotidien-carte {
+  position: relative;
+  min-height: 375px;
+  aspect-ratio: 1.46;
+  border: 3px solid var(--frame);
+  border-radius: 24px;
+  background: #e5ecd9;
+  box-shadow: var(--shadow);
+}
+
+.quotidien-paysage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #738f622e 1px, transparent 2px) 0 0 / 14px 14px,
+    linear-gradient(128deg, #e7efd7 33%, #f3ead2 33% 76%, #e7efd7 76%);
+}
+
+.quotidien-voie {
+  position: absolute;
+  top: -5%;
+  left: 7%;
+  width: 15px;
+  height: 115%;
+  transform: rotate(13deg);
+  border-inline: 2px solid #746489;
+  background: repeating-linear-gradient(0deg, #8d789c 0 2px, #ded5e7 2px 9px);
+}
+
+.quotidien-rue {
+  position: absolute;
+  inset: 30% -8% 34% 7%;
+  transform: rotate(-5deg);
+  border-block: 12px solid #fffaf0;
+  border-radius: 38% 0 0 30%;
+}
+
+.quotidien-place {
+  position: absolute;
+  inset: 32% 26% 42% 49%;
+  border: 5px solid #fff8e9;
+  border-radius: 20%;
+  background: repeating-linear-gradient(48deg, #eacda4 0 1px, #f4dfba 1px 8px);
+}
+
+.quotidien-parc {
+  position: absolute;
+  inset: 68% 26% 3% 47%;
+  border-radius: 52% 44% 40% 62%;
+  background: radial-gradient(ellipse, #91ae83 2px, transparent 4px) 0 0 / 14px 16px, #c7d8ab;
+}
+
+.quotidien-champs {
+  position: absolute;
+  inset: 65% 0 0 75%;
+  transform: rotate(-7deg) scale(1.14);
+  border-radius: 28% 0 0 0;
+  background: repeating-linear-gradient(100deg, #bbd09f 0 10px, #d9e3ae 10px 17px, #e8d49f 17px 25px);
+}
+
+.quotidien-reperes {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
-.quotidien-lieu > summary::-webkit-details-marker { display: none; }
-.quotidien-lieu > summary:hover, .quotidien-lieu[open] > summary { background: var(--lilac); }
-.quotidien-lieu-entete {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 12px;
+
+.quotidien-reperes li {
+  position: absolute;
+  width: 23%;
+  transform: translate(-50%, -50%);
+  text-align: center;
 }
-.quotidien-lieu > summary strong { display: block; margin-bottom: 4px; color: var(--purple); }
-.quotidien-icone {
+
+.quotidien-reperes li:focus-within {
+  z-index: 1;
+}
+
+.quotidien-reperes a {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  color: var(--frame);
+  text-decoration: none;
+}
+
+.quotidien-repere-icone {
+  position: relative;
   display: grid;
+  width: clamp(44px, 5.4vw, 70px);
+  aspect-ratio: 1;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  border: var(--line);
+  border-radius: 18px 18px 14px 14px;
+  box-shadow: var(--shadow-sm);
+  background: #e7d7f5;
+}
+
+.quotidien-repere-icone > svg:first-child {
+  width: 55%;
+  height: 55%;
+}
+
+.quotidien-repere-icone[data-teinte="corail"] { background: #ffd6cc; }
+.quotidien-repere-icone[data-teinte="menthe"] { background: #cfe4c5; }
+.quotidien-repere-icone[data-teinte="ocre"] { background: #f9dfa7; }
+
+.quotidien-repere-actif {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  padding: 2px;
+  border: 1px solid var(--cream);
+  border-radius: 50%;
+  background: var(--purple);
+  color: #fff;
+}
+
+.quotidien-repere-nom {
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid var(--frame);
+  border-radius: 8px;
+  background: var(--cream);
+  font-size: clamp(.69rem, 1.16vw, .875rem);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.quotidien-reperes a:hover .quotidien-repere-nom,
+.quotidien-reperes a[aria-current] .quotidien-repere-nom {
+  background: var(--purple);
+  color: #fff;
+}
+
+.quotidien-liste,
+.quotidien-frise {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quotidien-liste a,
+.quotidien-frise a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 54px;
+  padding: 10px 12px;
   border: var(--line);
   border-radius: 12px;
-  background: var(--lilac);
-  color: var(--purple);
+  box-shadow: var(--shadow-sm);
+  background: #fff;
+  color: var(--frame);
+  font-weight: 800;
+  text-decoration: none;
 }
-.quotidien-lieu[open] .quotidien-chevron { transform: rotate(180deg); }
-.quotidien-lieu > .quote { margin: 12px 14px 14px; }
+
+.quotidien-liste a[aria-current],
+.quotidien-frise a[aria-current] {
+  border-color: var(--purple);
+  background: var(--lavender);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.quotidien-liste svg,
+.quotidien-frise svg {
+  flex-shrink: 0;
+}
+
+.quotidien-fiche {
+  padding: clamp(16px, 2.5vw, 26px);
+  border: var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+  background: #fff;
+}
+
+.quotidien-fiche h2 {
+  scroll-margin-top: 16px;
+  color: var(--purple);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.quotidien-fiche h2:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+}
+
+.quotidien-question {
+  margin: 8px 0 20px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.quotidien-fiche h3 {
+  margin-bottom: 10px;
+  font-size: .95rem;
+}
+
+.quotidien-mesures {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quotidien-mesure {
+  min-width: 0;
+  padding: 10px 12px 2px;
+  border: 1px solid var(--lavender);
+  border-radius: 12px;
+}
+
+.quotidien-mesure p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.quotidien-complements {
+  margin-top: 12px;
+}
+
+.quotidien-details-entete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.quotidien-fiche summary {
+  width: fit-content;
+  list-style: none;
+  color: var(--purple);
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 800;
+}
+
+.quotidien-fiche summary::-webkit-details-marker { display: none; }
+.quotidien-fiche summary:hover { text-decoration: underline; }
+.quotidien-fiche details[open] > summary svg { transform: rotate(180deg); }
+.quotidien-complements-fermer,
+.quotidien-complements[open] .quotidien-complements-ouvrir {
+  display: none;
+}
+.quotidien-complements[open] .quotidien-complements-fermer { display: inline; }
+
+.quotidien-mesure .quote {
+  margin: 0 0 8px;
+}
+
+.quotidien-mesure figcaption {
+  flex-wrap: wrap;
+  color: var(--muted);
+}
+
+.quotidien-mesure figcaption a { min-height: 44px; }
+.quotidien-explorer { margin-top: 28px; }
+
+@media (max-width: 800px) {
+  .quotidien-parcours[data-axe="lieux"][data-zone-active="true"] { display: block; }
+  .quotidien-parcours[data-zone-active="true"] .quotidien-selection { display: none; }
+  .quotidien-parcours[data-zone-active="true"] .quotidien-detail { margin-top: 0; }
+  .quotidien-selection:not([data-vue]) .quotidien-liste { display: grid; }
+  .quotidien-selection:not([data-vue]) .quotidien-texte-carte { display: inline-flex; }
+  .quotidien-selection:not([data-vue]) .quotidien-carte,
+  .quotidien-selection:not([data-vue]) .quotidien-texte-liste { display: none; }
+}
+
+@media (max-width: 420px) {
+  .quotidien-repere-icone { border-radius: 12px; }
+  .quotidien-repere-nom { padding-inline: 3px; }
+}
