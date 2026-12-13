@@ -1,4 +1,4 @@
-import { authHeaders } from './invite';
+import { authHeaders, saveSession } from './invite';
 import type { Answer, AnswerBlock, ChatMessage, ChatOptions, Feedback, Source } from './types';
 
 export async function api<T>(path: string, signal?: AbortSignal): Promise<T> {
@@ -8,6 +8,15 @@ export async function api<T>(path: string, signal?: AbortSignal): Promise<T> {
     throw new Error(typeof error.detail === 'string' ? error.detail : 'Le service est momentanément indisponible.');
   }
   return response.json();
+}
+
+/** Identifier + password of an account created by the administrator; keeps the session on success. */
+export async function login(username: string, password: string): Promise<{ label: string }> {
+  const response = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'Connexion impossible pour le moment.');
+  saveSession(body.token);
+  return { label: body.label ?? '' };
 }
 
 /** The provider is saturated: the same question can be asked again after `retryAfter` seconds. */

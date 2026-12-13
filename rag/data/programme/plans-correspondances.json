@@ -1,0 +1,1649 @@
+[
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m02-m001",
+  "texte_plan": "Supprimer les métropoles technocratiques en abrogeant les lois ayant organisé la concentration des pouvoirs locaux, et restituer aux communes leur libre choix d’association",
+  "livre": "p5c03-ss01-m002",
+  "texte_livre": "Supprimer les métropoles technocratiques en abrogeant les lois ayant organisé la concentration des pouvoirs locaux et restituer aux communes leur libre choix d’association"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m02-m002",
+  "texte_plan": "Refuser les fusions forcées de communes",
+  "livre": "p5c03-ss01-m004",
+  "texte_livre": "Refuser les fusions forcées de communes"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m04-m008",
+  "texte_plan": "Refaire l’isolation d’au moins 700 000 logements par an",
+  "livre": "p1c03-ss05-m001",
+  "texte_livre": "Refaire l’isolation d’au moins 700 000 logements par an"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m04-m009",
+  "texte_plan": "Se doter d’un service public ambitieux en charge de la planification, du financement, de l’organisation de la rénovation énergétique pour mettre fin prioritairement aux situations de précarité énergétique",
+  "livre": "p1c03-ss05-m002",
+  "texte_livre": "Se doter d’un service public ambitieux en charge de la planification, du financement, de l’organisation de la rénovation énergétique pour mettre fin prioritairement aux situations de précarité énergétique"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m06-m004",
+  "texte_plan": "Réguler l’installation des médecins et généraliser les guichets uniques pour les démarches d’installation des soignants",
+  "livre": "p4c04-ss04-m011",
+  "texte_livre": "Réguler l’installation des médecins, généraliser les guichets uniques pour les démarches d’installation des soignants"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m002",
+  "texte_plan": "Adopter un plan d’action national de protection de la santé contre les perturbateurs endocriniens poursuivant l’objectif « zéro exposition »",
+  "livre": "p4c04-ss01-m003",
+  "texte_livre": "Adopter un plan d’action national de protection de la santé contre les perturbateurs endocriniens poursuivant l’objectif « zéro exposition »"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m003",
+  "texte_plan": "Appliquer un principe de précaution sanitaire avec une liste d’interdiction des substances dangereuses avérées, suspectées et présumées",
+  "livre": "p4c04-ss01-m004",
+  "texte_livre": "Appliquer un principe de précaution sanitaire, avec une liste d’interdiction des substances dangereuses avérées, suspectées et présumées"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m007",
+  "texte_plan": "Mettre en place un interrogatoire allergique lors des visites de médecine scolaire et de médecine du travail pour prévenir le risque allergique",
+  "livre": "p4c04-ss01-m008",
+  "texte_livre": "Mettre en place un interrogatoire allergique lors des visites de médecine scolaire et de médecine du travail pour prévenir le risque allergique"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m008",
+  "texte_plan": "Créer un fonds d’indemnisation spécifique des victimes, offrant une prise en charge intégrale pour toutes les victimes de maladies liées au chlordécone, qu’elles soient professionnelles ou environnementales",
+  "livre": "p4c04-ss01-m009",
+  "texte_livre": "Créer un fonds d’indemnisation spécifique des victimes, offrant une prise en charge intégrale pour toutes les victimes de maladies liées au chlordécone, qu’elles soient professionnelles ou environnementales"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m009",
+  "texte_plan": "Fixer des taux maximaux de sel, de sucre et d’acides gras saturés dans les aliments transformés et garantir l’application de la loi dans les Outre-mer",
+  "livre": "p4c04-ss03-m003",
+  "texte_livre": "Fixer des taux maximaux de sel, de sucre et d’acides gras saturés dans les aliments transformés et garantir l’application de la loi dans les Outre-mer"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m011",
+  "texte_plan": "Interdire la publicité alimentaire sur tous les supports (radiophonique, audiovisuel et électronique) à destination des enfants et adolescents",
+  "livre": "p4c04-ss03-m005",
+  "texte_livre": "Interdire la publicité alimentaire sur tous les supports (radiophonique, audiovisuel et électronique) à destination des enfants et adolescents"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m012",
+  "texte_plan": "Créer une heure hebdomadaire d’éducation à la nutrition de la maternelle au collège",
+  "livre": "p4c04-ss03-m006",
+  "texte_livre": "Créer une heure hebdomadaire d’éducation à la nutrition de la maternelle au collège"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m013",
+  "texte_plan": "Garantir en permanence l’accès à cinq fruits et légumes de saison à prix bloqués",
+  "livre": "p4c04-ss03-m007",
+  "texte_livre": "Garantir en permanence l’accès à cinq fruits et légumes de saison à prix bloqués"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m014",
+  "texte_plan": "Porter l’alimentation dans la restauration collective et scolaire à 100% biologique et locale, diversifier les sources de protéines en augmentant la part des protéines végétales et garantir l’accès à une option végétarienne quotidienne",
+  "livre": "p4c04-ss03-m008",
+  "texte_livre": "Porter l’alimentation dans la restauration collective et scolaire à 100 % biologique et locale, diversifier les sources de protéines en augmentant la part des protéines végétales et garantir l’accès à une option végétarienne quotidienne"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m015",
+  "texte_plan": "Renforcer la place de l’éducation à la nutrition dans les programmes scolaires",
+  "livre": "p4c04-ss03-m009",
+  "texte_livre": "Renforcer la place de l’éducation à la nutrition dans les programmes scolaires"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m15-m003",
+  "texte_plan": "Affecter les recettes des taxes sur le cannabis à des programmes de lutte contre les addictions, notamment en milieu scolaire, et à une politique de prévention, de réduction des risques et d’aide à la désintoxication",
+  "livre": "p4c04-ss06-m002",
+  "texte_livre": "Affecter les recettes des taxes sur le cannabis à des programmes de lutte contre les addictions, notamment en milieu scolaire, et à une politique de prévention, de réduction des risques et d’aide à la désintoxication"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m17-m004",
+  "texte_plan": "Assurer le contrôle des prix de l’ensemble des produits de santé et communiquer sur leurs coûts réels",
+  "livre": "p4c04-ss02-m011",
+  "texte_livre": "Assurer le contrôle des prix sur l’ensemble des produits de santé et communiquer sur leurs coûts réels"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m17-m007",
+  "texte_plan": "Produire et diffuser massivement les vaccins et traitements passés sous licence d’office",
+  "livre": "p4c04-ss02-m012",
+  "texte_livre": "Produire et diffuser massivement les vaccins et traitements passés sous licence d’office"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m17-m008",
+  "texte_plan": "Financer la recherche et développement publics sur les antibiotiques et l’antibiorésistance pour développer des solutions thérapeutiques",
+  "livre": "p4c04-ss02-m013",
+  "texte_livre": "Financer la recherche et le développement publics sur les antibiotiques et l’antibiorésistance pour développer des solutions thérapeutiques"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m17-m009",
+  "texte_plan": "Développer une production publique de biomédicaments notamment pour les thérapies contre le cancer",
+  "livre": "p4c04-ss02-m014",
+  "texte_livre": "Développer une production publique de biomédicaments, notamment pour les thérapies contre le cancer"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m18-m001",
+  "texte_plan": "Reconnaître les épidémies et pandémies au titre des catastrophes naturelles",
+  "livre": "p4c04-ss02-m001",
+  "texte_livre": "Reconnaître les épidémies et pandémies au titre des catastrophes naturelles"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m18-m002",
+  "texte_plan": "Élaborer un plan d’adaptation aux pandémies et zoonoses basé sur la planification sanitaire",
+  "livre": "p4c04-ss02-m002",
+  "texte_livre": "Élaborer un plan d’adaptation aux pandémies et zoonoses basé sur la planification sanitaire"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m18-m003",
+  "texte_plan": "Réquisitionner les entreprises indispensables à la production de matériel sanitaire (masques, tests, purificateurs) en cas de pandémie",
+  "livre": "p4c04-ss02-m003",
+  "texte_livre": "Réquisitionner les entreprises indispensables à la production de matériel sanitaire (masques, tests, purificateurs) en cas de pandémie"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m18-m004",
+  "texte_plan": "Interdire le dépôt de brevets sur les médicaments et les équipements nécessaires à une réponse sanitaire urgente",
+  "livre": "p4c04-ss02-m004",
+  "texte_livre": "Interdire le dépôt de brevets sur les médicaments et les équipements nécessaires à une réponse sanitaire urgente"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-pauvrete-m01-m007",
+  "texte_plan": "Revaloriser la valeur du point d’indice des fonctionnaires de 10 % et inscrire son dégel dans la loi, compenser intégralement cette augmentation pour les collectivités territoriales",
+  "livre": "p2c02-ss01-m004",
+  "texte_livre": "Revaloriser la valeur du point d’indice des fonctionnaires de 10 %, inscrire son dégel dans la loi et compenser intégralement cette augmentation pour les collectivités territoriales"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-pauvrete-m01-m013",
+  "texte_plan": "Instaurer une première tranche gratuite de consommation d’électricité, de chaleur, d’eau, de gaz",
+  "livre": "p3c01-ss01-m004",
+  "texte_livre": "Instaurer une première tranche gratuite de consommation d’électricité, de chaleur, d’eau, de gaz"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-enfance-m07-m001",
+  "texte_plan": "Garantir la gratuité des crèches publiques",
+  "livre": "p3c03-ss04-m003",
+  "texte_livre": "Garantir la gratuité des crèches publiques"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-mer-m06-m020",
+  "texte_plan": "proposer la construction de la première station sous-marine permanente dérivante, sur le modèle de la Station spatiale internationale",
+  "livre": "p4c05-ss03-m007",
+  "texte_livre": "Proposer la construction de la première station sous-marine permanente dérivante sur le modèle de la station spatiale internationale"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-mer-m14-m007",
+  "texte_plan": "renforcer la maîtrise publique des acteurs stratégiques de l’éolien maritime, si nécessaire par des nationalisations, par exemple des activités de GE Vernova (ex-Alstom)",
+  "livre": "p4c05-ss02-m003",
+  "texte_livre": "Renforcer la maîtrise publique des acteurs stratégiques de l’éolien maritime, si nécessaire par des nationalisations, par exemple des activités de GE Vernova (ex-Alstom)"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-feminisme-m04-m004",
+  "texte_plan": "Soutenir les permanences associatives et les dispositifs itinérants d’aide aux femmes victimes de violences là où l’offre d’accompagnement est insuffisante, notamment en zones rurales et dans les quartiers populaires",
+  "livre": "p3c03-ss02-m009",
+  "texte_livre": "Soutenir les permanences associatives et les dispositifs itinérants d’aide aux femmes victimes de violences, là où l’offre d’accompagnement est insuffisante, notamment en zones rurales et dans les quartiers populaires"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-feminisme-m04-m005",
+  "texte_plan": "Rembourser les tests de soumission chimique sur l’ensemble du territoire",
+  "livre": "p3c03-ss02-m010",
+  "texte_livre": "Rembourser les tests de soumission chimique sur l’ensemble du territoire"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-feminisme-m06-m008",
+  "texte_plan": "Instaurer un quota maximal de contrats précaires dans les entreprises : 10 % pour les petites et moyennes entreprises (PME), 5 % pour les grandes entreprises",
+  "livre": "p3c01-ss03-m001",
+  "texte_livre": "Instaurer un quota maximal de contrats précaires dans les entreprises : 10 % pour les petites et moyennes entreprises (PME), 5 % pour les grandes entreprises"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-feminisme-m07-m009",
+  "texte_plan": "Assurer la gratuité des protections périodiques pour toutes et tous, quel que soit l’âge",
+  "livre": "p3c01-ss01-m010",
+  "texte_livre": "Assurer la gratuité des protections périodiques pour toutes et tous, quel que soit l’âge"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-handicap-m02-m004",
+  "texte_plan": "Assurer la prise en charge par la Sécurité sociale de l’ensemble des dispositifs médicaux nécessaires à la vie quotidienne",
+  "livre": "p3c02-ss05-m016",
+  "texte_livre": "Assurer la prise en charge par la Sécurité sociale de l’ensemble des dispositifs médicaux nécessaires à la vie quotidienne"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-handicap-m05-m005",
+  "texte_plan": "Développer en nombre suffisant les supports pédagogiques adaptés aux particularités de ces enfants (enseignement bilingue langue des signes française (LSF), apprentissage du braille, communication alternative et augmentée, etc.)",
+  "livre": "p3c02-ss05-m009",
+  "texte_livre": "Développer, en nombre suffisant, les supports pédagogiques adaptés aux particularités de ces enfants (enseignement bilingue langue des signes française (LSF), apprentissage du braille, communication alternative et augmentée, etc.)"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-eau-m08-m001",
+  "texte_plan": "Multiplier au moins par trois les effectifs de la police de l’eau et des inspecteurs de l’environnement, étendre leurs missions au contrôle de tout le cycle et garantir leur autonomie face aux préfets et au ministère de l’agriculture",
+  "livre": "p4c01-ss02-m004",
+  "texte_livre": "Multiplier au moins par trois les effectifs de la police de l’eau et des inspecteurs de l’environnement, étendre leurs missions au contrôle de tout le cycle et garantir leur autonomie face aux préfets et au ministère de l’Agriculture"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-conditionanimale-m06-m004",
+  "texte_plan": "Remplacer les zoos fermés où les animaux sont en captivité par des sanctuaires, lieux de découverte, de préservation d’espèces menacées et de recherche",
+  "livre": "p1c03-ss06-m010",
+  "texte_livre": "Remplacer les zoos fermés où les animaux sont en captivité par des sanctuaires, lieux de découverte, de préservation d’espèces menacées et de recherche"
+ },
+ {
+  "score": 1.0,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m11-m020",
+  "texte_plan": "Mettre en place un plan de lutte contre les marées de sargasses dans les Antilles et contribuer à élaborer un plan d’action international pour lutter contre le problème à la source",
+  "livre": "p4c05-ss01-m010",
+  "texte_livre": "Mettre en place un plan de lutte contre les marées de sargasses dans les Antilles et contribuer à élaborer un plan d’action international pour lutter contre le problème à la source"
+ },
+ {
+  "score": 0.997,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m08-m002",
+  "texte_plan": "Augmenter le nombre de places en faculté de médecine et créer des écoles normales de la santé et du social dans les collectivités afin de former davantage de professionnel·les de santé et du médico-social",
+  "livre": "p4c04-ss04-m013",
+  "texte_livre": "Augmenter le nombre de places en faculté de médecine et créer des écoles normales de la santé et du social dans les collectivités afin de former davantage de professionnels de santé et du médico-social"
+ },
+ {
+  "score": 0.996,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-laicite-m04-m001",
+  "texte_plan": "Renforcer le contrôle et le pilotage public des établissements privés sous contrat en refusant tout intermédiaire dans le dialogue entre ces derniers et l’État",
+  "livre": "p4c02-ss02-m023",
+  "texte_livre": "Renforcer le contrôle et le pilotage publics des établissements privés sous contrat en refusant tout intermédiaire dans le dialogue entre ces derniers et l’État"
+ },
+ {
+  "score": 0.992,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m03-m003",
+  "texte_plan": "Augmenter l’enveloppe budgétaire des communes rurales par la création d’un fonds de soutien communal notamment pour recruter et revaloriser les agent·es",
+  "livre": "p5c03-ss01-m005",
+  "texte_livre": "Augmenter l’enveloppe budgétaire des communes rurales par la création d’un fonds de soutien communal, notamment pour recruter et revaloriser les agents"
+ },
+ {
+  "score": 0.987,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-conditionanimale-m11-m007",
+  "texte_plan": "Interdire les dépôts de brevets sur des organismes vivants pour empêcher l’appropriation d’espèces animales ou végétales par des entreprises privées",
+  "livre": "p4c01-ss04-m001",
+  "texte_livre": "Interdire les dépôts de brevets sur des organismes vivants pour empêcher l’appropriation d’espèces animales et végétales par des entreprises privées"
+ },
+ {
+  "score": 0.987,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m08-m008",
+  "texte_plan": "Instaurer le 4 février comme jour férié national en mémoire des victimes de l’esclavage et de leurs luttes, s’ajoutant au jour de commémoration spécifique à chaque territoire dit d’Outre-mer",
+  "livre": "p3c04-ss03-m001",
+  "texte_livre": "Instaurer le 4 février comme jour férié national en mémoire des victimes de l’esclavage et de leurs luttes s’ajoutant au jour de commémoration spécifique à chaque territoire d’Outre-mer"
+ },
+ {
+  "score": 0.986,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-esr-m19-m002",
+  "texte_plan": "Rétablir l’encadrement public de la création de Centres de formation des apprenti·es (CFA)",
+  "livre": "p4c02-ss04-m004",
+  "texte_livre": "Rétablir l’encadrement public de la création de centres de formation des apprentis (CFA)"
+ },
+ {
+  "score": 0.986,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-mer-m06-m003",
+  "texte_plan": "lancer un programme international de dépollution des mers et de l’Océan (récupération des déchets plastiques, équipement des littoraux en stations d’épuration, etc.), en commençant par la Méditerranée et les Outre-mer français",
+  "livre": "p4c05-ss01-m003",
+  "texte_livre": "Lancer un programme international de dépollution des mers et de l’Océan (récupération des déchets plastiques, équipements des littoraux en stations d’épuration, etc.) en commençant par la mer Méditerranée et les Outre-mer français"
+ },
+ {
+  "score": 0.984,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-mer-m06-m015",
+  "texte_plan": "lutter contre l’acidification des Océans et la multiplication des « zones mortes » dépourvues d’oxygène en commençant par une alliance pour la sauvegarde de la Méditerranée",
+  "livre": "p4c05-ss01-m013",
+  "texte_livre": "Lutter contre l’acidification des océans et la multiplication des « zones mortes » dépourvues d’oxygène en commençant par une alliance pour la sauvegarde de la mer Méditerranée"
+ },
+ {
+  "score": 0.983,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m03-m001",
+  "texte_plan": "Rééquilibrer la dotation globale de fonctionnement (DGF) versée aux communes pour lutter contre les inégalités territoriales et l’indexer sur l’inflation",
+  "livre": "p5c03-ss01-m003",
+  "texte_livre": "Rééquilibrer la dotation globale de fonctionnement versée aux communes pour lutter contre les inégalités territoriales et l’indexer sur l’inflation"
+ },
+ {
+  "score": 0.983,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m01-m008",
+  "texte_plan": "Créant une garantie d’autonomie qui permettra que nul ne soit privé de sa dignité pour vivre : le revenu mensuel de chaque personne atteindra le seuil de pauvreté (1 337 euros pour une personne seule)",
+  "livre": "p3c01-ss01-m001",
+  "texte_livre": "Créer une garantie d’autonomie, qui permettra que nul ne soit privé de sa dignité pour vivre : le revenu mensuel de chaque personne atteindra le seuil de pauvreté (1 337 euros pour une personne seule)"
+ },
+ {
+  "score": 0.982,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m04-m005",
+  "texte_plan": "Mettant en place un plan de protection généralisée du foncier agricole, forestier et naturel en vue de mettre en œuvre le zéro artificialisation nette (ZAN) des sols en Hexagone",
+  "livre": "p1c03-ss08-m006",
+  "texte_livre": "Mettre en place un plan de protection généralisée du foncier agricole, forestier et naturel en vue de mettre en œuvre le « zéro artificialisation nette » (ZAN) des sols dans l’Hexagone"
+ },
+ {
+  "score": 0.981,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-enfance-m06-m003",
+  "texte_plan": "Remplaçant le congé paternité et le congé maternité actuels par un congé d’accueil de l’enfant, identique et obligatoire pour les deux parents, d’une durée de 20 semaines par parent",
+  "livre": "p3c03-ss01-m006",
+  "texte_livre": "Remplacer le congé paternité et le congé maternité actuels par un congé d’accueil de l’enfant, identique et obligatoire pour les deux parents, d’une durée de 20 semaines par parent"
+ },
+ {
+  "score": 0.979,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m01-m002",
+  "texte_plan": "Mettant en place un encadrement des prix et des marges sur les produits de première nécessité pour lutter contre la vie chère, les monopoles et les oligopoles privés",
+  "livre": "p5c03-ss05-m002",
+  "texte_livre": "Mettre en place un encadrement des prix et des marges sur les produits de première nécessité pour lutter contre la vie chère, les monopoles et les oligopoles privés"
+ },
+ {
+  "score": 0.977,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m05-m001",
+  "texte_plan": "Adoptant la régie comme mode de gestion de l’eau et de l’assainissement, et en prévoyant des sanctions conséquentes lorsque les délégataires, concessionnaires et fermiers ne remplissent pas leurs obligations contractuelles, notamment en matière d’entretien des réseaux",
+  "livre": "p1c03-ss02-m004",
+  "texte_livre": "Adopter la régie comme mode de gestion de l’eau et de l’assainissement tout en prévoyant des sanctions conséquentes lorsque les délégataires, concessionnaires et fermiers ne remplissent pas leurs obligations contractuelles, notamment en matière d’entretien des réseaux"
+ },
+ {
+  "score": 0.973,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m18-m009",
+  "texte_plan": "Augmentant le niveau de protection des aires marines protégées (AMP) et en créer de nouvelles, notamment en haute mer",
+  "livre": "p4c05-ss01-m004",
+  "texte_livre": "Augmenter le niveau de protection des aires marines protégées (AMP) et en créer de nouvelles, notamment en haute mer"
+ },
+ {
+  "score": 0.971,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-enfance-m08-m003",
+  "texte_plan": "Combattant les logiques no kids qui discriminent les enfants dans l’espace public, les transports, les lieux de vacances",
+  "livre": "p3c02-ss02-m005",
+  "texte_livre": "Combattre les logiques « no kids », qui discriminent les enfants dans l’espace public, les transports, les lieux de vacances"
+ },
+ {
+  "score": 0.97,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m006",
+  "texte_plan": "Former massivement les professionnel·les de santé pour renforcer le dépistage et la prévention des maladies écologiques, et la prise en charge des plus vulnérables",
+  "livre": "p4c04-ss01-m007",
+  "texte_livre": "Former massivement les professionnels de santé pour renforcer le dépistage et la prévention des maladies écologiques ainsi que la prise en charge des plus vulnérables"
+ },
+ {
+  "score": 0.966,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-mer-m06-m006",
+  "texte_plan": "interdire les prélèvements massifs de sable marin destinés à la construction et lutter contre l’extraction illicite à l’échelle nationale et internationale",
+  "livre": "p4c05-ss01-m012",
+  "texte_livre": "Interdire les prélèvements massifs de sable marin pour le secteur de la construction et lutter contre son extraction illicite à l’échelle nationale et internationale"
+ },
+ {
+  "score": 0.965,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m17-m002",
+  "texte_plan": "Garantir l’approvisionnement d’une réserve stratégique des médicaments dits « essentiels »",
+  "livre": "p4c04-ss02-m008",
+  "texte_livre": "Garantir l’approvisionnement d’une réserve stratégique de médicaments essentiels"
+ },
+ {
+  "score": 0.964,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-feminisme-m08-m010",
+  "texte_plan": "Étendre la solidarité aux liens extra-familiaux et amicaux en accordant aux salarié·es le droit à un congé de proche aidant et à un congé parental pour soutenir un·e ami·e",
+  "livre": "p3c02-ss07-m006",
+  "texte_livre": "Étendre la solidarité aux liens extra-familiaux et amicaux en accordant aux salariés le droit à un congé de proche aidant et à un congé parentalité pour soutenir un ami"
+ },
+ {
+  "score": 0.963,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m05-m003",
+  "texte_plan": "Garantissant que ni la dette existante ni les investissements à venir des opérateurs de l’eau ne seront répercutés sur la facture des usager·es",
+  "livre": "p1c03-ss02-m007",
+  "texte_livre": "Garantir que ni la dette existante, ni les investissements à venir des opérateurs de l’eau, ne seront répercutés sur la facture des usagers"
+ },
+ {
+  "score": 0.961,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m07-m015",
+  "texte_plan": "Sauverons les trésors de biodiversité des dits Outre-mer en renforçant les moyens d’étude et de protection des espèces animales et végétales",
+  "livre": "p1c01-ss02-m005",
+  "texte_livre": "Sauver les trésors de biodiversité des Outre-mer en renforçant les moyens d’étude et de protection des espèces animales et végétales"
+ },
+ {
+  "score": 0.96,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m15-m007",
+  "texte_plan": "Éradiquer l’épidémie de VIH en France par un grand plan national de prévention, dépistage, traitement, de lutte contre la désinformation et la discrimination des personnes séropositives, et renforcer la contribution française au Fonds Mondial",
+  "livre": "p4c04-ss02-m005",
+  "texte_livre": "Éradiquer l’épidémie de VIH en France par un grand plan national de prévention, de dépistage, de traitement ainsi que de lutte contre la désinformation et la discrimination des personnes séropositives, tout en renforçant la contribution française au Fonds mondial"
+ },
+ {
+  "score": 0.96,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m05-m002",
+  "texte_plan": "Annulant la dette citoyenne résultant des problèmes de facturation des anciens opérateurs ou d’impayés pour service non rendu, et en cessant le recouvrement forcé de celle-ci",
+  "livre": "p1c03-ss02-m006",
+  "texte_livre": "Annuler la dette citoyenne résultant du problème de facturation des anciens opérateurs et/ou d’impayés pour service non rendu et cesser le recouvrement forcé de celle-ci"
+ },
+ {
+  "score": 0.957,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m06-m012",
+  "texte_plan": "Rétablissant l’encadrement public de la création de centres de formation des apprentis (CFA)",
+  "livre": "p4c02-ss04-m004",
+  "texte_livre": "Rétablir l’encadrement public de la création de centres de formation des apprentis (CFA)"
+ },
+ {
+  "score": 0.954,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m07-m011",
+  "texte_plan": "Généraliser et faciliter les prélèvements et analyses des sols des « jardins créoles » des particuliers (particulièrement en Martinique et en Guadeloupe) afin d’encourager les pratiques agroécologiques déjà à l’œuvre",
+  "livre": "p1c01-ss02-m009",
+  "texte_livre": "Généraliser et faciliter les prélèvements et analyses des sols des « jardins créoles » des particuliers (notamment en Martinique et Guadeloupe) afin d’encourager les pratiques agroécologiques déjà à l’œuvre"
+ },
+ {
+  "score": 0.953,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m04-m003",
+  "texte_plan": "Nous aiderons les victimes des pollutions et les lanceurs d’alerte sur la base d’un fonds abondé par les consommations polluantes",
+  "livre": "p4c01-ss01-m001",
+  "texte_livre": "Aider les victimes des pollutions et les lanceurs d’alerte grâce à un fonds abondé par les consommations polluantes"
+ },
+ {
+  "score": 0.951,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m10-m004",
+  "texte_plan": "Doubler le budget du programme national de recherche environnement – santé – travail et publier ses enquêtes",
+  "livre": "p4c04-ss01-m005",
+  "texte_livre": "Doubler le budget du programme national de recherche « environnement – santé – travail » et publier le résultat de ses enquêtes"
+ },
+ {
+  "score": 0.943,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m03-m009",
+  "texte_plan": "Imposer la parité dans les exécutifs municipaux et communautaires, maire et premier·ère adjoint·e, présidence et vice-présidences, sans exception",
+  "livre": "p5c03-ss01-m008",
+  "texte_livre": "Imposer la parité dans les exécutifs municipaux et communautaires : binôme maire-premier adjoint, présidences et vice-présidences, sans exception"
+ },
+ {
+  "score": 0.937,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-feminisme-m08-m009",
+  "texte_plan": "Créer un statut « famille monoparentale » sur le modèle du statut « famille nombreuse » ouvrant le droit à des réductions de tarifs et un accès privilégié aux transports et aux services publics",
+  "livre": "p3c02-ss07-m002",
+  "texte_livre": "Créer un statut « famille monoparentale » sur le modèle du statut « famille nombreuse » ouvrant le droit à des réductions de tarifs dans les transports et les services publics"
+ },
+ {
+  "score": 0.935,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-sante-m10-m010",
+  "texte_plan": "Rendre le Nutri-Score (étiquetage nutritionnel) obligatoire pour enfin mettre fin à la désinformation de la grande distribution",
+  "livre": "p4c04-ss03-m004",
+  "texte_livre": "Rendre le Nutri-Score (étiquetage nutritionnel) obligatoire pour en finir avec la désinformation de la grande distribution"
+ },
+ {
+  "score": 0.935,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-outremer-m06-m003",
+  "texte_plan": "Appliquant une préférence commerciale pour les produits ultramarins vers l’Hexagone et l’Europe, et en nouant des partenariats commerciaux équilibrés avec les voisins régionaux",
+  "livre": "p1c01-ss02-m003",
+  "texte_livre": "Appliquer une préférence commerciale pour les produits ultramarins vers l’Hexagone et nouer des partenariats commerciaux équilibrés avec les voisins régionaux"
+ },
+ {
+  "score": 0.924,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m01-m009",
+  "texte_plan": "Revalorisant le point d’indice des fonctionnaires de 10 %, en inscrivant son dégel dans la loi et en compensant intégralement cette augmentation pour les collectivités territoriales",
+  "livre": "p2c02-ss01-m004",
+  "texte_livre": "Revaloriser la valeur du point d’indice des fonctionnaires de 10 %, inscrire son dégel dans la loi et compenser intégralement cette augmentation pour les collectivités territoriales"
+ },
+ {
+  "score": 0.922,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-handicap-m04-m005",
+  "texte_plan": "Affirmer l’objectif zéro obstacle : tolérance zéro contre les entraves, c’est-à-dire les obstacles au déplacement ou à la vie quotidienne, permettre aux préfet·es de se substituer aux maires pour imposer les travaux et fermer les bâtiments privés ne respectant pas la loi, et imposer un plan de mise en accessibilité des transports",
+  "livre": "p3c02-ss05-m015",
+  "texte_livre": "Objectif « zéro obstacle » : tolérance zéro contre les entraves, c’est-à-dire les obstacles au déplacement ou à la vie quotidienne, permettre aux préfets de se substituer aux maires pour imposer les travaux dans des bâtiments privés et les fermer en cas de non-respect de la loi, imposer un plan de mise en accessibilité des transports"
+ },
+ {
+  "score": 0.921,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m15-m002",
+  "texte_plan": "Légaliser et encadrer par un monopole d’État la consommation, la production et la vente de cannabis à des fins récréatives dans des conditions permettant de lutter contre l’addiction",
+  "livre": "p4c04-ss06-m001",
+  "texte_livre": "Légaliser et encadrer par un monopole d’État la consommation, la production et la vente de cannabis à des fins médicales et récréatives dans des conditions permettant de lutter publiquement contre l’addiction"
+ },
+ {
+  "score": 0.919,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-sante-m04-m001",
+  "texte_plan": "Nous interdirons d’urgence les additifs dangereux pour la santé en limitant la liste à ceux autorisés dans l’agriculture biologique",
+  "livre": "p4c04-ss03-m002",
+  "texte_livre": "Interdire d’urgence les additifs dangereux pour la santé en limitant la liste aux composants autorisés dans l’agriculture biologique"
+ },
+ {
+  "score": 0.914,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-conditionanimale-m01-m004",
+  "texte_plan": "Instaurerons un moratoire sur les élevages de saumons et interdirons les élevages de céphalopodes avant qu’ils ne se développent en France",
+  "livre": "p1c03-ss06-m011",
+  "texte_livre": "Instaurer un moratoire sur les élevages de saumons et interdire préventivement les élevages de céphalopodes avant qu’ils ne se développent en France"
+ },
+ {
+  "score": 0.912,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-enfance-m02-m004",
+  "texte_plan": "L’élargissement du contrôle des antécédents par l’attestation d’honorabilité à toutes les personnes travaillant dans les établissements scolaires",
+  "livre": "p3c02-ss02-m016",
+  "texte_livre": "Étendre le contrôle des antécédents, au moyen d’une attestation d’honorabilité, à toutes les personnes travaillant dans les établissements scolaires"
+ },
+ {
+  "score": 0.911,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-feminisme-m02-m003",
+  "texte_plan": "Mettre fin au harcèlement sexiste et aux agressions sexuelles dans l’espace public en agissant en particulier sur la prévention et en promouvant un urbanisme féministe (éclairage public par exemple)",
+  "livre": "p3c03-ss02-m003",
+  "texte_livre": "Mettre fin au harcèlement sexiste et aux agressions sexuelles dans l’espace public en agissant, en particulier, sur la prévention et en promouvant un urbanisme féministe"
+ },
+ {
+  "score": 0.906,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m05-m004",
+  "texte_plan": "Déclenchant, en cas de pénurie, un plan de distribution de bouteilles d’eau (plan ORSEC-eau) et en plafonnant leur prix dans tous les endroits où le service public de l’eau potable et de l’assainissement est défaillant",
+  "livre": "p1c03-ss02-m005",
+  "texte_livre": "En cas de pénurie, déclencher un plan visant à la distribution de bouteilles d’eau (plan ORSEC-eau), en plafonnant leur prix, dans tous les endroits où le service public de l’eau potable et de l’assainissement est défaillant"
+ },
+ {
+  "score": 0.906,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-outremer-m07-m002",
+  "texte_plan": "Engageant un plan spécifique de développement des transports collectifs dans les territoires dits d’Outre-mer, sur le modèle du projet de tram-train à La Réunion",
+  "livre": "p1c01-ss02-m010",
+  "texte_livre": "Engager un plan spécifique de développement des transports collectifs en Outre-mer sur le modèle du projet de tram-train à La Réunion"
+ },
+ {
+  "score": 0.905,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-ruralite-m08-m012",
+  "texte_plan": "Garantir le maintien de l’accès aux guichets et à des formulaires papier en parallèle de la dématérialisation des services publics",
+  "livre": "p4c07-ss01-m005",
+  "texte_livre": "Garantir le maintien de l’accès à des guichets physiques et à des formulaires papier malgré la dématérialisation des services publics"
+ },
+ {
+  "score": 0.904,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-ruralite-m04-m010",
+  "texte_plan": "Remplacer progressivement tous les chauffages au fioul et au gaz fossile par des systèmes n’émettant pas de gaz à effet de serre comme des pompes à chaleur et la géothermie",
+  "livre": "p1c03-ss05-m005",
+  "texte_livre": "Remplacer progressivement tous les chauffages au fioul et au gaz fossile par des systèmes n’émettant pas de GES comme des pompes à chaleur"
+ },
+ {
+  "score": 0.903,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-outremer-m01-m011",
+  "texte_plan": "Étendant la prime de vie chère aux bénéficiaires des minima sociaux (dont l’allocation de solidarité aux personnes âgées), ainsi qu’aux personnes dont les revenus se situent en dessous du seuil de pauvreté",
+  "livre": "p5c03-ss05-m003",
+  "texte_livre": "Étendre la prime de vie chère aux bénéficiaires des minima sociaux et de l’allocation de solidarité aux personnes âgées, ainsi qu’aux personnes dont les revenus sont inférieurs au seuil de pauvreté"
+ },
+ {
+  "score": 0.902,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-mer-m20-m003",
+  "texte_plan": "réformer progressivement le système de taxation, y compris la taxe au tonnage, pour mettre fin aux abus et privilégier le pavillon français et l’investissement écologique",
+  "livre": "p4c05-ss02-m007",
+  "texte_livre": "Réformer le système de taxation des armateurs, y compris la taxe au tonnage, pour mettre fin aux abus ; privilégier le pavillon français et l’investissement écologique"
+ },
+ {
+  "score": 0.901,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-ruralite-m05-m009",
+  "texte_plan": "Mettre en place un plan national d’urgence pour la construction et la rénovation des équipements sportifs, notamment des équipements publics de proximité favorables aux pratiques libres (piscines, salles d’escalade, salles de remise en forme, pistes de skate, etc.) et développer les transports pour y accéder",
+  "livre": "p4c03-ss02-m008",
+  "texte_livre": "Mettre en place un plan national d’urgence pour la construction et la rénovation des équipements sportifs, notamment des équipements publics de proximité dédiés aux pratiques libres (piscines, salles d’escalade, salles de remise en forme, pistes de skate, etc.)"
+ },
+ {
+  "score": 0.891,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-ruralite-m09-m005",
+  "texte_plan": "Mettra en place une garantie d’emploi : tout·e chômeur·se de longue durée pourra se voir proposer d’être embauché·e au moins au SMIC – revalorisé – dans un secteur utile",
+  "livre": "p3c01-ss02-m001",
+  "texte_livre": "Créer une garantie d’emploi : tout chômeur de longue durée pourra se voir proposer d’être embauché au moins au SMIC revalorisé dans un secteur d’urgence"
+ },
+ {
+  "score": 0.886,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-outremer-m01-m005",
+  "texte_plan": "Renforçant le bouclier qualité-prix pour les dits Outre-mer",
+  "livre": "p2c02-ss01-m002",
+  "texte_livre": "Renforcer le bouclier qualité-prix dans les Outre-mer"
+ },
+ {
+  "score": 0.884,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-feminisme-m03-m001",
+  "texte_plan": "Intégrer la prévention et la lutte contre les violences sexistes et sexuelles et les discours masculinistes dans l’ensemble des politiques publiques du numérique, notamment lors des séances d’éducation à l’école",
+  "livre": "p3c03-ss02-m007",
+  "texte_livre": "Intégrer la prévention et la lutte contre les discours masculinistes à l’ensemble des politiques publiques du numérique, notamment aux séances d’éducation à l’école"
+ },
+ {
+  "score": 0.883,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-pauvrete-m01-m006",
+  "texte_plan": "Augmenter le SMIC à 1 700 euros net mensuel et les minima sociaux",
+  "livre": "p2c02-ss01-m003",
+  "texte_livre": "Augmenter immédiatement le SMIC à 1 700 euros net mensuel et les minima sociaux"
+ },
+ {
+  "score": 0.882,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-sante-m10-m005",
+  "texte_plan": "Augmenter les moyens de l’Institut national du cancer pour améliorer la connaissance sur l’épidémie de cancer via le déploiement effectif du registre national des cancers et décliner dans chaque écorégion ce registre",
+  "livre": "p4c04-ss01-m006",
+  "texte_livre": "Augmenter les moyens de l’Institut national du cancer pour améliorer la connaissance sur l’épidémie de cancer via le déploiement effectif du registre national des cancers"
+ },
+ {
+  "score": 0.88,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-sante-m10-m001",
+  "texte_plan": "Adopter un plan national d’éradication des maladies chroniques liées à l’exposition aux pollutions (pesticides, radioactivité, amiante, produits chimiques, etc.) à partir des plans écorégionaux",
+  "livre": "p4c04-ss01-m002",
+  "texte_livre": "Adopter un plan d’éradication des maladies chroniques liées à l’exposition aux pollutions (pesticides, radioactivité, amiante, produits chimiques, etc.)"
+ },
+ {
+  "score": 0.876,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-laicite-m04-m002",
+  "texte_plan": "Abolir les privilèges de l’enseignement privé en interdisant les subventions facultatives à l’investissement des collectivités et en abrogeant la loi Carle",
+  "livre": "p4c02-ss02-m024",
+  "texte_livre": "Abolir les privilèges de l’enseignement privé en interdisant les subventions d’investissement facultatives des collectivités et en abrogeant la loi dite « Carle »"
+ },
+ {
+  "score": 0.875,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-enfance-m07-m002",
+  "texte_plan": "Planifier l’ouverture progressive de 500 000 places pour l’accueil des jeunes enfants (crèches publiques, associatives, assistantes maternelles, jardins d’enfants) en tenant compte des réalités des enfants et des familles",
+  "livre": "p3c03-ss04-m002",
+  "texte_livre": "Planifier l’ouverture progressive de 500 000 places pour l’accueil des jeunes enfants (crèches publiques, associatives, assistantes maternelles, jardins d’enfants)"
+ },
+ {
+  "score": 0.874,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-ruralite-m04-m003",
+  "texte_plan": "Renforçant les moyens humains et financiers de l’ingénierie publique pour appuyer les collectivités dans une planification écologique régénérative (restauration des trames vertes et bleues, et développement des énergies renouvelables)",
+  "livre": "p5c03-ss02-m009",
+  "texte_livre": "Renforcer les moyens humains et financiers de l’ingénierie des territoires pour appuyer les collectivités dans le déploiement d’une planification écologique régénérative (restauration des trames vertes et bleues ainsi que des énergies renouvelables)"
+ },
+ {
+  "score": 0.874,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-feminisme-m06-m005",
+  "texte_plan": "Encadrer le temps partiel contraint qui touche à 80 % des femmes",
+  "livre": "p3c03-ss01-m001",
+  "texte_livre": "Lutter contre le temps partiel contraint qui touche à 80 % des femmes"
+ },
+ {
+  "score": 0.869,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-outremer-m01-m006",
+  "texte_plan": "Contrôlant (et bloquant si nécessaire) le prix des billets d’avion entre les dits Outre-mer et l’Hexagone et en lançant un audit relatif à la situation oligopolistique du secteur aérien",
+  "livre": "p5c03-ss05-m009",
+  "texte_livre": "Contrôler le prix des billets d’avion entre les Outre-mer et l’Hexagone, lancer un audit relatif à la situation oligopolistique du secteur aérien"
+ },
+ {
+  "score": 0.867,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-pauvrete-m04-m003",
+  "texte_plan": "Réduire le prix des billets de train en mettant fin notamment à la gestion algorithmique des prix",
+  "livre": "p1c03-ss03-m005",
+  "texte_livre": "Réduire le prix des billets de train, notamment en mettant fin à la gestion algorithmique des prix"
+ },
+ {
+  "score": 0.863,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-handicap-m04-m001",
+  "texte_plan": "Revenir sur la loi ELAN d’Emmanuel Macron pour imposer 100 % de logements accessibles dans les constructions neuves (comme le prévoit la loi de 2005) et faire participer l’État aux financements des travaux d’adaptation des logements anciens",
+  "livre": "p3c02-ss05-m003",
+  "texte_livre": "Revenir sur la loi portant évolution du logement, de l’aménagement et du numérique (dite loi « ELAN ») d’Emmanuel Macron pour imposer 100 % de logements accessibles dans les constructions neuves (comme le prévoit la loi de 2005) et faire participer l’État aux financements des travaux d’adaptation des logements anciens"
+ },
+ {
+  "score": 0.861,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-esr-m02-m006",
+  "texte_plan": "Relancer la construction de logements pour les étudiant·es et jeunes travailleur·ses à hauteur de 30 000 par an et favoriser la rénovation de l’existant",
+  "livre": "p3c02-ss03-m004",
+  "texte_livre": "Relancer la construction de logements sociaux pour les étudiants et jeunes travailleurs, favoriser la rénovation de l’existant"
+ },
+ {
+  "score": 0.86,
+  "relation": "equivalente",
+  "version_retenue": "livre",
+  "plan": "pl-feminisme-m09-m004",
+  "texte_plan": "Assurer un vrai développement du sport féminin pour lutter contre les inégalités d’accès à la pratique sportive, aux postes d’encadrement et dans la retransmission télévisuelle des grands événements sportifs",
+  "livre": "p4c03-ss02-m005",
+  "texte_livre": "Assurer un vrai développement du sport féminin pour lutter contre les inégalités d’accès à la pratique sportive et aux postes d’encadrement, instaurer la parité dans la retransmission télévisuelle des grands événements sportifs et étendre leur diffusion sur des chaînes publiques"
+ },
+ {
+  "score": 0.856,
+  "relation": "equivalente",
+  "version_retenue": "plan",
+  "plan": "pl-outremer-m06-m002",
+  "texte_plan": "Instaurant un bouclier douanier via une taxe kilométrique en faveur des productions locales à faible empreinte écologique",
+  "livre": "p1c01-ss02-m002",
+  "texte_livre": "Instaurer un bouclier douanier en faveur des productions locales à faible empreinte écologique"
+ },
+ {
+  "score": 0.843,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m04-m004",
+  "texte_plan": "Adaptant les zones habitées au changement climatique notamment en désimperméabilisant les sols et en créant des îlots et corridors de fraîcheur",
+  "livre": "p5c03-ss02-m008",
+  "texte_livre": "Adapter les zones habitées et cultivées au changement climatique : désimperméabiliser les sols, créer des îlots et des corridors de fraîcheur"
+ },
+ {
+  "score": 0.843,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m01-m004",
+  "texte_plan": "mettrons en place un plan de lutte contre les marées de sargasses dans les Antilles et agirons au niveau international pour lutter contre le problème à la source",
+  "livre": "p4c05-ss01-m010",
+  "texte_livre": "Mettre en place un plan de lutte contre les marées de sargasses dans les Antilles et contribuer à élaborer un plan d’action international pour lutter contre le problème à la source"
+ },
+ {
+  "score": 0.838,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m04-m002",
+  "texte_plan": "Mettant en place des défenseurs de la nature, chargés de la protection de l’eau, l’air, la forêt, la végétalisation et la perméabilité des sols",
+  "livre": "p5c03-ss02-m005",
+  "texte_livre": "Mettre en place des Défenseurs de la nature, chargés de l’eau, de l’air, de la forêt, de la végétalisation et de la perméabilité des sols au niveau communal"
+ },
+ {
+  "score": 0.837,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-esr-m02-m004",
+  "texte_plan": "Instaurer réellement le repas à un euro dans les CROUS pour tous les étudiant·es en garantissant les financements nécessaires à un repas de qualité. Instaurer l’obligation de présence d’au moins un restaurant universitaire à proximité de chaque campus",
+  "livre": "p3c02-ss03-m003",
+  "texte_livre": "Instaurer réellement le repas à un euro dans les centres régionaux des œuvres universitaires et scolaires (Crous) pour tous les étudiants, en garantissant les financements nécessaires à un repas de qualité ainsi que l’obligation d’au moins un restaurant universitaire à proximité de chaque campus"
+ },
+ {
+  "score": 0.836,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m06-m006",
+  "texte_plan": "Encadrer et majorer les horaires de travail décalés dans la journée (6h-8h ou 18h-22h) ou le week-end",
+  "livre": "p2c02-ss03-m008",
+  "texte_livre": "Majorer les rémunérations pour les horaires de travail décalés dans la journée (6 h-8 h ou 18 h-22 h) ou le week-end"
+ },
+ {
+  "score": 0.836,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-handicap-m05-m001",
+  "texte_plan": "Mettre en place des actions de sensibilisation pour lutter contre les discriminations, dans l’Éducation nationale de la maternelle jusqu’au lycée, ainsi que dans l’enseignement supérieur et la formation professionnelle ; former l’intégralité des personnels éducatifs aux enjeux du handicap",
+  "livre": "p3c02-ss05-m010",
+  "texte_livre": "Mettre en place des actions de sensibilisation pour lutter contre les discriminations dans l’Éducation nationale, de la maternelle au lycée, ainsi que dans l’enseignement supérieur et la formation professionnelle"
+ },
+ {
+  "score": 0.831,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m07-m022",
+  "texte_plan": "Renforcer, sans condition, l’accompagnement social, sanitaire, juridique et professionnel des personnes en situation de prostitution",
+  "livre": "p3c03-ss03-m003",
+  "texte_livre": "Abolir la prostitution, garantir la dignité de la personne et renforcer, sans condition, l’accompagnement social, sanitaire, juridique et professionnel des personnes en situation de prostitution"
+ },
+ {
+  "score": 0.831,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m09-m008",
+  "texte_plan": "Pousser l’adoption de la clause de l’Européenne la plus favorisée pour harmoniser par le haut la protection des droits des femmes",
+  "livre": "p6c01-ss04-m008",
+  "texte_livre": "L’application de la clause de l’Européenne la plus favorisée pour harmoniser par le haut les droits des femmes"
+ },
+ {
+  "score": 0.83,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-pauvrete-m04-m001",
+  "texte_plan": "Remettre en place des tarifs réglementés de l’énergie calculés à partir des coûts de production, pour les particuliers comme pour les entreprises, les collectivités locales et les bailleurs sociaux et y inclure des objectifs sociaux",
+  "livre": "p1c03-ss04-m008",
+  "texte_livre": "Remettre en place des tarifs réglementés de l’énergie, calculés à partir des coûts de production, pour les particuliers comme pour les entreprises, les collectivités locales et les bailleurs sociaux, tout en y incluant des objectifs sociaux, comme la gratuité des premières quantités indispensables à une vie digne"
+ },
+ {
+  "score": 0.83,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m08-m009",
+  "texte_plan": "Développer de manière pluridisciplinaire la recherche universitaire – dans les dits Outre-mer comme dans l’Hexagone – et la formation des enseignant·es et le contenu des programmes et manuels scolaires sur l’histoire de l’esclavage",
+  "livre": "p3c04-ss03-m002",
+  "texte_livre": "Développer de manière pluridisciplinaire la recherche universitaire, la formation des enseignants et le contenu des programmes et manuels scolaires sur l’histoire de l’esclavage, de la colonisation et de l’immigration"
+ },
+ {
+  "score": 0.825,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m07-m008",
+  "texte_plan": "Rembourser le traitement hormonal de la ménopause par la Sécurité sociale",
+  "livre": "p3c03-ss03-m005",
+  "texte_livre": "Rembourser le traitement hormonal de la ménopause"
+ },
+ {
+  "score": 0.822,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-handicap-m05-m002",
+  "texte_plan": "Rendre accessibles les locaux et les transports scolaires et périscolaires",
+  "livre": "p3c02-ss05-m012",
+  "texte_livre": "Rendre accessibles les locaux et les transports scolaires et périscolaires aux élèves en situation de handicap"
+ },
+ {
+  "score": 0.821,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m07-m004",
+  "texte_plan": "Réorienter les financements vers l’ouverture de places dans le public par l’interdiction des aides publiques aux crèches privées lucratives",
+  "livre": "p3c03-ss04-m005",
+  "texte_livre": "Geler les ouvertures de places du secteur privé lucratif et réorienter les financements vers l’ouverture de places dans le public par l’interdiction des aides publiques aux crèches privées lucratives"
+ },
+ {
+  "score": 0.815,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m08-m002",
+  "texte_plan": "Remplacer les congés paternité et congés maternité actuels par un congé d’accueil de l’enfant identique et obligatoire pour les deux parents, d’une durée de 20 semaines par parent et revaloriser la Prestation partagée d’éducation de l’enfant (PreParE)",
+  "livre": "p3c03-ss01-m006",
+  "texte_livre": "Remplacer le congé paternité et le congé maternité actuels par un congé d’accueil de l’enfant, identique et obligatoire pour les deux parents, d’une durée de 20 semaines par parent"
+ },
+ {
+  "score": 0.809,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m07-m019",
+  "texte_plan": "Garantir l’accès effectif aux soins pour toutes les femmes migrantes : intégrer l’aide médicale d’État au régime général de Sécurité sociale, abroger les restrictions d’accès instaurées en 2026 et renforcer sa couverture",
+  "livre": "p3c01-ss08-m007",
+  "texte_livre": "Intégrer l’aide médicale d’État (AME) au régime général de la Sécurité sociale, abroger les restrictions d’accès instaurées en 2026 et renforcer sa couverture"
+ },
+ {
+  "score": 0.806,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m01-m007",
+  "texte_plan": "Augmentant immédiatement le SMIC à 1 700 € net par mois et en revalorisant les minima sociaux",
+  "livre": "p2c02-ss01-m003",
+  "texte_livre": "Augmenter immédiatement le SMIC à 1 700 euros net mensuel et les minima sociaux"
+ },
+ {
+  "score": 0.8,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m08-m007",
+  "texte_plan": "L’utilisation de la commande publique et le leasing social (location longue durée et/ou avec option d’achat) pour diffuser les voitures électriques légères et à prix modeste",
+  "livre": "p1c03-ss03-m012",
+  "texte_livre": "Utiliser la commande publique et le leasing social pour diffuser les voitures électriques légères et à prix modeste"
+ },
+ {
+  "score": 0.791,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m08-m005",
+  "texte_plan": "Le développement des transports publics à la demande hors des zones bien desservies",
+  "livre": "p1c03-ss03-m008",
+  "texte_livre": "Développer les transports publics à la demande hors des zones denses en transport public"
+ },
+ {
+  "score": 0.791,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m02-m013",
+  "texte_plan": "Prolonger le délai de prescription du délit de non-dénonciation de faits de violences et violences sexuelles commis sur mineur·e",
+  "livre": "p3c02-ss02-m010",
+  "texte_livre": "Prolonger le délai de prescription du délit de non-dénonciation pour les faits de violences sexuelles, tels que définis par le Code pénal, dès lors qu’ils sont commis sur un mineur"
+ },
+ {
+  "score": 0.79,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m03-m005",
+  "texte_plan": "Abroger les mesures qui alignent la justice des mineur·es sur celle des adultes pour rétablir les principes de l’ordonnance de février 1945, de primauté de l’action éducative sur l’action répressive",
+  "livre": "p3c02-ss02-m003",
+  "texte_livre": "Revenir sur toutes les mesures qui alignent la justice des mineurs sur celle des adultes, rétablir les principes de l’ordonnance de février 1945 de primauté de l’action éducative sur l’action répressive, et doter la Protection judiciaire de la jeunesse (PJJ) de moyens adaptés"
+ },
+ {
+  "score": 0.789,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m01-m001",
+  "texte_plan": "Bloquant les prix des produits de première nécessité (alimentation, énergie, carburant) et en interdisant la « réduflation »",
+  "livre": "p2c02-ss01-m001",
+  "texte_livre": "Bloquer et encadrer les prix des produits de première nécessité (alimentation, énergie, carburant) et interdire la « réduflation » (réduction des quantités pour le même prix)"
+ },
+ {
+  "score": 0.786,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m06-m003",
+  "texte_plan": "Organiser des états généraux des espaces ruraux pour proposer les moyens d’une véritable égalité territoriale notamment dans les services publics",
+  "livre": "p5c03-ss03-m003",
+  "texte_livre": "Organiser des états généraux des quartiers populaires et des états généraux des espaces ruraux pour construire une véritable égalité territoriale, notamment dans les services publics"
+ },
+ {
+  "score": 0.772,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m06-m007",
+  "texte_plan": "s’investir davantage dans l’Organisation maritime internationale (OMI) pour soutenir l’objectif de neutralité carbone du transport maritime d’ici 2050 et la lutte contre le dumping social",
+  "livre": "p4c05-ss02-m004",
+  "texte_livre": "Investir plus fortement l’Organisation maritime internationale (OMI) pour soutenir l’objectif de neutralité carbone du transport maritime en 2050 et l’amélioration des conditions sociales des marins à l’échelle internationale"
+ },
+ {
+  "score": 0.771,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-esr-m02-m002",
+  "texte_plan": "Créer une garantie d’autonomie pour tous les jeunes détaché·es du foyer fiscal de leurs parents afin qu’aucun·e ne vive en dessous du seuil de pauvreté (1 337 euros pour une personne seule)",
+  "livre": "p3c02-ss03-m002",
+  "texte_livre": "Financer l’autonomie des jeunes détachés du foyer fiscal parental grâce à la garantie d’autonomie qui les portera au-dessus du seuil de pauvreté (1 337 euros pour une personne seule)"
+ },
+ {
+  "score": 0.768,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m05-m001",
+  "texte_plan": "Permettre aux enfants de pratiquer la démocratie dans les établissements qui les accueillent et tenir compte de leur parole pour les décisions qui les concernent",
+  "livre": "p3c02-ss02-m004",
+  "texte_livre": "Permettre aux enfants d’apprendre la démocratie en la pratiquant dans les établissements qui les accueillent et tenir compte de leur parole sur les décisions qui les concernent (règles collectives, activités, personnels)"
+ },
+ {
+  "score": 0.764,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m06-m019",
+  "texte_plan": "Renforcer le maillage territorial et les moyens des centres médico-psychologiques y compris spécialisés pour les enfants",
+  "livre": "p4c04-ss05-m001",
+  "texte_livre": "Renforcer le maillage territorial et les moyens des centres médico-psychologiques et des centres médico-psycho-pédagogiques"
+ },
+ {
+  "score": 0.752,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-esr-m14-m001",
+  "texte_plan": "Protéger les cursus courts dans l’enseignement supérieur et encourager la poursuite d’études après un bac professionnel ou technologique (BTS, BUT actuels qui seront transformés en licences LUT, licences professionnelles, etc.)",
+  "livre": "p4c02-ss04-m007",
+  "texte_livre": "Protéger les cursus courts dans l’enseignement supérieur et encourager la poursuite d’études après un baccalauréat professionnel ou technologique (actuels brevet de technicien supérieur (BTS) et bachelor universitaire de technologie (BUT) qui seront transformés en licences universitaires de technologie (LUT), licences professionnelles)"
+ },
+ {
+  "score": 0.751,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m06-m018",
+  "texte_plan": "créer un Institut Océan de l’Université des Nations unies en France et le doter d’un navire-université pour l’enseignement et la recherche sur la biodiversité et les techniques de la bifurcation écologique",
+  "livre": "p4c05-ss03-m001",
+  "texte_livre": "Créer en France un institut Océan de l’université des Nations unies et le doter d’un navire-université pour l’enseignement et la recherche"
+ },
+ {
+  "score": 0.742,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m15-m001",
+  "texte_plan": "lutter contre les pratiques de pêche illégales et empêcher la réautorisation de la pêche électrique voulue notamment par les Pays-Bas",
+  "livre": "p4c05-ss01-m006",
+  "texte_livre": "Lutter contre les pratiques de pêche illégales et empêcher la réautorisation de la pêche électrique ; en finir avec les pratiques de pêche destructrices et les engins trop peu sélectifs"
+ },
+ {
+  "score": 0.74,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m01-m012",
+  "texte_plan": "Titularisant les précaires de la fonction publique territoriale",
+  "livre": "p3c01-ss03-m004",
+  "texte_livre": "Titulariser les précaires des trois fonctions publiques"
+ },
+ {
+  "score": 0.731,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m01-m010",
+  "texte_plan": "Revalorisant les APL de 10 %",
+  "livre": "p2c02-ss01-m005",
+  "texte_livre": "Revaloriser les aides pour le logement (APL) de 10 %"
+ },
+ {
+  "score": 0.73,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-conditionanimale-m01-m001",
+  "texte_plan": "Interdirons et fermerons au plus vite les fermes-usines",
+  "livre": "p1c03-ss06-m001",
+  "texte_livre": "Interdire les fermes-usines"
+ },
+ {
+  "score": 0.73,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m03-m002",
+  "texte_plan": "Reconstruirons ou rénoverons les hôpitaux, renforcerons leurs moyens et ceux des structures médicales et paramédicales",
+  "livre": "p5c03-ss05-m005",
+  "texte_livre": "Garantir l’accueil scolaire et la santé publique gratuite pour tous, reconstruire ou rénover les hôpitaux, renforcer leurs moyens et ceux des structures médicales et paramédicales"
+ },
+ {
+  "score": 0.729,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m06-m003",
+  "texte_plan": "Organiser une conférence sociale pour revaloriser en matière de salaires, de conditions de travail et de parcours professionnels les métiers occupés majoritairement par des femmes dans les secteurs du soin et du lien, en s’inspirant de la méthode québécoise de comparaison des emplois de valeur équivalente",
+  "livre": "p2c02-ss03-m004",
+  "texte_livre": "Revaloriser en matière de salaires, de conditions de travail et de parcours professionnels les métiers occupés majoritairement par des femmes dans les secteurs du soin, du lien et du contact"
+ },
+ {
+  "score": 0.724,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m06-m019",
+  "texte_plan": "instaurer une université francophone des métiers de la mer",
+  "livre": "p4c06-ss02-m004",
+  "texte_livre": "Initier la création d’une université francophone des métiers de l’espace en Guyane"
+ },
+ {
+  "score": 0.724,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m03-m001",
+  "texte_plan": "Garantirons l’approvisionnement d’une réserve médicale stratégique en cas de crise ou catastrophe",
+  "livre": "p4c04-ss02-m008",
+  "texte_livre": "Garantir l’approvisionnement d’une réserve stratégique de médicaments essentiels"
+ },
+ {
+  "score": 0.723,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-esr-m02-m007",
+  "texte_plan": "Réinstaurer un service public national de l’orientation pour rendre aux lycéen·nes le choix de leur orientation",
+  "livre": "p4c02-ss04-m011",
+  "texte_livre": "Réinstaurer un service public national de l’orientation"
+ },
+ {
+  "score": 0.716,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m03-m006",
+  "texte_plan": "Réformer la fiscalité sur les logements vacants par une taxe unique et progressive selon le nombre de logements vacants détenus",
+  "livre": "p5c03-ss04-m012",
+  "texte_livre": "Augmenter le nombre de logements disponibles par une taxe unique sur les logements vacants, progressive selon le nombre de logements vacants détenus"
+ },
+ {
+  "score": 0.713,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m10-m002",
+  "texte_plan": "finaliser la reconstruction des stations de recherche en Antarctique et la construction d’un brise-glace en soutien à la recherche Océanographique",
+  "livre": "p4c05-ss02-m014",
+  "texte_livre": "Redevenir une puissance polaire : augmenter les moyens de la recherche française dans les régions polaires, faire aboutir la reconstruction des stations de recherche en Antarctique et la construction d’un brise-glace en soutien à la recherche océanographique"
+ },
+ {
+  "score": 0.713,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m08-m001",
+  "texte_plan": "Abroger le quotient conjugal, système patriarcal favorisant les inégalités salariales entre les femmes et les hommes, et créer un crédit d’impôt par enfant que pourraient toucher toutes les familles",
+  "livre": "p2c02-ss02-m012",
+  "texte_livre": "Mettre fin au quotient conjugal, système patriarcal favorisant les inégalités salariales entre les femmes et les hommes"
+ },
+ {
+  "score": 0.709,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m19-m005",
+  "texte_plan": "mettre en place un plan de décarbonation de la marine marchande avec un volet « construction navale » et faire de la France le leader des navires à propulsion vélique",
+  "livre": "p4c05-ss02-m005",
+  "texte_livre": "Mettre en place un plan de décarbonation de la marine marchande, faire de la France le leader du développement de la propulsion vélique et des propulsions moins polluantes"
+ },
+ {
+  "score": 0.708,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m07-m012",
+  "texte_plan": "Garantissant à chaque jeune enfant une place d’accueil adaptée à ses besoins, avec un accompagnement de qualité, un cadre et des locaux salubres et des effectifs d’accueil réduits",
+  "livre": "p3c03-ss04-m006",
+  "texte_livre": "Garantir à chaque jeune enfant une place d’accueil adaptée à ses besoins, avec un accompagnement de qualité, des effectifs réduits et un accès à un espace extérieur réellement végétalisé"
+ },
+ {
+  "score": 0.708,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m15-m004",
+  "texte_plan": "réserver les 12 milles de la zone côtière de l’Union européenne aux pratiques de pêche durables et aux pêcheur·ses artisan·nes",
+  "livre": "p4c05-ss01-m007",
+  "texte_livre": "Interdire l’usage des 12 milles côtiers aux navires usines et les réserver progressivement aux pratiques de pêche durables et aux pêcheurs artisans"
+ },
+ {
+  "score": 0.707,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m06-m017",
+  "texte_plan": "Engager un plan pluriannuel de recrutement des professionnels du soin et du médico-social, revaloriser les métiers et les revenus",
+  "livre": "p4c04-ss04-m006",
+  "texte_livre": "Engager un plan pluriannuel de recrutement des professionnels du soin et du médico-social (médecins, infirmières, aides-soignantes et personnels administratifs)"
+ },
+ {
+  "score": 0.706,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-pauvrete-m01-m009",
+  "texte_plan": "Revaloriser les APL de 10 %",
+  "livre": "p2c02-ss01-m005",
+  "texte_livre": "Revaloriser les aides pour le logement (APL) de 10 %"
+ },
+ {
+  "score": 0.7,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m18-m008",
+  "texte_plan": "Les protégeant des activités militaires et économiques, qui pourraient détruire leur écosystème par le pillage de leurs ressources",
+  "livre": "p6c02-ss05-m009",
+  "texte_livre": "Défendre la gestion des pôles arctique et antarctique comme des biens communs de l’humanité, protégés des activités militaires et économiques, qui pourraient détruire leur écosystème par le pillage de leurs ressources"
+ },
+ {
+  "score": 0.693,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m06-m002",
+  "texte_plan": "Porter immédiatement le SMIC mensuel à 1 700 euros net, revaloriser la rémunération de tous·tes les fonctionnaires et dégeler le point d’indice",
+  "livre": "p2c02-ss03-m001",
+  "texte_livre": "Porter immédiatement le SMIC mensuel à 1 700 euros net et indexer les salaires sur l’inflation dans le privé comme dans la fonction publique"
+ },
+ {
+  "score": 0.691,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m07-m001",
+  "texte_plan": "Rendre gratuit l’accès au droit à l’IVG et supprimer la double clause de conscience des médecins",
+  "livre": "p3c03-ss03-m001",
+  "texte_livre": "Garantir l’égal accès et l’effectivité du droit à l’IVG, tout comme le choix de la méthode d’IVG, et supprimer la double clause de conscience des médecins"
+ },
+ {
+  "score": 0.687,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m06-m004",
+  "texte_plan": "Reconnaître la pénibilité des métiers féminisés : réinstaurer les facteurs de risques supprimés par Emmanuel Macron en 2017 et créer de nouveaux critères liés aux contraintes émotionnelles fortes",
+  "livre": "p3c03-ss01-m002",
+  "texte_livre": "Revaloriser les rémunérations des métiers occupés majoritairement par des femmes, prendre en compte leur pénibilité en réinstaurant les facteurs de risques supprimés par Macron en 2017 et en créant de nouveaux critères liés aux contraintes émotionnelles fortes"
+ },
+ {
+  "score": 0.684,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m03-m008",
+  "texte_plan": "Garantir que les indemnités des élu·es locaux·ales tiennent compte du temps de travail réel et des responsabilités exercées",
+  "livre": "p5c03-ss01-m006",
+  "texte_livre": "Revaloriser et rééquilibrer les indemnités des élus en tenant compte de leur temps de travail réel et des responsabilités exercées, plutôt que du seul nombre d’habitants"
+ },
+ {
+  "score": 0.679,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m06-m015",
+  "texte_plan": "Garantir un service public de santé de proximité en rouvrant progressivement des services d’urgences, de maternités et des EHPAD publics assurant un service de santé public de proximité à moins de trente minutes de chaque Français·e",
+  "livre": "p4c04-ss04-m005",
+  "texte_livre": "Réouvrir progressivement des services d’urgence, des maternités et des établissements d’hébergement pour personnes âgées dépendantes (EHPAD) publics assurant un service public de santé de proximité à moins de 30 minutes de chaque Français"
+ },
+ {
+  "score": 0.678,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-eau-m05-m001",
+  "texte_plan": "Couperons à la source la pollution aux métaux lourds et aux PFAS en mettant fin à la fabrication, l’importation et la vente de produits qui en contiennent et accompagnerons les usines vers la fin de leurs rejets",
+  "livre": "p4c01-ss02-m010",
+  "texte_livre": "Planifier la sortie des PFAS en mettant fin à la fabrication, à l’importation et à la vente de produits qui en contiennent"
+ },
+ {
+  "score": 0.674,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m06-m004",
+  "texte_plan": "Instaurant une zone tampon pour protéger les habitations, crèches, écoles et hôpitaux des pesticides et polluants",
+  "livre": "p4c01-ss01-m011",
+  "texte_livre": "Instaurer une zone tampon pour protéger les enfants des pesticides et polluants autour des habitations, des crèches, des écoles et des hôpitaux"
+ },
+ {
+  "score": 0.673,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-handicap-m04-m006",
+  "texte_plan": "Renforcer l’accessibilité aux équipements sportifs et culturels pour les personnes handicapées",
+  "livre": "p4c03-ss02-m006",
+  "texte_livre": "Renforcer l’accessibilité aux équipements sportifs des personnes handicapées et développer partout une offre de pratiques sportives adaptées"
+ },
+ {
+  "score": 0.67,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m06-m005",
+  "texte_plan": "mettre la Marine nationale et les Affaires maritimes au service de l’application du droit international de la mer",
+  "livre": "p4c05-ss02-m012",
+  "texte_livre": "Mettre les moyens français comme la Marine nationale au service de l’application du droit international de la mer et du nouveau traité sur la haute mer"
+ },
+ {
+  "score": 0.67,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m03-m005",
+  "texte_plan": "Renforcer les moyens humains de la plateforme PHAROS en charge de la prévention et de la surveillance des violences sur Internet",
+  "livre": "p5c02-ss01-m008",
+  "texte_livre": "Renforcer les moyens humains de la plateforme PHAROS, afin de lutter plus efficacement contre les appels en ligne à la violence, au racisme et aux discriminations"
+ },
+ {
+  "score": 0.669,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-sante-m05-m002",
+  "texte_plan": "Supprimer l’Objectif national de dépenses de l’assurance maladie (ONDAM) et affecter à l’Assurance maladie des ressources propres indépendantes du budget de l’État",
+  "livre": "p4c04-ss04-m002",
+  "texte_livre": "Remplacer l’objectif national des dépenses d’assurance maladie (ONDAM) par un objectif national des besoins d’assurance maladie (ONBAM)"
+ },
+ {
+  "score": 0.667,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m06-m018",
+  "texte_plan": "Construire un service public de la dépendance au service des personnes âgées, qu’elles vivent chez elles ou non et mettre en place un réseau d’équipes soignantes du soin à domicile",
+  "livre": "p3c02-ss04-m001",
+  "texte_livre": "Construire un service public de la dépendance pour les personnes âgées, qu’elles vivent à domicile ou non"
+ },
+ {
+  "score": 0.667,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m06-m009",
+  "texte_plan": "Développant l’éducation à la nutrition de la maternelle au lycée",
+  "livre": "p4c04-ss03-m006",
+  "texte_livre": "Créer une heure hebdomadaire d’éducation à la nutrition de la maternelle au collège"
+ },
+ {
+  "score": 0.654,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m17-m001",
+  "texte_plan": "moderniser les infrastructures portuaires dans une logique multimodale d’électrification de décarbonation et de soutien aux énergies renouvelables",
+  "livre": "p4c05-ss02-m008",
+  "texte_livre": "Relancer les ports français et moderniser les infrastructures portuaires dans une logique multimodale mer-rail-fluvial d’électrification, de décarbonation et de soutien aux énergies renouvelables ; favoriser le débarquement des marchandises de transit européen dans les ports français de Marseille et du Havre"
+ },
+ {
+  "score": 0.651,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m05-m001",
+  "texte_plan": "Mettre en œuvre un vaste plan de redéploiement des espaces de gratuité au service des liens sociaux et affectifs",
+  "livre": "p3c02-ss08-m001",
+  "texte_livre": "En finir avec la privatisation et la destruction des espaces communs et publics, et redéployer des espaces de gratuité au service des liens sociaux et affectifs dans nos communes"
+ },
+ {
+  "score": 0.65,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m07-m005",
+  "texte_plan": "Faire des crèches familiales une partie intégrante du service public de la petite enfance",
+  "livre": "p3c03-ss04-m001",
+  "texte_livre": "Créer un véritable service public de la petite enfance"
+ },
+ {
+  "score": 0.647,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-conditionanimale-m03-m009",
+  "texte_plan": "Appliquer un moratoire sur les projets de fermes-usines aquacoles",
+  "livre": "p4c05-ss01-m009",
+  "texte_livre": "Mettre en place un moratoire sur les projets de fermes-usines de saumons et favoriser une aquaculture soutenable"
+ },
+ {
+  "score": 0.644,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m08-m003",
+  "texte_plan": "L’augmentation du nombre et de la fréquence des trains, la mise en oeuvre des tarifs accessibles, ainsi que le maintien et la réimplantation des guichets physiques dans les gares",
+  "livre": "p1c03-ss03-m004",
+  "texte_livre": "Stopper la suppression des lignes ferroviaires du quotidien et en réouvrir, augmenter le nombre et la fréquence des trains tout en garantissant des tarifs accessibles, maintenir et réimplanter des guichets physiques dans les gares"
+ },
+ {
+  "score": 0.642,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-mer-m01-m002",
+  "texte_plan": "mettrons en place un moratoire sur les projets de fermes-usines aquacoles, notamment de saumons",
+  "livre": "p4c05-ss01-m009",
+  "texte_livre": "Mettre en place un moratoire sur les projets de fermes-usines de saumons et favoriser une aquaculture soutenable"
+ },
+ {
+  "score": 0.636,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m04-m011",
+  "texte_plan": "Se donner les moyens de la rénovation énergétique. Pour cela nous mettrons en place un « guichet unique » public pour les propriétaires et nous développerons les formations aux métiers de la rénovation et de l’adaptation des bâtiments en créant une filière globale du CAP à la licence professionnelle",
+  "livre": "p1c03-ss05-m007",
+  "texte_livre": "Se donner les moyens de la rénovation énergétique : développer les formations aux métiers de la rénovation et de l’adaptation des bâtiments, mettre en place un « guichet unique » public à destination des propriétaires pour les aider à rénover leurs biens"
+ },
+ {
+  "score": 0.63,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m07-m003",
+  "texte_plan": "Assurant la continuité territoriale avec l’Hexagone (desserte de service public à tarifs réglementés) et le désenclavement intraterritorial (en Guyane notamment) et extraterritorial",
+  "livre": "p5c03-ss05-m004",
+  "texte_livre": "Assurer la continuité territoriale (desserte de service public à tarifs réglementés) ainsi que le désenclavement intraterritorial et extraterritorial, mettre en œuvre un plan de rattrapage spécifique sur les infrastructures routières et ferroviaires, en particulier à La Réunion et en Guyane"
+ },
+ {
+  "score": 0.629,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m07-m012",
+  "texte_plan": "Lutterons contre la pêche illégale",
+  "livre": "p1c01-ss02-m011",
+  "texte_livre": "Lutter contre la pêche illégale dans les eaux territoriales françaises"
+ },
+ {
+  "score": 0.626,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m08-m001",
+  "texte_plan": "La renationalisation de la SNCF et la fin de la mise en concurrence des lignes ferroviaires",
+  "livre": "p1c03-ss03-m003",
+  "texte_livre": "Renationaliser la Société nationale des chemins de fer français (SNCF) et refuser la mise en concurrence des lignes de transport"
+ },
+ {
+  "score": 0.626,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m02-m002",
+  "texte_plan": "Organiser des campagnes d’information et de sensibilisation permanentes dans les services publics, en particulier dans les transports en commun et dans les médias",
+  "livre": "p4c02-ss01-m005",
+  "texte_livre": "Mener de grandes campagnes d’information et de sensibilisation à l’illettrisme chaque année, former les agents des services publics à sa détection"
+ },
+ {
+  "score": 0.625,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m07-m010",
+  "texte_plan": "Développer la formation professionnelle aux nouvelles techniques de pêche écologiques et aux nouvelles techniques agricoles écologiques (y compris l’élevage)",
+  "livre": "p4c05-ss03-m006",
+  "texte_livre": "Développer la formation professionnelle dans le domaine des nouvelles techniques de pêche, d’aquaculture et d’algoculture durables au service de la bifurcation écologique et renforcer la formation de marins français"
+ },
+ {
+  "score": 0.624,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-ruralite-m08-m008",
+  "texte_plan": "Le soutien aux garages solidaires ainsi qu’une aide suffisante à la réparation dans le cadre du contrôle technique",
+  "livre": "p1c03-ss03-m014",
+  "texte_livre": "Garantir le droit à la mobilité et l’accès aux réseaux dans les collectivités peu dotées en transports collectifs par le soutien aux garages solidaires et une aide suffisante à la réparation dans le cadre du contrôle technique"
+ },
+ {
+  "score": 0.622,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-pauvrete-m01-m001",
+  "texte_plan": "Le blocage des prix de produits de première nécessité (alimentation, énergie)",
+  "livre": "p2c02-ss01-m001",
+  "texte_livre": "Bloquer et encadrer les prix des produits de première nécessité (alimentation, énergie, carburant) et interdire la « réduflation » (réduction des quantités pour le même prix)"
+ },
+ {
+  "score": 0.619,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-conditionanimale-m11-m002",
+  "texte_plan": "Donner les moyens humains et financiers nécessaires à la lutte contre le braconnage",
+  "livre": "p4c01-ss03-m005",
+  "texte_livre": "Renforcer les moyens humains et matériels de lutte contre les feux de forêt"
+ },
+ {
+  "score": 0.617,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-feminisme-m02-m009",
+  "texte_plan": "Le rétablissement des Comités d’hygiène, de sécurité et des conditions de travail (CHSCT) ainsi que l’élargissement des prérogatives et des moyens de l’inspection du travail pour mieux protéger les salarié·es à domicile",
+  "livre": "p3c01-ss06-m006",
+  "texte_livre": "Restaurer les comités d’hygiène, de sécurité et des conditions de travail (CHSCT) ; augmenter leurs moyens et rendre leurs avis contraignants ; élargir leurs missions aux enjeux de préservation de l’environnement"
+ },
+ {
+  "score": 0.617,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-outremer-m08-m007",
+  "texte_plan": "Intégrer dans les programmes scolaires nationaux l’enseignement de l’histoire des dits Outre-mer",
+  "livre": "p5c03-ss05-m007",
+  "texte_livre": "Soutenir l’enseignement des langues et des cultures d’Outre-mer et intégrer dans les programmes scolaires nationaux, en France hexagonale comme en Outre-mer, l’enseignement de l’histoire des Outre-mer"
+ },
+ {
+  "score": 0.614,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m07-m010",
+  "texte_plan": "Renforcer la formation initiale et continue des professionnelles au développement du jeune enfant, au repérage précoce des situations de vulnérabilité et des signes de maltraitance",
+  "livre": "p3c03-ss04-m008",
+  "texte_livre": "Renforcer la formation initiale et continue des professionnelles, en particulier sur le développement affectif et relationnel de l’enfant, le respect de son intégrité physique et psychique, la prévention des violences, ainsi que l’accompagnement à la parentalité"
+ },
+ {
+  "score": 0.613,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-sante-m01-m001",
+  "texte_plan": "Supprimer les franchises médicales et les participations forfaitaires sur les soins",
+  "livre": "p3c01-ss08-m004",
+  "texte_livre": "Garantir le zéro reste à charge en supprimant les franchises médicales, les participations forfaitaires et les frais annexes (comme le stationnement payant à l’hôpital)"
+ },
+ {
+  "score": 0.613,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-handicap-m04-m007",
+  "texte_plan": "Développer partout une offre de pratiques sportives adaptées",
+  "livre": "p4c03-ss02-m006",
+  "texte_livre": "Renforcer l’accessibilité aux équipements sportifs des personnes handicapées et développer partout une offre de pratiques sportives adaptées"
+ },
+ {
+  "score": 0.611,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m07-m006",
+  "texte_plan": "Abroger les dispositions qui ont affaibli les exigences d’encadrement et de qualification pour s’occuper de jeunes enfants et fixer des normes ambitieuses pour aller vers un ratio moyen de 5 enfants d’âges mélangés par adulte",
+  "livre": "p3c03-ss04-m009",
+  "texte_livre": "Fixer des normes d’encadrement plus ambitieuses pour aller vers un ratio moyen d’encadrement de 5 enfants d’âges mélangés par adulte"
+ },
+ {
+  "score": 0.603,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m07-m015",
+  "texte_plan": "Créant un corps de fonctionnaires de catégorie B pour les accompagnant·es d’élèves en situation de handicap (AESH)",
+  "livre": "p4c02-ss03-m013",
+  "texte_livre": "Créer un véritable service public d’accompagnement du handicap, avec un nouveau corps de personnels fonctionnaires, mettant fin à la mutualisation des accompagnantes d’élèves en situation de handicap (AESH)"
+ },
+ {
+  "score": 0.602,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-enfance-m09-m003",
+  "texte_plan": "Renforçant et finançant les associations sportives pour rendre gratuite et accessible la pratique d’une activité physique",
+  "livre": "p4c03-ss03-m001",
+  "texte_livre": "Créer une association sportive et culturelle dans tous les établissements scolaires du premier degré pour rendre gratuite et accessible la pratique de ces activités encadrées par des professionnels"
+ },
+ {
+  "score": 0.601,
+  "relation": "proche",
+  "version_retenue": null,
+  "plan": "pl-esr-m06-m004",
+  "texte_plan": "La revalorisation de la valeur du point d’indice des fonctionnaires de 10 % et l’inscription de son dégel dans la loi",
+  "livre": "p2c02-ss01-m004",
+  "texte_livre": "Revaloriser la valeur du point d’indice des fonctionnaires de 10 %, inscrire son dégel dans la loi et compenser intégralement cette augmentation pour les collectivités territoriales"
+ }
+]

@@ -28,6 +28,9 @@ class Settings:
     local_embedding_model: str = os.environ.get("LOCAL_EMBEDDING_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
     model_cache_dir: Path = Path(os.environ.get("MODEL_CACHE_DIR", ".runtime/models"))
     beta_mode: bool = os.environ.get("BETA_MODE", "false").lower() == "true"
+    auth_mode: str = os.environ.get("AUTH_MODE", "links")  # links (invitation links) or accounts (identifier + password)
+    session_secret: str = os.environ.get("SESSION_SECRET", "")
+    session_days: int = int(os.environ.get("SESSION_DAYS", "14"))
     firebase_project_id: str = os.environ.get("FIREBASE_PROJECT_ID", "")
     quota_backend: str = os.environ.get("QUOTA_BACKEND", "firestore")
     quota_collection_prefix: str = os.environ.get("QUOTA_COLLECTION_PREFIX", "chati")
@@ -44,6 +47,9 @@ class Settings:
     retrieval_count: int = int(os.environ.get("RETRIEVAL_COUNT", "12"))
     verify_absence: bool = os.environ.get("VERIFY_ABSENCE", "false").lower() == "true"
     keep_top: int = int(os.environ.get("RETRIEVAL_KEEP_TOP", "0"))
+    # Share of the retrieved passages that the thematic plans may take while book passages remain
+    # (1: no limit, the plans and the book agree).
+    plan_share: float = float(os.environ.get("RETRIEVAL_PLAN_SHARE", "1"))
     # Small bonus added to the fused score of retrieved measures that concern the declared profile.
     profile_boost: float = float(os.environ.get("PROFILE_BOOST", "0.005"))
     context_mode: str = os.environ.get("CONTEXT_MODE", "retrieval")
@@ -85,6 +91,12 @@ class Settings:
             raise ValueError("GROQ_REASONING_EFFORT doit valoir low, medium ou high")
         if self.quota_backend not in {"firestore", "memory"}:
             raise ValueError("QUOTA_BACKEND doit valoir firestore ou memory")
+        if self.auth_mode not in {"links", "accounts"}:
+            raise ValueError("AUTH_MODE doit valoir links ou accounts")
+        if self.auth_mode == "accounts" and (not self.beta_mode or len(self.session_secret) < 32):
+            raise ValueError("AUTH_MODE=accounts exige BETA_MODE=true et un SESSION_SECRET d’au moins 32 caractères")
+        if not 1 <= self.session_days <= 90:
+            raise ValueError("SESSION_DAYS doit être compris entre 1 et 90")
         if not 1 <= self.invite_daily_limit <= 1000 or self.daily_request_cap < 1 or self.daily_token_cap < 1000:
             raise ValueError("Quotas invalides")
         if self.llm_provider == "groq" and self.mode == "hybrid" and self.embedding_provider == "openai":
@@ -95,6 +107,8 @@ class Settings:
             raise ValueError("CONTEXT_MODE doit valoir retrieval ou full")
         if not 1 <= self.retrieval_count <= 40:
             raise ValueError("RETRIEVAL_COUNT doit être compris entre 1 et 40")
+        if not 0 <= self.plan_share <= 1:
+            raise ValueError("RETRIEVAL_PLAN_SHARE doit être compris entre 0 et 1")
         if not 0 <= self.per_subsection <= 8:
             raise ValueError("RETRIEVAL_PER_SUBSECTION doit être compris entre 0 et 8")
         if self.concurrency < 1 or not 1 <= self.timeout <= 180:

@@ -110,3 +110,18 @@ describe('Avis sur une réponse', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('connexion par compte', () => {
+  it('garde la session reçue et propage le message d’erreur du serveur', async () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) });
+    const token = 's1.eyJ1IjoiYWxpY2UifQ.c2lnbmF0dXJl';
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ token, label: 'Alice', expires_at: 1 }))));
+    const { login } = await import('./api');
+    expect(await login('alice', 'secret-secret')).toEqual({ label: 'Alice' });
+    expect(store.get('chati-invite')).toBe(token);
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ detail: 'Identifiant ou mot de passe incorrect.' }), { status: 401 })));
+    await expect(login('alice', 'faux')).rejects.toThrow('Identifiant ou mot de passe incorrect.');
+    vi.unstubAllGlobals();
+  });
+});

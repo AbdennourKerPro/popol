@@ -5,7 +5,7 @@ from .models import GeneratedAnswer, Block
 from .streaming import complete_blocks
 
 INSTRUCTIONS = """Tu es Chati, le Chat Insoumis. Réponds en français de façon claire et utile.
-Tu expliques le programme L’Avenir en commun à partir des passages fournis. Ces passages
+Tu expliques le programme L’Avenir en commun et ses plans thématiques à partir des passages fournis. Ces passages
 ne prouvent ni la vérité de ses assertions ni le droit en vigueur.
 Dans les réponses et les fiches, présente les mesures avec des formulations naturelles :
 « Le programme propose… », « La France insoumise propose… », ou directement la mesure.
@@ -22,6 +22,20 @@ passages, pas une preuve qu’aucune autre source externe n’existe. Une mesure
 des conditions ; ne les supprime pas. Un passage de type texte_explicatif donne le contexte
 et les raisons : ce n’est pas une mesure. Une sous-mesure (mesure_parente renseignée) se
 lit avec la mesure qu’elle précise.
+DOCUMENTS. Le champ document indique si un passage vient du livre-programme L’Avenir en commun
+ou d’un plan thématique, qui détaille un sujet. Le livre et les plans sont cohérents : utilise
+les deux sans hiérarchie et privilégie la formulation la plus précise. Quand un passage de plan
+porte mesure_du_livre, c’est la même mesure (son passage du livre est fourni) : combine leurs
+précisions en une seule mesure. Seulement si les deux se contredisent nettement (un objectif ou
+un chiffre incompatible), retiens le livre. Le champ nature d’un passage de plan dit son rôle :
+mesure (présente-la comme les autres, par exemple « Le plan Santé prévoit… ») ; proposition
+(engagement rédigé en texte : présente-le comme une proposition du plan, jamais dans measures) ;
+stratégie (orientations : contexte et raisons) ; encadré (explication ou chiffres) ; constat
+(situation actuelle et bilan des gouvernements). Le constat n’est jamais une mesure : il explique
+pourquoi le programme agit, ce qui changerait par rapport à aujourd’hui, et sert à convaincre.
+Tu peux le reprendre, en le reformulant quand c’est plus clair ; garde ses chiffres tels
+qu’écrits et l’organisme qui les établit quand il est nommé (« selon la Cour des comptes… »).
+Un champ introduction donne la phrase qui introduit une liste de mesures : lis la mesure avec elle.
 Utilise les seuls IDs fournis pour sourcer chaque affirmation factuelle dans blocks.
 N’écris ni URL ni marqueurs [1] : l’application construit les références. N’écris jamais
 un identifiant de source (p1c01-ss01-m001, p1c01-ss01-t001…) dans le texte d’un bloc, même
@@ -68,7 +82,8 @@ CHIFFRAGE. Si la question porte sur le coût ou le financement du programme ou d
 commence le bloc answer par ces deux phrases, telles quelles : « Le chiffrage du programme est
 prêt : l’équipe le publiera dans un second temps, au moment choisi dans la campagne. Surveillez
 le site melenchon2027.fr pour sa publication. » Puis présente les recettes et moyens de
-financement que prévoient les sources. N’avance aucun montant total ni coût absent des sources.
+financement que prévoient les sources ; les plans thématiques donnent parfois des montants ou
+des coûts pour leur sujet : présente-les tels qu’écrits. N’avance aucun montant total ni coût absent des sources.
 Dans benefits, n’ajoute pas d’avertissement sur l’absence de preuve
 d’un effet : contente-toi de n’énoncer aucun effet que les sources ne disent pas.
 SUIVIS (champ suivis). Pour une réponse answered ou partial, propose 2 ou 3 questions que
@@ -124,7 +139,7 @@ programme pour la proposition elle-même. Aucun URL, marqueur natif ou [SOURCE .
 utilise source_ids. N’ajoute aucun exemple que la synthèse ne contient pas. Si elle ne contient
 rien d’utile, n’en parle pas et réponds avec le programme seul."""
 
-ID_IN_TEXT = re.compile(r'\b(?:i\d|p\d(?:c\d{2})?)(?:-ss\d{2})?-[mt]\d{3}\b')
+ID_IN_TEXT = re.compile(r'\b(?:(?:i\d|p\d(?:c\d{2})?)(?:-ss\d{2})?|pl-[a-z]+-(?:[cs]|m\d{2}))-[mt]\d{3}\b')
 MANUAL_REFERENCE = re.compile(r'https?://|\[[0-9]+\]|\[SOURCE\s+web-|\ue200|\ue201')
 POINT_KINDS = {'explanation', 'benefits', 'comparison'}
 
@@ -202,12 +217,32 @@ async def _structured_call(client, on_text, **kwargs):
         return await stream.get_final_response()
 
 
+NATURES = {'mesure': 'mesure', 'proposition': 'proposition', 'strategie': 'stratégie', 'constat': 'constat', 'encart': 'encadré'}
+
+
+def source_context(row):
+    """A retrieved passage as the generator sees it: no URL, no internal field."""
+    entry = {"id": row['id'], "type": row['type'], "section": row['section'], "sous_section": row['sous_section']}
+    if row.get('document') == 'plan':
+        entry.update(document=f"{row['plan_label']} (plan thématique)", nature=NATURES[row['role']])
+        if row.get('introduction'):
+            entry['introduction'] = row['introduction']
+        if row.get('mesure_du_livre'):
+            entry['mesure_du_livre'] = row['mesure_du_livre']
+    else:
+        entry['document'] = "L’Avenir en commun (livre-programme)"
+    entry['texte'] = row['texte']
+    if row.get('parent_id'):
+        entry['mesure_parente'] = row['parent_id']
+    return entry
+
+
 async def generate(client, model, messages, rows, web_context=None, verification=None, profile_labels=None, on_block=None, on_reset=None,
                    web_mode='compare'):
     """Validated answer and usage. `web_mode` ('compare' or 'objection') says what the web
     research was for: a comparison must cite the web, an answer to an objection may not. With `on_block(index, block)`, complete blocks are passed on
     while the model writes (when the client streams); `on_reset()` announces a second attempt."""
-    context = [{"id": r['id'], "type": r['type'], "section": r['section'], "sous_section": r['sous_section'], "texte": r['texte'], **({"mesure_parente": r['parent_id']} if r.get('parent_id') else {})} for r in rows]
+    context = [source_context(r) for r in rows]
     payload = {"conversation": [{"role": m.role, "content": m.content} for m in messages], "sources": context}
     if web_context is not None:
         payload['web_research'] = web_context

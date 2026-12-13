@@ -30,7 +30,9 @@ class Retriever:
         self.corpus, self.settings, self.embedder = corpus, settings, embedder
         self.db = sqlite3.connect(":memory:", check_same_thread=False)
         self.db.execute("CREATE VIRTUAL TABLE documents USING fts5(id UNINDEXED, title, body, alias, tokenize='unicode61 remove_diacritics 2')")
-        self.db.executemany("INSERT INTO documents VALUES (?,?,?,?)", [(r['id'], r['sous_section'], r['texte'], corpus.aliases.get(r['id'], '')) for r in corpus.rows])
+        # A plan passage is also found by its plan (« plan santé ») and by the sentence introducing its list.
+        extra = lambda r: ' '.join(filter(None, [corpus.aliases.get(r['id'], ''), r['section'] if corpus.is_plan(r) else '', r.get('introduction', '')]))
+        self.db.executemany("INSERT INTO documents VALUES (?,?,?,?)", [(r['id'], r['sous_section'], r['texte'], extra(r)) for r in corpus.rows])
         self.vectors = None
         self.vector_ids = []
         self.index_error = None
@@ -111,12 +113,18 @@ class Retriever:
         cap, keep = self.settings.per_subsection, self.settings.keep_top
         by_id = self.corpus.by_id
         group = lambda i: (by_id[i]['type'], by_id[i]['sous_section'])
+        # A measure present in the book and in a plan is shown once, in its more precise wording.
+        # `plan_share` (1 by default: no limit) can cap the plans' share while book passages remain.
+        rankings = [list(dict.fromkeys(self.corpus.preferred.get(i, i) for i in ranking)) for ranking in rankings]
+        is_plan = lambda i: self.corpus.is_plan(by_id[i])
+        plan_max = int(count * self.settings.plan_share)
         chosen, used = [], {}
-        for enforce in ([True, False] if cap else [False]):
+        for enforce in ([True, False] if cap or plan_max < count else [False]):
             for depth in range(max(map(len, rankings), default=0)):
                 for ranking in rankings:
                     if len(chosen) < count and depth < len(ranking) and ranking[depth] not in chosen \
-                            and not (enforce and len(chosen) >= keep and used.get(group(ranking[depth]), 0) >= cap):
+                            and not (enforce and cap and len(chosen) >= keep and used.get(group(ranking[depth]), 0) >= cap) \
+                            and not (enforce and is_plan(ranking[depth]) and sum(map(is_plan, chosen)) >= plan_max):
                         chosen.append(ranking[depth])
                         used[group(ranking[depth])] = used.get(group(ranking[depth]), 0) + 1
         return chosen

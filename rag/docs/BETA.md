@@ -10,6 +10,7 @@ Ce document décrit ce qui a été mis en place pour une bêta fermée sans API 
 | Limites par minute | Groq limite l'organisation à 30 requêtes et 8 000 tokens par minute. Une jauge interne (`RateGate`) fait patienter ou refuse poliment une demande (« réessayez dans N secondes ») au lieu de gaspiller le quota quotidien en appels rejetés. Cette question n'est alors pas décomptée. |
 | Recherche | `EMBEDDING_PROVIDER=local` : modèle multilingue `paraphrase-multilingual-MiniLM-L12-v2` exécuté sur le serveur (fastembed/ONNX), index construit à la fabrication de l'image. Aucun appel externe, aucune clé. |
 | Accès | `BETA_MODE=true` : chaque testeur a un **lien personnel** `https://<site>/#t=<jeton>`. Le jeton est dans le *fragment* de l'adresse, qui n'est ni envoyé au serveur, ni journalisé, ni transmis en `Referer` ; le navigateur le range dans son stockage local et le retire de la barre d'adresse. |
+| Comptes (option) | `AUTH_MODE=accounts` remplace les liens par des **comptes créés uniquement par l'administrateur** (pas d'inscription) : identifiant + mot de passe, écran de connexion dans l'application. Le mot de passe est stocké en scrypt salé dans `chati_invites/{identifiant}` ; la connexion renvoie une session signée (HMAC, `SESSION_SECRET`, `SESSION_DAYS` jours, 14 par défaut). Changer le mot de passe ou désactiver le compte coupe les sessions ouvertes à la requête suivante. 5 échecs de connexion par identifiant en 15 minutes bloquent les essais. Les liens `#t=` ne fonctionnent plus dans ce mode. Quotas et budget global sont les mêmes que ci-dessous (par compte). Commandes : section 7. |
 | Quota par lien | `INVITE_DAILY_LIMIT` questions par jour et par lien (5 par défaut, modifiable par invitation). Réservation dans une **transaction Firestore** avant la génération, restituée si aucune réponse n'a été livrée. Remise à zéro à minuit, fuseau `QUOTA_TIMEZONE` (Europe/Paris). |
 | Budget global | `DAILY_REQUEST_CAP` et `DAILY_TOKEN_CAP` (suivi des tokens réellement consommés, tentatives de réparation comprises) protègent les limites gratuites de Groq. |
 | Quota épuisé | Pas de bascule vers une API payante : la réponse devient une **consultation des mesures** (passages du programme sans génération), avec un message explicatif. |
@@ -150,7 +151,12 @@ python scripts/beta_check.py          # Groq : clé, schéma strict, limites res
 
 export BETA_BASE_URL=https://adresse-publique-de-la-beta
 python scripts/beta_admin.py create "Prénom Nom" --limit 5 --days 30   # affiche le lien UNE fois
-python scripts/beta_admin.py list                                      # usage du jour par invitation
+python scripts/beta_admin.py list                                      # usage du jour par invitation ou compte
+
+# AUTH_MODE=accounts : comptes créés par vous seul (SESSION_SECRET : openssl rand -hex 32, en secret de l'hébergeur)
+python scripts/beta_admin.py account marie.d "Marie D." --limit 5 --days 30   # affiche identifiant + mot de passe généré UNE fois
+python scripts/beta_admin.py password marie.d                          # nouveau mot de passe, sessions ouvertes fermées
+python scripts/beta_admin.py revoke marie.d                            # désactive le compte (restore pour le rétablir)
 python scripts/beta_admin.py revoke <id>                               # désactive un lien (restore pour le rétablir)
 python scripts/beta_admin.py budget                                    # budget global du jour
 python scripts/beta_admin.py feedback                                  # avis : totaux par note, motif et thème
@@ -182,6 +188,7 @@ Après quelques jours, comparez `budget` (tokens réels par requête) à l'hypot
 | `LLM_RPM_LIMIT`, `LLM_TPM_LIMIT`, `LLM_TOKENS_PER_REQUEST`, `LLM_MAX_WAIT_SECONDS` | 30, 8000, 3000, 20 | jauge par minute |
 | `EMBEDDING_PROVIDER`, `LOCAL_EMBEDDING_MODEL` | `openai` / MiniLM multilingue | `local` pour la bêta |
 | `BETA_MODE` | `false` | active l'accès par lien et les quotas |
+| `AUTH_MODE`, `SESSION_SECRET`, `SESSION_DAYS` | `links`, –, 14 | `accounts` : connexion par identifiant et mot de passe (`SESSION_SECRET` : 32 caractères au moins, secret) |
 | `QUOTA_BACKEND` | `firestore` | `memory` : tests uniquement |
 | `FIREBASE_PROJECT_ID`, `QUOTA_COLLECTION_PREFIX` | – / `chati` | projet et préfixe des collections |
 | `INVITE_DAILY_LIMIT` | `5` | questions par jour et par lien (modifiable par invitation) |

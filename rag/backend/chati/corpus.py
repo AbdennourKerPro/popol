@@ -7,7 +7,10 @@ class Corpus:
     def __init__(self, directory: Path, enrichment: bool = True):
         self.rows: list[dict] = []
         digest = hashlib.sha256()
-        for filename in ["mesures.jsonl", "textes.jsonl"]:
+        # plans.jsonl (thematic plans, scripts/import_plans.py) is optional.
+        for filename in ["mesures.jsonl", "textes.jsonl", "plans.jsonl"]:
+            if filename == "plans.jsonl" and not (directory / filename).is_file():
+                continue
             content = (directory / filename).read_bytes()
             digest.update(filename.encode() + b"\0" + content)
             self.rows.extend(json.loads(line) for line in content.decode().splitlines() if line.strip())
@@ -23,6 +26,18 @@ class Corpus:
             self.enrichment_version = hashlib.sha256(content).hexdigest()
         if len(self.by_id) != len(self.rows):
             raise ValueError("Identifiants de sources dupliqués")
+        # The same measure in the book and in a plan: retrieval shows only the more precise
+        # wording (`version_retenue`, scripts/import_plans.py), the longest plan one if several.
+        self.preferred: dict[str, str] = {}
+        for row in sorted(self.rows, key=lambda r: len(r['texte'])):
+            book = row.get('equivalent_livre')
+            if book in self.by_id:
+                if row.get('version_retenue') == 'plan':
+                    self.preferred[book] = row['id']
+                else:
+                    self.preferred[row['id']] = book
+        for plan, book in list(self.preferred.items()):
+            self.preferred[plan] = self.preferred.get(book, book)
         # Optional audience annotations (scripts/sync_annotations.py). They only orient the
         # ranking for a declared profile, so they stay out of the corpus version.
         self.publics: dict[str, str] = {}
@@ -37,10 +52,17 @@ class Corpus:
                         self.publics_by_id[entry["id"]] = set(entry["publics"])
                     self.themes_by_id[entry["id"]] = entry.get("themes", [])
 
+    @staticmethod
+    def is_plan(row: dict) -> bool:
+        return row.get('document') == 'plan'
+
     def index_text(self, row: dict) -> str:
         alias = self.aliases.get(row['id'])
         parent = self.by_id.get(row.get('parent_id'))
-        return f"{row['type']} : {row['section']} > {row['sous_section']}\n" + (f"{parent['texte']}\n" if parent else "") + row['texte'] + (f"\nAutres formulations : {alias}" if alias else "")
+        kind = row['role'] if self.is_plan(row) and row['type'] != 'mesure' else row['type']
+        intro = row.get('introduction')
+        return (f"{kind} : {row['section']} > {row['sous_section']}\n" + (f"{parent['texte']}\n" if parent else "")
+                + (f"{intro}\n" if intro else "") + row['texte'] + (f"\nAutres formulations : {alias}" if alias else ""))
 
     def full_context(self) -> str:
         """Whole corpus as one compact, stable text (cacheable prompt prefix).
@@ -51,7 +73,8 @@ class Corpus:
         """
         if getattr(self, '_full_context', None) is None:
             lines, group = [], None
-            for row in self.rows:
+            # The thematic plans would multiply the prompt by three: retrieval mode only.
+            for row in (r for r in self.rows if not self.is_plan(r)):
                 key = (row['type'] == 'mesure', row['section'], row['sous_section'])
                 if key != group:
                     if group is None or key[:2] != group[:2]:
@@ -73,6 +96,10 @@ class Corpus:
             if identifier in self.by_id and identifier not in selected and len(selected) < limit:
                 selected.append(identifier)
         for identifier in ids:
+            # A plan measure close to a book measure comes with it: their details are combined.
+            book = self.by_id.get(identifier, {}).get("mesure_du_livre")
+            if book:
+                add(book)
             parent = self.by_id.get(identifier, {}).get("parent_id")
             if parent:
                 add(parent)
@@ -84,6 +111,9 @@ class Corpus:
 
     def public_source(self, identifier: str) -> dict:
         row = self.by_id[identifier]
+        plan = self.is_plan(row)
         return {"id": identifier, "type": row["type"], "categorie": row.get("categorie"), "section": row["section"],
                 "subsection": row["sous_section"], "text": row["texte"], "corpus_version": self.version,
-                "document_label": "L’Avenir en commun, programme officiel", "source_url": row["source_url"]}
+                "document": "plan" if plan else "livre", "role": row.get("role"), "plan_label": row.get("plan_label"),
+                "document_label": f"{row['plan_label']} : {row['plan_titre']}" if plan else "L’Avenir en commun, programme officiel",
+                "source_url": row["source_url"]}

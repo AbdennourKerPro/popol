@@ -48,6 +48,7 @@ class Client:
         self.delay, self.timeout, self.refresh = delay, timeout, refresh
         self.last = 0.0
         self.pages, self.errors = {}, {}
+        self.required = 'main'  # élément dont l'absence signale une page inattendue
         self.session = requests.Session()
         self.session.headers['User-Agent'] = 'ProgrammeArchive/1.0 (Python requests; public programme archival)'
         retry = Retry(total=retries, connect=retries, read=retries, status=retries,
@@ -76,8 +77,8 @@ class Client:
                     self.last = time.monotonic()
                 path.write_bytes(raw)
             soup = BeautifulSoup(raw, 'html.parser', from_encoding='utf-8')
-            if soup.select_one('main') is None:
-                raise ValueError('Élément main absent')
+            if soup.select_one(self.required) is None:
+                raise ValueError(f'Élément {self.required} absent')
             self.pages[url] = {'soup': soup, 'url': url, 'fichier': str(path.name),
                                'sha256': hashlib.sha256(raw).hexdigest(), 'cache': cached}
             LOG.info('%s %s', 'CACHE' if cached else 'GET', url)

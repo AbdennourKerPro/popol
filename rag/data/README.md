@@ -20,6 +20,31 @@ texte, `p1-t001` pour une présentation de partie, `i1-t001` pour l’introducti
 conserve le texte publié ; `texte` normalise seulement ce qu’un modèle ne peut pas citer à
 l’identique (espaces Unicode, césures conditionnelles, accents décomposés).
 
+## Plans thématiques : `programme/plans.jsonl`
+
+Les 12 plans thématiques de <https://melenchon2027.fr/programme/plans-thematiques/>
+(santé, ruralités, eau, laïcité…) détaillent le programme sujet par sujet. Le livre et les
+plans sont cohérents : Chati utilise les deux et privilégie la formulation la plus précise ;
+le livre ne l’emporte qu’en cas de contradiction nette. Pour les mettre à jour :
+`python ../scraper/scrape_plans.py` puis `python scripts/import_plans.py`, puis reconstruire
+l’image Docker.
+
+- `document: "plan"`, `plan` (slug), `plan_label`, `source_url` (page du plan), `pdf_url`.
+- `role` : `constat` (situation actuelle et bilan, jamais une mesure), `strategie`,
+  `mesure` (élément de liste des parties de mesures, `type: "mesure"`, `categorie: "plan"`
+  ou `sous_mesure`), `proposition` (engagement rédigé en texte), `encart` (encadré).
+- `introduction` : phrase qui introduit une liste (« Nous voulons : »), à lire avec la mesure.
+- Mesures communes : une mesure de plan quasi identique à une mesure du livre porte
+  `equivalent_livre` et `version_retenue` (`plan` si elle ajoute au moins deux mots de
+  contenu, sinon `livre`) ; la recherche n’affiche que la version retenue. Une mesure proche
+  porte `mesure_du_livre` : la mesure du livre est envoyée avec elle et le modèle combine
+  leurs précisions. `plans-correspondances.json` liste ces paires pour relecture.
+- `RETRIEVAL_PLAN_SHARE` (1 par défaut, sans limite) peut plafonner la part des plans dans
+  les passages retrouvés. Le mode sans recherche (résumé complet) n’envoie que le livre.
+- Identifiants : `pl-sante-c-t004` (constat), `pl-sante-s-t002` (stratégie),
+  `pl-sante-m07-m003` (mesure 3 du 7ᵉ groupe de mesures), `pl-sante-m07-t001` (texte).
+- `plans-report.json` : décomptes par plan et empreintes des fichiers d’entrée.
+
 ## Ancien corpus, figé : `structured/` et `source/`
 
 Résumé de programme utilisé jusqu’au 8 novembre 2026. **Ne pas modifier** : les benchmarks

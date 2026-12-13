@@ -22,6 +22,7 @@ interface Props {
   onCancelRetry: () => void;
   onCloseError: () => void;
   onClearProfile: () => void;
+  onSignOut?: () => void;
   onToggleResearch: () => void;
   onInfo: () => void;
 }
@@ -49,7 +50,12 @@ export default function Saisie(props: Props) {
       )}
       {!status?.index_ready && status?.index_message && <div className="etat">{status.index_message}</div>}
       {props.accessError && <div className="etat" role="alert">{props.accessError}</div>}
-      {quota && !props.accessError && <div className="etat" role="status">{quotaText(quota)}</div>}
+      {quota && !props.accessError && (
+        <div className="etat" role="status">
+          <span>{quotaText(quota)}</span>
+          {props.onSignOut && <button className="bouton bouton-texte" type="button" onClick={props.onSignOut}>Se déconnecter</button>}
+        </div>
+      )}
       <form className="champ" onSubmit={e => { e.preventDefault(); props.onSubmit(); }}>
         <label className="sr-only" htmlFor="question">Votre question sur le programme</label>
         <textarea ref={props.textarea} id="question" rows={1} maxLength={12000} value={props.draft} placeholder={props.placeholder}

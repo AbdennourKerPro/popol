@@ -21,9 +21,10 @@ from .embeddings import make_embedder
 from .generation import consultation_answer, generate, generate_full
 from .groq import GroqClient, LLMBusy, TOKEN_COUNTER
 from .followups import suggest_followups
-from .models import ChatRequest, FeedbackRequest
+from .models import ChatRequest, FeedbackRequest, LoginRequest
 from .objections import is_objection
 from .queries import plan_queries
+from .accounts import LoginLimiter, make_session, normalize_username, password_version, read_session, verify_password
 from .quota import InviteGuard, QuotaDenied, hash_token, make_store, valid_shape
 from .verification import verify_absences
 from .retrieval import Retriever, query_for_messages
@@ -50,6 +51,7 @@ def create_app(settings: Settings | None = None):
         app.state.semaphore = asyncio.Semaphore(settings.concurrency)
         app.state.quota = make_store(settings) if settings.beta_mode else None
         app.state.guard = InviteGuard()
+        app.state.logins = LoginLimiter()
         app.state.feedback_seen = OrderedDict()  # one rating per answer (bounded, in memory)
         app.state.cache = AnswerCache(settings.answer_cache_size)
         seeded = app.state.cache.load(settings.answer_cache_file, app.state.corpus.version, settings.generation_model)
@@ -92,9 +94,11 @@ def create_app(settings: Settings | None = None):
     async def status():
         retriever = app.state.retriever
         return {'name': 'Chati', 'corpus_version': app.state.corpus.version,
-                'measure_count': sum(r['type'] == 'mesure' for r in app.state.corpus.rows),
-                'text_count': sum(r['type'] == 'texte_explicatif' for r in app.state.corpus.rows),
-                'retrieval_mode': settings.mode, 'provider': settings.llm_provider, 'beta_mode': settings.beta_mode, 'index_enrichment': settings.index_enrichment, 'synonyms': settings.synonyms,
+                'measure_count': sum(r['type'] == 'mesure' and not app.state.corpus.is_plan(r) for r in app.state.corpus.rows),
+                'text_count': sum(r['type'] == 'texte_explicatif' and not app.state.corpus.is_plan(r) for r in app.state.corpus.rows),
+                'plan_count': len({r['plan'] for r in app.state.corpus.rows if app.state.corpus.is_plan(r)}),
+                'plan_measure_count': sum(r['type'] == 'mesure' and app.state.corpus.is_plan(r) for r in app.state.corpus.rows),
+                'retrieval_mode': settings.mode, 'provider': settings.llm_provider, 'beta_mode': settings.beta_mode, 'auth_mode': settings.auth_mode, 'index_enrichment': settings.index_enrichment, 'synonyms': settings.synonyms,
                 'query_planning': settings.query_planning, 'per_subsection': settings.per_subsection, 'verify_absence': settings.verify_absence, 'retrieval_count': settings.retrieval_count, 'context_mode': settings.context_mode, 'index_ready': retriever.ready,
                 'index_message': retriever.index_error, 'generation_available': bool(settings.provider_key),
                 'consultation_mode': settings.consultation,
@@ -132,24 +136,56 @@ def create_app(settings: Settings | None = None):
         """Resolve the invitation link of a beta request. Returns a Grant, or raises
         HTTPException(401/429) for an invalid link; QuotaDenied for an exhausted quota."""
         token = bearer(request)
-        if not valid_shape(token):
-            raise HTTPException(401, QuotaDenied('invalid').message)
-        invite_id = hash_token(token)
+        version = None
+        if settings.auth_mode == 'accounts':
+            session = read_session(settings.session_secret, token)
+            if session is None:
+                raise HTTPException(401, QuotaDenied('session').message)
+            invite_id, version = session
+        else:
+            if not valid_shape(token):
+                raise HTTPException(401, QuotaDenied('invalid').message)
+            invite_id = hash_token(token)
         if app.state.guard.rejected(invite_id):
             raise HTTPException(401, QuotaDenied('invalid').message)
         if not app.state.guard.allow_lookup(invite_id):
             raise HTTPException(429, 'Trop de tentatives avec un lien invalide. Réessayez dans une minute.')
         try:
-            return await (app.state.quota.reserve(invite_id) if reserve else app.state.quota.peek(invite_id))
+            return await (app.state.quota.reserve(invite_id, version) if reserve else app.state.quota.peek(invite_id, version))
         except QuotaDenied as denied:
             if denied.code == 'invalid':
                 app.state.guard.record_bad(invite_id)
-            if denied.code in {'invalid', 'inactive', 'expired'}:
+            if denied.code in {'invalid', 'inactive', 'expired', 'session'}:
                 raise HTTPException(401, denied.message) from None
             raise
         except Exception:
             logger.exception('quota store unavailable')
             raise HTTPException(503, 'Le contrôle des quotas est momentanément indisponible. Réessayez dans un instant.') from None
+
+    @app.post('/api/login')
+    async def login(payload: LoginRequest):
+        """Identifier + password of an account created by the administrator; returns a session token."""
+        if settings.auth_mode != 'accounts':
+            raise HTTPException(404, 'Not Found')
+        username = normalize_username(payload.username)
+        if app.state.logins.blocked(username):
+            raise HTTPException(429, 'Trop de tentatives. Réessayez dans quelques minutes.')
+        try:
+            account = await app.state.quota.get_account(username) if username else None
+        except Exception:
+            logger.exception('account store unavailable')
+            raise HTTPException(503, 'La connexion est momentanément indisponible. Réessayez dans un instant.') from None
+        genuine = await asyncio.to_thread(verify_password, payload.password, (account or {}).get('password_hash'))
+        if not genuine:
+            app.state.logins.failed(username)
+            raise HTTPException(401, 'Identifiant ou mot de passe incorrect.')
+        try:
+            app.state.quota.check_invite(account, app.state.quota.now())
+        except QuotaDenied as denied:
+            raise HTTPException(403, 'Ce compte a expiré.' if denied.code == 'expired' else 'Ce compte a été désactivé.') from None
+        app.state.logins.succeeded(username)
+        token, expires = make_session(settings.session_secret, username, password_version(account['password_hash']), settings.session_days)
+        return {'token': token, 'label': account.get('label', ''), 'expires_at': expires}
 
     @app.get('/api/me')
     async def me(request: Request):

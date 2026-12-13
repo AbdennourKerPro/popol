@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api, BusyError, chat, sendFeedback } from './lib/api';
-import { getInvite } from './lib/invite';
+import { api, BusyError, chat, login, sendFeedback } from './lib/api';
+import { clearSession, getInvite } from './lib/invite';
 import { cleanProfile, loadProfile, MAX_PROFILE, PROFILE_CHOICES, saveProfile } from './lib/profile';
 import { stripInline } from './lib/richText';
 import { sharedQuestion, shareAnswer, shareUrl, withoutQuestion } from './lib/share';
@@ -10,6 +10,7 @@ import { FOR_ME, pickSuggestions } from './content/suggestions';
 import Accueil from './components/Accueil';
 import APropos from './components/APropos';
 import Attente from './components/Attente';
+import Connexion from './components/Connexion';
 import Lateral, { BarreMobile } from './components/Lateral';
 import LiensUtiles from './components/LiensUtiles';
 import { AssistantMessage, UserMessage } from './components/Message';
@@ -67,13 +68,20 @@ export default function App() {
   useEffect(() => {
     api<Status>('/api/status').then(setStatus).catch(() => setError('Connexion à Chati indisponible. Vérifiez que le serveur est démarré.'));
   }, []);
-  useEffect(() => {
-    if (!status?.beta_mode) return;
-    if (!getInvite()) { setAccessError('Cette bêta est sur invitation. Ouvrez le lien personnel qui vous a été envoyé.'); return; }
+  const accounts = status?.auth_mode === 'accounts';
+  const checkAccess = useCallback(() => {
+    if (!getInvite()) { setAccessError(accounts ? '' : 'Cette bêta est sur invitation. Ouvrez le lien personnel qui vous a été envoyé.'); setQuota(null); return; }
     api<Quota & { label?: string }>('/api/me')
       .then(q => { setQuota(q); setAccessError(''); })
-      .catch(e => setAccessError(e instanceof Error ? e.message : 'Accès impossible.'));
-  }, [status?.beta_mode]);
+      .catch(e => {
+        if (accounts) clearSession();  // expired or revoked session: back to the sign-in form
+        setQuota(null); setAccessError(e instanceof Error ? e.message : 'Accès impossible.');
+      });
+  }, [accounts]);
+  useEffect(() => { if (status?.beta_mode) checkAccess(); }, [status?.beta_mode, checkAccess]);
+  const signIn = async (username: string, password: string) => { await login(username, password); checkAccess(); };
+  const signOut = () => { clearSession(); setQuota(null); setAccessError(''); };
+  const needsLogin = accounts && !quota && (!getInvite() || !!accessError);
   useEffect(() => {
     // Keep only the audiences this server knows (annotations may be absent).
     if (status) setProfile(old => cleanProfile(old, (status.publics ?? []).map(p => p.id)));
@@ -229,6 +237,7 @@ export default function App() {
         onUsefulLinks={() => { setUsefulLinks(true); setMobileMenu(false); }} onInfo={() => { setInfo(true); setMobileMenu(false); }} />
       <BarreMobile onMenu={() => setMobileMenu(true)} />
       <main className="main">
+        {needsLogin ? <Connexion message={accessError} onLogin={signIn} /> : <>
         {storageError && (
           <div className="avertissement-stockage" role="status">
             L’historique local est indisponible. Cette conversation reste accessible jusqu’à la fermeture de la page.
@@ -261,9 +270,10 @@ export default function App() {
               quota={quota} retryLeft={busyRetry?.left ?? null} profile={profile} researchMode={researchMode}
               placeholder={messages.length ? 'Une autre question ?' : 'Une question sur le programme ?'}
               onDraft={setDraft} onSubmit={() => send(draft)} onStop={stop} onCancelRetry={cancelRetry} onCloseError={() => setError('')}
-              onClearProfile={() => updateProfile([])} onToggleResearch={() => setResearchMode(value => !value)} onInfo={() => setInfo(true)} />
+              onClearProfile={() => updateProfile([])} onSignOut={accounts ? signOut : undefined} onToggleResearch={() => setResearchMode(value => !value)} onInfo={() => setInfo(true)} />
           </>
         )}
+        </>}
       </main>
       {panel && <SourcePanel sources={panel.sources} active={panel.active} close={closePanel} />}
       {info && <APropos status={status} onClose={() => setInfo(false)} />}

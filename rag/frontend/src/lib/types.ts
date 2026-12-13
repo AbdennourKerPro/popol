@@ -1,6 +1,8 @@
 export interface Source {
-  id: string; type: 'mesure' | 'texte_explicatif' | 'web'; categorie?: 'cle' | 'complementaire' | 'sous_mesure' | null; section: string; subsection: string;
+  id: string; type: 'mesure' | 'texte_explicatif' | 'web'; categorie?: 'cle' | 'complementaire' | 'sous_mesure' | 'plan' | null; section: string; subsection: string;
   text: string; source_url: string; corpus_version: string;
+  /** `plan`: one of the thematic plans, complementary documents of the programme. */
+  document?: 'livre' | 'plan'; role?: 'mesure' | 'proposition' | 'strategie' | 'constat' | 'encart' | null; plan_label?: string | null;
   title?: string; publisher?: string; retrieved_at?: string;
 }
 /** `standalone`: the question makes sense without the conversation (it can be shared as a link). */
@@ -21,8 +23,8 @@ export interface Feedback { rating: 'up' | 'down'; reason?: FeedbackReason | nul
 export interface ChatMessage extends ChatOptions { id: string; role: 'user' | 'assistant'; content: string; answer?: Answer; feedback?: Feedback }
 export interface Conversation { id: string; title: string; messages: ChatMessage[]; updated: number }
 export interface Status {
-  measure_count: number; text_count: number; index_ready: boolean; index_message: string | null;
+  measure_count: number; text_count: number; plan_count?: number; plan_measure_count?: number; index_ready: boolean; index_message: string | null;
   generation_available: boolean; consultation_mode: boolean; retrieval_mode: string; model: string;
-  web_search_enabled: boolean; web_available: boolean; provider?: string; beta_mode?: boolean;
+  web_search_enabled: boolean; web_available: boolean; provider?: string; beta_mode?: boolean; auth_mode?: 'links' | 'accounts';
   publics?: { id: string; label: string }[];
 }

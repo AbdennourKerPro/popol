@@ -71,3 +71,8 @@ class FeedbackRequest(StrictModel):
         if self.reason is not None and self.rating != 'down':
             raise ValueError("Un motif accompagne seulement un avis négatif")
         return self
+
+
+class LoginRequest(StrictModel):
+    username: str = Field(max_length=64)
+    password: str = Field(max_length=200)

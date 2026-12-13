@@ -1,0 +1,98 @@
+{
+  "source": "https://melenchon2027.fr/programme/plans-thematiques/",
+  "extrait_le": "2026-12-13T00:58:19.279410+00:00",
+  "fichier_source_sha256": "b9c74a378442a5f84986cd7021ccf453100d59f40834343e65fe65c21d5cf6cd",
+  "mesures_du_livre_sha256": "c83dd9775203ad3ded1d5236c7e4192026057f1c99661d3ec99d6c3018cd0781",
+  "plans": 12,
+  "passages": 1651,
+  "mesures": 1019,
+  "equivalentes_au_livre": 100,
+  "equivalentes_version_du_plan": 18,
+  "proches_du_livre": 83,
+  "par_plan": {
+    "ruralite": {
+      "mesures": 82,
+      "constat": 11,
+      "strategie": 8,
+      "proposition": 30,
+      "encart": 1
+    },
+    "esr": {
+      "mesures": 47,
+      "constat": 8,
+      "strategie": 9,
+      "proposition": 49,
+      "encart": 1
+    },
+    "sante": {
+      "mesures": 126,
+      "constat": 23,
+      "strategie": 9,
+      "proposition": 31,
+      "encart": 1
+    },
+    "pauvrete": {
+      "mesures": 32,
+      "constat": 19,
+      "strategie": 12,
+      "proposition": 40,
+      "encart": 2
+    },
+    "enfance": {
+      "mesures": 104,
+      "constat": 12,
+      "strategie": 12,
+      "proposition": 26,
+      "encart": 0
+    },
+    "mer": {
+      "mesures": 141,
+      "constat": 6,
+      "strategie": 3,
+      "proposition": 32,
+      "encart": 0
+    },
+    "feminisme": {
+      "mesures": 95,
+      "constat": 24,
+      "strategie": 11,
+      "proposition": 31,
+      "encart": 0
+    },
+    "handicap": {
+      "mesures": 48,
+      "constat": 11,
+      "strategie": 9,
+      "proposition": 17,
+      "encart": 3
+    },
+    "eau": {
+      "mesures": 51,
+      "constat": 9,
+      "strategie": 9,
+      "proposition": 19,
+      "encart": 1
+    },
+    "condition-animale": {
+      "mesures": 119,
+      "constat": 9,
+      "strategie": 5,
+      "proposition": 24,
+      "encart": 0
+    },
+    "laicite": {
+      "mesures": 7,
+      "constat": 10,
+      "strategie": 9,
+      "proposition": 13,
+      "encart": 2
+    },
+    "outre-mer": {
+      "mesures": 167,
+      "constat": 5,
+      "strategie": 7,
+      "proposition": 59,
+      "encart": 0
+    }
+  }
+}

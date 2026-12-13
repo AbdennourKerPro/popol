@@ -23,6 +23,7 @@ TOKEN_SHAPE = re.compile(r'^[A-Za-z0-9_-]{20,128}$')
 MESSAGES = {
     'invalid': 'Lien d’accès invalide. Utilisez le lien personnel qui vous a été envoyé.',
     'inactive': 'Ce lien d’accès a été désactivé.',
+    'session': 'Votre session a pris fin. Connectez-vous de nouveau.',
     'expired': 'Ce lien d’accès a expiré.',
     'user_exhausted': 'Vous avez utilisé toutes vos questions du jour. Elles reviennent demain ; vous pouvez en attendant consulter les mesures du programme.',
     'budget_exhausted': 'La bêta a atteint sa capacité gratuite du jour. Elle reprend demain ; vous pouvez en attendant consulter les mesures du programme.',
@@ -89,9 +90,11 @@ class BaseStore:
         reset = (user_now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
         return user_now.strftime('%Y-%m-%d'), now.astimezone(self.budget_tz).strftime('%Y-%m-%d'), reset.isoformat()
 
-    def check_invite(self, invite, now):
+    def check_invite(self, invite, now, version=None):
         if invite is None:
             raise QuotaDenied('invalid')
+        if version is not None and invite.get('password_version') != version:
+            raise QuotaDenied('session')  # password changed since this session was opened
         if not invite.get('active', True):
             raise QuotaDenied('inactive')
         expires = _aware(invite.get('expires_at'))
@@ -99,11 +102,11 @@ class BaseStore:
             raise QuotaDenied('expired')
         return int(invite.get('daily_limit') or self.s.invite_daily_limit)
 
-    def decide(self, invite, usage, budget, invite_id):
+    def decide(self, invite, usage, budget, invite_id, version=None):
         """Pure decision from the three documents; returns the new counters or raises."""
         now = self.now()
         day, budget_day, resets = self.keys()
-        limit = self.check_invite(invite, now)
+        limit = self.check_invite(invite, now, version)
         used = int((usage or {}).get('count', 0))
         grant = Grant(invite_id, (invite or {}).get('label', ''), day, budget_day, limit, used, resets)
         if used >= limit:
@@ -114,10 +117,10 @@ class BaseStore:
         grant.used, grant.reserved = used + 1, True
         return grant, requests + 1
 
-    async def peek(self, invite_id):
+    async def peek(self, invite_id, version=None):
         raise NotImplementedError
 
-    async def reserve(self, invite_id):
+    async def reserve(self, invite_id, version=None):
         raise NotImplementedError
 
     async def commit_tokens(self, grant, tokens):
@@ -152,18 +155,34 @@ class MemoryStore(BaseStore):
                                            'created_at': self.now(), 'expires_at': self.now() + timedelta(days=days) if days else None}
         return token
 
-    async def peek(self, invite_id):
+    async def create_account(self, username, label, password_hash, daily_limit=None, days=None):
+        from .accounts import password_version
+        if username in self.invites:
+            raise ValueError(f'Le compte {username} existe déjà.')
+        self.invites[username] = {'label': label, 'daily_limit': daily_limit, 'active': True, 'password_hash': password_hash,
+                                  'password_version': password_version(password_hash), 'created_at': self.now(),
+                                  'expires_at': self.now() + timedelta(days=days) if days else None}
+
+    async def get_account(self, username):
+        account = self.invites.get(username)
+        return dict(account) if account and 'password_hash' in account else None
+
+    async def set_password(self, username, password_hash):
+        from .accounts import password_version
+        self.invites[username].update(password_hash=password_hash, password_version=password_version(password_hash))
+
+    async def peek(self, invite_id, version=None):
         async with self._lock:
             day, budget_day, resets = self.keys()
             invite = self.invites.get(invite_id)
-            limit = self.check_invite(invite, self.now())
+            limit = self.check_invite(invite, self.now(), version)
             used = int(self.usage.get((invite_id, day), {}).get('count', 0))
             return Grant(invite_id, invite.get('label', ''), day, budget_day, limit, used, resets)
 
-    async def reserve(self, invite_id):
+    async def reserve(self, invite_id, version=None):
         async with self._lock:
             day, budget_day, _ = self.keys()
-            grant, requests = self.decide(self.invites.get(invite_id), self.usage.get((invite_id, day)), self.budget.get(budget_day), invite_id)
+            grant, requests = self.decide(self.invites.get(invite_id), self.usage.get((invite_id, day)), self.budget.get(budget_day), invite_id, version)
             self.usage.setdefault((invite_id, day), {})['count'] = grant.used
             self.budget.setdefault(budget_day, {})['requests'] = requests
             return grant
@@ -190,7 +209,7 @@ class MemoryStore(BaseStore):
 
 class FirestoreStore(BaseStore):
     """Cloud Firestore through the Firebase Admin SDK (async client). Collections:
-    <prefix>_invites/{sha256}, <prefix>_usage/{sha256}_{day}, <prefix>_budget/{day},
+    <prefix>_invites/{sha256 of a link | account identifier}, <prefix>_usage/{sha256}_{day}, <prefix>_budget/{day},
     <prefix>_feedback/{auto id} (anonymous ratings, deleted after 90 days through expire_at)."""
 
     def __init__(self, settings, db=None, now=None):
@@ -226,15 +245,15 @@ class FirestoreStore(BaseStore):
     def data(snapshot):
         return snapshot.to_dict() if snapshot.exists else None
 
-    async def peek(self, invite_id):
+    async def peek(self, invite_id, version=None):
         day, budget_day, resets = self.keys()
         invite_ref, usage_ref, _ = self.refs(invite_id, day, budget_day)
         invite = self.data(await invite_ref.get())
-        limit = self.check_invite(invite, self.now())
+        limit = self.check_invite(invite, self.now(), version)
         usage = self.data(await usage_ref.get())
         return Grant(invite_id, invite.get('label', ''), day, budget_day, limit, int((usage or {}).get('count', 0)), resets)
 
-    async def reserve(self, invite_id):
+    async def reserve(self, invite_id, version=None):
         from google.cloud import firestore
         day, budget_day, _ = self.keys()
         invite_ref, usage_ref, budget_ref = self.refs(invite_id, day, budget_day)
@@ -246,7 +265,7 @@ class FirestoreStore(BaseStore):
             usage = self.data(await usage_ref.get(transaction=transaction))
             budget = self.data(await budget_ref.get(transaction=transaction))
             try:
-                grant, requests = self.decide(invite, usage, budget, invite_id)
+                grant, requests = self.decide(invite, usage, budget, invite_id, version)
             except QuotaDenied as denied:
                 return denied
             transaction.set(usage_ref, {'invite_id': invite_id, 'day': day, 'count': grant.used,
@@ -302,6 +321,26 @@ class FirestoreStore(BaseStore):
             'created_at': firestore.SERVER_TIMESTAMP,
             'expires_at': self.now() + timedelta(days=days) if days else None})
         return token
+
+    async def create_account(self, username, label, password_hash, daily_limit=None, days=None):
+        from google.cloud import firestore
+        from google.api_core.exceptions import AlreadyExists
+        from .accounts import password_version
+        try:
+            await self.invites.document(username).create({
+                'label': label, 'daily_limit': daily_limit, 'active': True, 'password_hash': password_hash,
+                'password_version': password_version(password_hash), 'created_at': firestore.SERVER_TIMESTAMP,
+                'expires_at': self.now() + timedelta(days=days) if days else None})
+        except AlreadyExists:
+            raise ValueError(f'Le compte {username} existe déjà.') from None
+
+    async def get_account(self, username):
+        account = self.data(await self.invites.document(username).get())
+        return account if account and 'password_hash' in account else None
+
+    async def set_password(self, username, password_hash):
+        from .accounts import password_version
+        await self.invites.document(username).update({'password_hash': password_hash, 'password_version': password_version(password_hash)})
 
     async def set_active(self, invite_id, active):
         await self.invites.document(invite_id).update({'active': active})
