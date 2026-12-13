@@ -3,7 +3,9 @@
 # qui extrait la dernière archive dans /opt/chati/rel). Idempotent : attend les secrets SSM, puis
 # construit et (re)démarre quand l'archive, un secret ou les conteneurs ont changé.
 # Secrets SSM (SecureString, /chati/...) : OPENAI_API_KEY (ou GROQ_API_KEY), FIREBASE_PROJECT_ID,
-# FIREBASE_SERVICE_ACCOUNT_JSON, SESSION_SECRET.
+# FIREBASE_SERVICE_ACCOUNT_JSON, SESSION_SECRET. Facultatif : DOMAIN (String), nom de domaine public
+# (ex. chatin.abdennour.tech, enregistrement DNS A vers l'IP élastique, sans proxy) ; l'adresse sslip.io
+# y redirige alors.
 set -euo pipefail
 R=${AWS_REGION:-eu-north-1}; D=/opt/chati; REL=$D/rel; cd $D
 HOST=$(cat $D/host)
@@ -28,11 +30,12 @@ if [ -z "$cur" ] || [ "$(printf '%s\n%s\n' "$BUILDX_MIN" "$cur" | sort -V | head
   curl -fSL "https://github.com/docker/buildx/releases/download/$BUILDX_PIN/buildx-$BUILDX_PIN.linux-arm64" -o /usr/local/lib/docker/cli-plugins/docker-buildx
   chmod +x /usr/local/lib/docker/cli-plugins/docker-buildx
 fi
+DOMAIN=$(p DOMAIN)
 OPENAI=$(p OPENAI_API_KEY); GROQ=$(p GROQ_API_KEY); FB=$(p FIREBASE_SERVICE_ACCOUNT_JSON); FBP=$(p FIREBASE_PROJECT_ID); SS=$(p SESSION_SECRET)
 if { [ -z "$OPENAI" ] && [ -z "$GROQ" ]; } || [ -z "$FB" ] || [ -z "$FBP" ] || [ -z "$SS" ]; then
   echo "EN ATTENTE : renseignez /chati/OPENAI_API_KEY, /chati/FIREBASE_PROJECT_ID, /chati/FIREBASE_SERVICE_ACCOUNT_JSON (SSM)"; exit 3
 fi
-STATE=$(printf '%s' "$(sha256sum $D/release.tar.gz | cut -d' ' -f1)$OPENAI$GROQ$FB$FBP$SS" | sha256sum | cut -d' ' -f1)
+STATE=$(printf '%s' "$(sha256sum $D/release.tar.gz | cut -d' ' -f1)$OPENAI$GROQ$FB$FBP$SS$DOMAIN" | sha256sum | cut -d' ' -f1)
 if [ "$(cat state 2>/dev/null || true)" = "$STATE" ] && [ -n "$(docker compose -f compose.yaml ps -q app 2>/dev/null)" ]; then exit 0; fi
 echo "déploiement $(date -u +%FT%TZ)"
 rm -rf src && cp -r "$REL" src
@@ -64,7 +67,12 @@ DAILY_REQUEST_CAP=${DAILY_REQUEST_CAP:-200}
 MAX_CONCURRENT_REQUESTS=2
 EOT
 rm -f firebase.json; printf '%s' "$FB" > firebase.json; chown 1000:1000 firebase.json; chmod 400 firebase.json
-printf '{$HOST} {\n  reverse_proxy app:8080 {\n    flush_interval -1\n  }\n}\n' > Caddyfile
+if [ -n "$DOMAIN" ]; then
+  # Le domaine public sert Chati ; l'adresse sslip.io d'origine y redirige.
+  printf '{$DOMAIN} {\n  reverse_proxy app:8080 {\n    flush_interval -1\n  }\n}\n{$HOST} {\n  redir https://{$DOMAIN}{uri} permanent\n}\n' > Caddyfile
+else
+  printf '{$HOST} {\n  reverse_proxy app:8080 {\n    flush_interval -1\n  }\n}\n' > Caddyfile
+fi
 cat > compose.yaml <<EOT
 services:
   app:
@@ -85,6 +93,7 @@ services:
     ports: ["80:80", "443:443"]
     environment:
       HOST: $HOST
+      DOMAIN: ${DOMAIN:-$HOST}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -95,4 +104,4 @@ volumes:
 EOT
 docker compose -f compose.yaml up -d --build --force-recreate
 printf '%s' "$STATE" > state
-echo "OK : https://$HOST"
+echo "OK : https://${DOMAIN:-$HOST}"
