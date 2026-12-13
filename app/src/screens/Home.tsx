@@ -28,7 +28,7 @@ export function Home() {
             <span>Réponds à quelques questions sur ton quotidien et découvre les mesures qui te concernent.</span>
             <span className="mode-cta">C’est parti <ArrowRight size={18} strokeWidth={2.6} /></span>
           </a>
-          <a className="mode-card mode-quotidien" href="#quotidien">
+          <a className="mode-card mode-quotidien" href="./ville-3d.html">
             <span className="mode-icon"><MapPin size={30} strokeWidth={2.4} /></span>
             <strong>Le programme au quotidien</strong>
             <span>Des quais de la gare à la cour de l’école, où veux-tu t’arrêter ?</span>

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Minimize, BookOpen, List, Maximize, Minus, Plus, Pause, Play, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Box, Eye, EyeOff, Minimize, BookOpen, List, Maximize, Minus, Plus, Pause, Play, X } from 'lucide-react';
 import { MeasureQuote, Footnote } from '../components/common';
 import { LIEUX_DU_QUOTIDIEN as lieux, quartiers, type Quartier, type Lieu } from '../content/quotidien';
 import { mesure } from '../lib/programme';
@@ -183,6 +183,7 @@ export function Quotidien({ onHome }: { onHome: () => void }) {
               <h3>{scene.question}</h3>
               <MeasureQuote mesure={mesure(scene.mesureId)} compact />
             </div>
+            <a className="ville-explorer" href={`./ville-3d.html#${lieu.id}/${scene.id}`}><Box size={18} />Voir ce lieu en 3D<ArrowRight size={18} /></a>
             <h3>Poursuivre la balade</h3>
             <nav className="ville-liste">
               {lieu.voisins.map(v => {
@@ -191,6 +192,7 @@ export function Quotidien({ onHome }: { onHome: () => void }) {
               })}
             </nav>
           </> : <>
+            <a className="ville-explorer" href="./ville-3d.html"><Box size={18} />Explorer la ville en 3D<ArrowRight size={18} /></a>
             <Annuaire />
             <a className="ville-explorer" href="#explorer"><BookOpen size={18} />Parcourir toutes les mesures<ArrowRight size={18} /></a>
             <Footnote />

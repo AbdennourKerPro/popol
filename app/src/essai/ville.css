@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 42% 42%,#fff5d8,#bbdedb 65%,#8abfca);font:600 15px 'Public Sans',sans-serif;color:#302243}
+canvas{display:block;width:100vw;height:100dvh;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer,aside,dialog{position:fixed;z-index:1;background:#fffaf0;border:0;border-radius:20px;box-shadow:0 6px 26px #30224324;color:inherit}
+header{left:18px;top:18px;display:flex;align-items:center;gap:6px;padding:12px 18px 12px 6px}
+header a{display:grid;place-items:center;padding:11px;color:#4c0297}
+h1{font-size:clamp(18px,1.6vw,24px);letter-spacing:-.04em;margin:0 0 4px}
+p{margin:0;font-size:13px}
+footer{bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;white-space:nowrap}
+button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:12px 15px;border-radius:15px;text-decoration:none}
+button:hover,a:hover{background:#ece3f5}
+#lieux,[aria-current=page]{background:#4c0297;color:white}
+aside{right:18px;top:50%;transform:translateY(-50%);padding:20px;width:min(370px,39vw);max-height:calc(100dvh - 124px);overflow:auto}
+aside button,dialog button{float:right;padding:0 6px;font-size:26px}
+h2{font-size:23px;margin:0 0 18px}
+h3{margin:18px 0 10px;font-size:17px}
+h4{margin-bottom:10px}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{background:#ede4f6;color:#4c0297;font-size:14px;padding:11px 12px}
+blockquote{font:17px/1.46 Georgia,serif;margin:12px 0}
+small{display:block;color:#615869;line-height:1.45}
+#source{display:inline-block;color:#4c0297;margin-top:8px;font-size:14px;padding:2px 0}
+dialog{width:min(440px,93vw);padding:22px}
+dialog::backdrop{background:#24133955}
+dialog h3{width:100%;margin:12px 0 5px}
+@media(max-width:730px){
+  header{top:12px;left:12px;padding:8px 12px 8px 3px;right:12px;width:fit-content}
+  .lecture header{display:none}
+  footer{bottom:9px;gap:0}
+  footer>*{padding:12px 7px;font-size:12px}
+  aside{width:auto;top:47dvh;bottom:67px;transform:none;right:9px;left:9px;padding:16px}
+  h2{font-size:20px;margin-bottom:12px}
+  blockquote{font-size:16px}
+}
