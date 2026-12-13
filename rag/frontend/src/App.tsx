@@ -5,7 +5,7 @@ import { cleanProfile, loadProfile, MAX_PROFILE, PROFILE_CHOICES, saveProfile } 
 import { stripInline } from './lib/richText';
 import { sharedQuestion, shareAnswer, shareUrl, withoutQuestion } from './lib/share';
 import { loadConversations, saveConversations } from './lib/storage';
-import type { Answer, AnswerBlock, ChatMessage, ChatOptions, Conversation, Feedback, Quota, Source, Status } from './lib/types';
+import type { Answer, AnswerBlock, ChatMessage, ChatOptions, Conversation, Feedback, Quota, ReportContext, Source, Status } from './lib/types';
 import { FOR_ME, pickSuggestions } from './content/suggestions';
 import Accueil from './components/Accueil';
 import APropos from './components/APropos';
@@ -13,6 +13,8 @@ import Attente from './components/Attente';
 import Connexion from './components/Connexion';
 import Lateral, { BarreMobile } from './components/Lateral';
 import LiensUtiles from './components/LiensUtiles';
+import Retours from './components/Retours';
+import Signalement from './components/Signalement';
 import { AssistantMessage, UserMessage } from './components/Message';
 import Saisie from './components/Saisie';
 import SourcePanel from './components/SourcePanel';
@@ -41,6 +43,9 @@ export default function App() {
   const [copied, setCopied] = useState<string | null>(null);
   const [researchMode, setResearchMode] = useState(false);
   const [quota, setQuota] = useState<Quota | null>(null);
+  const [admin, setAdmin] = useState(false);
+  const [report, setReport] = useState<{ context: ReportContext | null } | null>(null);
+  const [adminView, setAdminView] = useState(false);
   const [accessError, setAccessError] = useState('');
   const [busyRetry, setBusyRetry] = useState<{ left: number; text: string; options: ChatOptions } | null>(null);
   const [shared, setShared] = useState<string | null>(null);
@@ -72,7 +77,7 @@ export default function App() {
   const checkAccess = useCallback(() => {
     if (!getInvite()) { setAccessError(accounts ? '' : 'Cette bêta est sur invitation. Ouvrez le lien personnel qui vous a été envoyé.'); setQuota(null); return; }
     api<Quota & { label?: string }>('/api/me')
-      .then(q => { setQuota(q); setAccessError(''); })
+      .then(q => { setQuota(q); setAdmin(!!q.admin); setAccessError(''); })
       .catch(e => {
         if (accounts) clearSession();  // expired or revoked session: back to the sign-in form
         setQuota(null); setAccessError(e instanceof Error ? e.message : 'Accès impossible.');
@@ -80,7 +85,15 @@ export default function App() {
   }, [accounts]);
   useEffect(() => { if (status?.beta_mode) checkAccess(); }, [status?.beta_mode, checkAccess]);
   const signIn = async (username: string, password: string) => { await login(username, password); checkAccess(); };
-  const signOut = () => { clearSession(); setQuota(null); setAccessError(''); };
+  const signOut = () => { clearSession(); setQuota(null); setAdmin(false); setAdminView(false); setAccessError(''); };
+  // Reports belong to a signed-in account of the beta.
+  const canReport = !!status?.beta_mode && !!quota && !accessError;
+  const closeReport = useCallback(() => setReport(null), []);
+  function reportAnswer(mi: number) {
+    const message = messages[mi], question = messages[mi - 1];
+    setReport({ context: { question: question?.role === 'user' ? question.content.slice(0, 4000) : '', answer: message.content.slice(0, 8000),
+      request_id: message.answer?.request_id, source_ids: (message.answer?.sources ?? []).filter(s => s.type !== 'web').map(s => s.id).slice(0, 20) } });
+  }
   const needsLogin = accounts && !quota && (!getInvite() || !!accessError);
   useEffect(() => {
     // Keep only the audiences this server knows (annotations may be absent).
@@ -133,7 +146,7 @@ export default function App() {
   }
   function cancelRetry() { if (busyRetry) setDraft(busyRetry.text); setBusyRetry(null); }
   function select(id: string | null) {
-    stop(); setBusyRetry(null); setCurrent(id); setDraft(''); setError(''); setMobileMenu(false); setUsefulLinks(false);
+    stop(); setBusyRetry(null); setCurrent(id); setDraft(''); setError(''); setMobileMenu(false); setUsefulLinks(false); setAdminView(false);
     const last = conversations.find(c => c.id === id)?.messages.filter(m => m.role === 'user').at(-1);
     setResearchMode((last?.research ?? false) && !!status?.web_available);
     textarea.current?.focus();
@@ -234,7 +247,9 @@ export default function App() {
       {mobileMenu && <button className="voile-lateral" onClick={() => setMobileMenu(false)} aria-label="Fermer le menu" tabIndex={-1} />}
       <Lateral conversations={conversations} current={current} open={mobileMenu} filter={filter} status={status}
         onFilter={setFilter} onSelect={select} onRename={rename} onRemove={remove} onClose={() => setMobileMenu(false)}
-        onUsefulLinks={() => { setUsefulLinks(true); setMobileMenu(false); }} onInfo={() => { setInfo(true); setMobileMenu(false); }} />
+        onUsefulLinks={() => { setUsefulLinks(true); setAdminView(false); setMobileMenu(false); }} onInfo={() => { setInfo(true); setMobileMenu(false); }}
+        onReport={canReport ? () => { setReport({ context: null }); setMobileMenu(false); } : undefined}
+        onAdmin={canReport && admin ? () => { setAdminView(true); setUsefulLinks(false); setMobileMenu(false); } : undefined} />
       <BarreMobile onMenu={() => setMobileMenu(true)} />
       <main className="main">
         {needsLogin ? <Connexion message={accessError} onLogin={signIn} /> : <>
@@ -243,7 +258,7 @@ export default function App() {
             L’historique local est indisponible. Cette conversation reste accessible jusqu’à la fermeture de la page.
           </div>
         )}
-        {usefulLinks ? <LiensUtiles onBack={() => setUsefulLinks(false)} /> : (
+        {adminView ? <Retours onBack={() => setAdminView(false)} /> : usefulLinks ? <LiensUtiles onBack={() => setUsefulLinks(false)} /> : (
           <>
             <div className={`conversation-area ${messages.length ? 'has-messages' : ''}`}>
               {!messages.length ? (
@@ -259,7 +274,8 @@ export default function App() {
                       onSend={(text, options) => send(text, false, options)}
                       onCopy={() => copy(message)} onShare={question => share(message, question)}
                       onShareImage={question => shareImage(message, question)} onRate={feedback => rate(message, feedback)}
-                      onToggleReasons={() => setReasonFor(reasonFor === message.id ? null : message.id)} onRephrase={() => rephrase(mi)} />
+                      onToggleReasons={() => setReasonFor(reasonFor === message.id ? null : message.id)} onRephrase={() => rephrase(mi)}
+                      onReport={canReport ? () => reportAnswer(mi) : undefined} />
                   )))}
                   {busy && <Attente stage={stage} found={found} draftBlocks={draftBlocks} />}
                   <div ref={end} />
@@ -277,6 +293,7 @@ export default function App() {
       </main>
       {panel && <SourcePanel sources={panel.sources} active={panel.active} close={closePanel} />}
       {info && <APropos status={status} onClose={() => setInfo(false)} />}
+      {report && <Signalement context={report.context} onClose={closeReport} />}
     </div>
   );
 }

@@ -71,15 +71,19 @@ def test_firestore_feedback_expires_after_90_days():
     class Collection:
         async def add(self, doc):
             added.append(doc)
+            return None, type('Ref', (), {'id': 'r1'})()
 
     class DB:
         def collection(self, name):
-            assert name.endswith(('_invites', '_usage', '_budget', '_feedback'))
+            assert name.endswith(('_invites', '_usage', '_budget', '_feedback', '_reports'))
             return Collection()
 
     store = FirestoreStore(replace(Settings(), quota_collection_prefix='chati'), db=DB())
     asyncio.run(store.record_feedback({'rating': 'up'}))
     assert added[0]['rating'] == 'up' and (added[0]['expire_at'] - store.now()).days in (89, 90)
+    # Reports are kept a year.
+    assert asyncio.run(store.add_report({'message': 'bug'})) == 'r1'
+    assert (added[1]['expire_at'] - store.now()).days in (364, 365)
 
 
 def test_admin_summary_counts_ratings_reasons_and_themes():

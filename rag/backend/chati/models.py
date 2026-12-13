@@ -57,6 +57,27 @@ class GeneratedAnswer(StrictModel):
     suivis: list[str] = Field(default_factory=list)  # more than three are cut by the server
 
 
+class ReportContext(StrictModel):
+    """The answer a report is about, attached only when the user chooses to."""
+    question: str = Field(default='', max_length=4000)
+    answer: str = Field(default='', max_length=8000)
+    request_id: UUID | None = None
+    source_ids: list[str] = Field(default_factory=list, max_length=20)
+
+
+class ReportRequest(StrictModel):
+    """A bug, a wrong answer or a suggestion sent from an account."""
+    category: Literal["bug", "reponse", "suggestion", "autre"]
+    message: str = Field(min_length=5, max_length=4000)
+    context: ReportContext | None = None
+
+
+class ReportUpdate(StrictModel):
+    """An administrator processes a report: its status, and an optional reply shown to its author."""
+    status: Literal["nouveau", "en_cours", "resolu", "ecarte"]
+    reply: str | None = Field(default=None, max_length=2000)
+
+
 class FeedbackRequest(StrictModel):
     """A thumbs up or down on one answer. Neither the question nor the answer is sent."""
     request_id: UUID

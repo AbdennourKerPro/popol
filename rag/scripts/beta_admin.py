@@ -2,13 +2,15 @@
 """Manage beta accounts and invitation links in Firestore (run from your own machine, never from the web app).
 
   python scripts/beta_admin.py create "Prénom Nom" [--limit 5] [--days 30]
-  python scripts/beta_admin.py account <identifiant> "Prénom Nom" [--limit 5] [--days 30] [--password ...]
+  python scripts/beta_admin.py account <identifiant> "Prénom Nom" [--limit 5] [--days 30] [--password ...] [--admin]
+  python scripts/beta_admin.py admin <identifiant> [--off]   # donne (ou retire) l'accès aux signalements de tous les comptes
   python scripts/beta_admin.py password <identifiant> [--password ...]   # nouveau mot de passe (ferme les sessions ouvertes)
   python scripts/beta_admin.py list
   python scripts/beta_admin.py revoke <id>      # id = the first characters shown by `list`
   python scripts/beta_admin.py restore <id>
   python scripts/beta_admin.py budget           # today's global usage
   python scripts/beta_admin.py feedback         # ratings: totals by rating, reason and theme
+  python scripts/beta_admin.py reports          # the latest reports (bugs, answers, suggestions)
 
 Credentials: Application Default Credentials. Either `gcloud auth application-default login`
 or GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json (kept outside the repository).
@@ -67,11 +69,11 @@ async def main(args):
             sys.exit(f'Mot de passe trop court : {MIN_PASSWORD} caractères au moins.')
         if args.command == 'account':
             try:
-                await store.create_account(username, args.label, hash_password(password), args.limit, args.days)
+                await store.create_account(username, args.label, hash_password(password), args.limit, args.days, admin=args.admin)
             except ValueError as error:
                 sys.exit(str(error))
             limit = args.limit or settings.invite_daily_limit
-            print(f"Compte créé pour « {args.label} » : {limit} questions par jour"
+            print(f"Compte {'administrateur ' if args.admin else ''}créé pour « {args.label} » : {limit} questions par jour"
                   + (f", valable {args.days} jours" if args.days else ", sans date d'expiration"))
         else:
             if not await store.get_account(username):
@@ -87,6 +89,21 @@ async def main(args):
             sys.exit(f"{len(matches)} invitation(s) correspondent à « {args.id} » : précisez l'identifiant.")
         await store.set_active(matches[0]['id'], args.command == 'restore')
         print(f"{matches[0].get('label')} : {'réactivée' if args.command == 'restore' else 'désactivée'}.")
+    elif args.command == 'admin':
+        username = normalize_username(args.username)
+        if not username or not await store.get_account(username):
+            sys.exit(f"Aucun compte « {args.username} ».")
+        await store.set_admin(username, not args.off)
+        print(f"{username} : {'n’est plus' if args.off else 'est'} administrateur (effet immédiat, sans reconnexion).")
+    elif args.command == 'reports':
+        reports = await store.list_reports(limit=args.limit)
+        if not reports:
+            print('Aucun signalement.')
+        for r in reports:
+            print(f"{str(r['created_at'])[:16]}  {r['status']:9} {r['category']:10} {r.get('author_label') or r['author']} ({r['id']})")
+            print('    ' + r['message'].replace('\n', '\n    '))
+            if r.get('reply'):
+                print('    ↳ ' + r['reply'])
     elif args.command == 'feedback':
         print(feedback_summary(await store.feedback_report()))
     else:
@@ -106,6 +123,9 @@ if __name__ == '__main__':
     create = sub.add_parser('create'); create.add_argument('label'); create.add_argument('--limit', type=int); create.add_argument('--days', type=int)
     account = sub.add_parser('account'); account.add_argument('username'); account.add_argument('label')
     account.add_argument('--limit', type=int); account.add_argument('--days', type=int); account.add_argument('--password')
+    account.add_argument('--admin', action='store_true', help='accès aux signalements de tous les comptes')
+    admin = sub.add_parser('admin'); admin.add_argument('username'); admin.add_argument('--off', action='store_true')
+    reports = sub.add_parser('reports'); reports.add_argument('--limit', type=int, default=30)
     reset = sub.add_parser('password'); reset.add_argument('username'); reset.add_argument('--password')
     for name in ('revoke', 'restore'):
         sub.add_parser(name).add_argument('id')

@@ -160,11 +160,28 @@ python scripts/beta_admin.py revoke marie.d                            # désact
 python scripts/beta_admin.py revoke <id>                               # désactive un lien (restore pour le rétablir)
 python scripts/beta_admin.py budget                                    # budget global du jour
 python scripts/beta_admin.py feedback                                  # avis : totaux par note, motif et thème
+python scripts/beta_admin.py admin marie.d [--off]                     # donne (retire) l'accès aux signalements de tous
+python scripts/beta_admin.py reports                                   # derniers signalements, en ligne de commande
 
 # amorcer le cache des réponses (questions d'accueil), serveur lancé ; chaque question nouvelle compte dans le quota du lien
 python scripts/warm_cache.py --base $BETA_BASE_URL --token <jeton> --questions data/faq-questions.txt --output data/programme/answers.jsonl
 # puis reconstruire l'image (le fichier est copié dans l'image) ou redémarrer le serveur local
 ```
+
+### Signalements
+
+Chaque compte peut signaler un problème : depuis le menu (« Signaler un problème ») ou sous une réponse
+(« Signaler », qui propose de joindre la question et la réponse). Quatre types : bug, réponse à revoir,
+suggestion, autre ; 20 signalements par compte et par jour au plus. La personne retrouve ses signalements,
+leur statut et la réponse de l'équipe dans le même dialogue.
+
+Un compte administrateur (`account … --admin`, ou `admin <identifiant>` pour un compte existant, effet
+immédiat) voit en plus « Retours des testeurs » dans le menu : tous les signalements, filtrés par statut
+(nouveau, en cours, résolu, écarté) et par type, avec l'identifiant de l'auteur, son navigateur, et une
+réponse visible par l'auteur. Stockage : collection Firestore `chati_reports`, champ `expire_at` à un an
+(supprimé automatiquement seulement si une règle TTL est configurée sur ce champ, comme pour les avis).
+API : `POST /api/reports`, `GET /api/reports` (les siens), `GET /api/admin/reports` et
+`PATCH /api/admin/reports/{id}` (administrateurs).
 
 Après quelques jours, comparez `budget` (tokens réels par requête) à l'hypothèse de 3 000 et corrigez `LLM_TOKENS_PER_REQUEST`, `DAILY_TOKEN_CAP` et les limites par lien.
 

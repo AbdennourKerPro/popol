@@ -17,7 +17,17 @@ export interface Answer {
   sources: Source[]; mode: 'generated' | 'consultation'; quota?: Quota | null;
   research?: boolean; followups?: Followup[]; related?: Source[];
 }
-export interface Quota { limit: number; used: number; remaining: number; resets_at: string; exhausted: boolean; reason?: string | null; label?: string }
+export interface Quota { limit: number; used: number; remaining: number; resets_at: string; exhausted: boolean; reason?: string | null; label?: string; admin?: boolean }
+export type ReportCategory = 'bug' | 'reponse' | 'suggestion' | 'autre';
+export type ReportStatus = 'nouveau' | 'en_cours' | 'resolu' | 'ecarte';
+/** The answer a report is about, attached only when the user chooses to. */
+export interface ReportContext { question: string; answer: string; request_id?: string; source_ids: string[] }
+export interface Report {
+  id: string; category: ReportCategory; message: string; context: ReportContext | null; status: ReportStatus;
+  reply: string | null; created_at: string; updated_at: string;
+  /** Administrators only. */
+  author?: string; author_label?: string; user_agent?: string; updated_by?: string | null;
+}
 export type FeedbackReason = 'incomplet' | 'hors_sujet' | 'pas_clair' | 'erreur';
 export interface Feedback { rating: 'up' | 'down'; reason?: FeedbackReason | null }
 export interface ChatMessage extends ChatOptions { id: string; role: 'user' | 'assistant'; content: string; answer?: Answer; feedback?: Feedback }
