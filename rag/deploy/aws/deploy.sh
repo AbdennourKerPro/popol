@@ -7,7 +7,24 @@
 set -euo pipefail
 R=${AWS_REGION:-eu-north-1}; D=/opt/chati; REL=$D/rel; cd $D
 HOST=$(cat $D/host)
+# Rapport de diagnostic envoyé dans S3 (diag/diag.txt) à chaque exécution : aucun secret, seulement des états.
+diag() {
+  { echo "== $(date -u +%FT%TZ) exit=$?"; echo "-- secrets non vides :"; for n in OPENAI_API_KEY FIREBASE_PROJECT_ID FIREBASE_SERVICE_ACCOUNT_JSON SESSION_SECRET; do
+      v=$(aws ssm get-parameter --region "$R" --name "/chati/$n" --with-decryption --query Parameter.Value --output text 2>&1 | head -c 200); case "$v" in *rror*|*enied*|*xception*) echo "$n: ERREUR $v";; "") echo "$n: vide";; *) echo "$n: ok";; esac; done
+    echo "-- minuteur :"; systemctl list-timers chati-deploy.timer --no-pager 2>&1 | head -5; systemctl status chati-deploy.service --no-pager 2>&1 | tail -8
+    echo "-- docker :"; docker ps -a --format '{{.Names}} {{.Status}}' 2>&1; docker buildx version 2>&1 | head -1; docker compose version 2>&1 | head -1
+    echo "-- journal de déploiement :"; tail -n 60 /var/log/chati-deploy.log 2>&1
+    echo "-- installation initiale :"; tail -n 15 /var/log/chati-setup.log 2>&1; } > /tmp/diag.txt 2>&1
+  aws s3 cp /tmp/diag.txt "s3://chati-beta-430030410721/diag/diag.txt" --region "$R" --only-show-errors || true
+}
+trap diag EXIT
 p() { aws ssm get-parameter --region "$R" --name "/chati/$1" --with-decryption --query Parameter.Value --output text 2>/dev/null || true; }
+# Docker sur Amazon Linux n'embarque pas buildx : compose en a besoin pour construire.
+if ! docker buildx version >/dev/null 2>&1; then
+  V=$(curl -fsSL https://api.github.com/repos/docker/buildx/releases/latest | grep -m1 '"tag_name"' | cut -d'"' -f4)
+  curl -fSL "https://github.com/docker/buildx/releases/download/$V/buildx-$V.linux-arm64" -o /usr/local/lib/docker/cli-plugins/docker-buildx
+  chmod +x /usr/local/lib/docker/cli-plugins/docker-buildx
+fi
 OPENAI=$(p OPENAI_API_KEY); GROQ=$(p GROQ_API_KEY); FB=$(p FIREBASE_SERVICE_ACCOUNT_JSON); FBP=$(p FIREBASE_PROJECT_ID); SS=$(p SESSION_SECRET)
 if { [ -z "$OPENAI" ] && [ -z "$GROQ" ]; } || [ -z "$FB" ] || [ -z "$FBP" ] || [ -z "$SS" ]; then
   echo "EN ATTENTE : renseignez /chati/OPENAI_API_KEY, /chati/FIREBASE_PROJECT_ID, /chati/FIREBASE_SERVICE_ACCOUNT_JSON (SSM)"; exit 3
