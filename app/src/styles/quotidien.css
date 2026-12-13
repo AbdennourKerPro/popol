@@ -60,8 +60,8 @@ body:has(.ville-fiche[open]) { overflow:hidden; }
 .ville-fermer { float:right; border:2px solid var(--frame); border-radius:50%; }
 .ville-fiche h2 { display:flex; align-items:center; gap:10px; min-height:44px; font-weight:900; font-size:28px; color:var(--purple); outline:none; }
 .ville-fiche h3 { font-size:19px; line-height:1.35; margin:22px 0 12px; }
-.ville-scenes { display:flex; gap:6px; margin-top:20px; }
-.ville-scenes a { flex:1; display:grid; place-items:center; text-align:center; text-decoration:none; min-height:44px; padding:8px; background:var(--lavender); color:var(--purple); border-radius:12px; font-size:14px; font-weight:800; }
+.ville-scenes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:20px; }
+.ville-scenes a { overflow-wrap:anywhere; display:grid; place-items:center; text-align:center; text-decoration:none; min-height:44px; padding:8px; background:var(--lavender); color:var(--purple); border-radius:12px; font-size:14px; font-weight:800; }
 .ville-scenes [aria-current] { background:var(--purple); color:white; }
 .ville-scenes a:hover { text-decoration:underline; }
 .ville-liste { margin:14px 0; }
