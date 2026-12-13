@@ -18,6 +18,8 @@ h3{margin:18px 0 10px;font-size:17px}
 h4{margin-bottom:10px}
 nav{display:flex;gap:5px;flex-wrap:wrap}
 nav a{background:#ede4f6;color:#4c0297;font-size:14px;padding:11px 12px}
+#scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#scenes a{display:grid;place-items:center;min-height:44px;text-align:center;padding:6px;overflow-wrap:anywhere}
 blockquote{font:17px/1.46 Georgia,serif;margin:12px 0}
 small{display:block;color:#615869;line-height:1.45}
 #source{display:inline-block;color:#4c0297;margin-top:8px;font-size:14px;padding:2px 0}

@@ -22,11 +22,16 @@ test('la balade permet de rejoindre tous les lieux depuis chaque départ', () =>
   }
 });
 
-test('les deux quartiers proposent chacun six lieux et douze scènes distinctes', () => {
+test('les deux quartiers proposent chacun six lieux et six scènes par lieu', () => {
   for (const quartier of ['centre', 'rives']) {
     const adresses = lieux.filter(l => l.quartier === quartier);
     expect(adresses).toHaveLength(6);
-    expect(new Set(adresses.flatMap(l => l.scenes.map(s => s.mesureId))).size).toBe(12);
+    for (const lieu of adresses) expect(lieu.scenes).toHaveLength(6);
     expect(adresses.some(l => l.voisins.some(id => lieux.find(v => v.id === id)?.quartier !== quartier))).toBe(true);
   }
+});
+
+test('la carte présente 72 mesures distinctes', () => {
+  const ids = lieux.flatMap(lieu => lieu.scenes.map(scene => scene.mesureId));
+  expect(new Set(ids).size).toBe(72);
 });
