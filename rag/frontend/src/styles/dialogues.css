@@ -252,3 +252,172 @@
 .info-stat strong:nth-of-type(2) {
   color: var(--green);
 }
+
+/* Signalements : dialogue des comptes et page « Retours des testeurs » des administrateurs */
+
+.signalement form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+}
+
+.signalement label {
+  font-weight: 600;
+}
+
+.signalement textarea,
+.retours-traitement textarea,
+.retours-traitement select {
+  font: inherit;
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  resize: vertical;
+}
+
+.signalement-categories {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.signalement-categories legend {
+  font-weight: 600;
+  margin-bottom: var(--e-2);
+}
+
+.signalement-joindre {
+  display: flex;
+  gap: var(--e-2);
+  align-items: flex-start;
+  font-weight: 400 !important;
+}
+
+.signalement-joindre small {
+  display: block;
+  color: var(--subtle);
+}
+
+.signalement-merci {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-3);
+  color: var(--purple);
+}
+
+.signalement-merci p {
+  flex: 1;
+  margin: 0;
+}
+
+.signalement-historique {
+  margin-top: var(--e-4);
+  border-top: 1px solid var(--border);
+  padding-top: var(--e-3);
+}
+
+.signalement-historique summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.signalement-historique ul,
+.retours-liste {
+  list-style: none;
+  padding: 0;
+  margin: var(--e-3) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.signalement-historique li p {
+  margin: var(--e-1) 0 0;
+  white-space: pre-wrap;
+}
+
+.signalement-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-2);
+  font-size: 13px;
+  color: var(--subtle);
+}
+
+.signalement-reponse {
+  color: var(--purple);
+}
+
+.statut {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.statut-nouveau { color: var(--red); }
+.statut-en_cours { color: var(--purple); }
+.statut-resolu,
+.statut-ecarte { color: var(--subtle); }
+
+.retours-filtres {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  margin: var(--e-4) 0;
+}
+
+.retours-filtres > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.retours-fiche {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: var(--e-3) var(--e-4);
+  background: var(--surface-cool);
+}
+
+.retours-message {
+  white-space: pre-wrap;
+  margin: var(--e-2) 0;
+}
+
+.retours-contexte p {
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+.retours-traitement {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: var(--e-3);
+  align-items: end;
+  margin-top: var(--e-3);
+}
+
+.retours-traitement label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-1);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media(max-width:760px) {
+  .retours-traitement {
+    grid-template-columns: 1fr;
+  }
+}

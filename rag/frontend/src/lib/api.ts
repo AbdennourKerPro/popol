@@ -1,5 +1,5 @@
 import { authHeaders, saveSession } from './invite';
-import type { Answer, AnswerBlock, ChatMessage, ChatOptions, Feedback, Source } from './types';
+import type { Answer, AnswerBlock, ChatMessage, ChatOptions, Feedback, Report, ReportCategory, ReportContext, ReportStatus, Source } from './types';
 
 export async function api<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(path, { signal, headers: authHeaders() });
@@ -92,3 +92,22 @@ export async function chat(messages: ChatMessage[], signal: AbortSignal, { onSta
   if (!finished || !answer) throw new Error('La réponse a été interrompue. Vous pouvez réessayer.');
   return answer;
 }
+
+async function send<T>(method: 'POST' | 'PATCH', path: string, body: unknown): Promise<T> {
+  const response = await fetch(path, { method, headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify(body) });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const detail = typeof result.detail === 'string' ? result.detail : response.status === 422 ? 'Le message doit faire au moins 5 caractères.' : '';
+    throw new Error(detail || 'Le signalement n’a pas pu être envoyé. Réessayez dans un instant.');
+  }
+  return result as T;
+}
+
+/** A bug, a wrong answer or a suggestion, from the signed-in account. */
+export const sendReport = (category: ReportCategory, message: string, context: ReportContext | null) =>
+  send<Report>('POST', '/api/reports', { category, message, context });
+export const myReports = () => api<{ reports: Report[] }>('/api/reports').then(r => r.reports);
+/** Administrators: every account's reports, and their processing. */
+export const allReports = () => api<{ reports: Report[] }>('/api/admin/reports').then(r => r.reports);
+export const processReport = (id: string, status: ReportStatus, reply: string | null) =>
+  send<Report>('PATCH', `/api/admin/reports/${encodeURIComponent(id)}`, { status, reply });

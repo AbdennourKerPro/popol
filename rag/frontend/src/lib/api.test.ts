@@ -125,3 +125,24 @@ describe('connexion par compte', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('Signalements', () => {
+  it('envoie le signalement avec la session et renvoie le message du serveur en cas de refus', async () => {
+    const token = 's1.abc.def';
+    vi.stubGlobal('localStorage', { getItem: () => token, setItem: () => {}, removeItem: () => {} });
+    const fetch = vi.fn(async () => new Response(JSON.stringify({ id: 'r1', status: 'nouveau' }), { status: 201 }));
+    vi.stubGlobal('fetch', fetch);
+    const { processReport, sendReport } = await import('./api');
+    const context = { question: 'Le SMIC ?', answer: '1 700 €', source_ids: ['p2c02-ss01-m003'] };
+    expect(await sendReport('reponse', 'Chiffre à vérifier', context)).toMatchObject({ id: 'r1' });
+    const [path, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(path).toBe('/api/reports');
+    expect((init.headers as Record<string, string>).Authorization).toBe(`Bearer ${token}`);
+    expect(JSON.parse(String(init.body))).toEqual({ category: 'reponse', message: 'Chiffre à vérifier', context });
+    await processReport('r/1', 'resolu', 'Corrigé');
+    expect((fetch.mock.calls[1] as unknown as [string, RequestInit])[0]).toBe('/api/admin/reports/r%2F1');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ detail: 'Réservé aux comptes administrateurs.' }), { status: 403 })));
+    await expect(processReport('r1', 'resolu', null)).rejects.toThrow('Réservé aux comptes administrateurs.');
+    vi.unstubAllGlobals();
+  });
+});

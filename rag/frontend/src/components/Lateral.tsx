@@ -14,6 +14,10 @@ interface Props {
   onUsefulLinks: () => void;
   onInfo: () => void;
   onClose: () => void;
+  /** Signed-in account of the beta: report a problem. */
+  onReport?: () => void;
+  /** Administrators: every account's reports. */
+  onAdmin?: () => void;
 }
 
 export const serviceState = (status: Status | null) => (status?.consultation_mode ? 'Consultation du programme'
@@ -64,6 +68,8 @@ export default function Lateral(props: Props) {
         <a href="https://melenchon2027.fr/programme/decouvrir/" target="_blank" rel="noopener noreferrer">Explorer le programme ↗</a>
         <button onClick={props.onUsefulLinks}>Liens utiles</button>
         <button onClick={props.onInfo}>À propos de Chati</button>
+        {props.onReport && <button onClick={props.onReport}>Signaler un problème</button>}
+        {props.onAdmin && <button onClick={props.onAdmin}>Retours des testeurs</button>}
         <p>{serviceState(status)} · historique gardé sur cet appareil</p>
       </div>
     </aside>

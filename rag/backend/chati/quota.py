@@ -60,6 +60,7 @@ class Grant:
     resets_at: str
     reserved: bool = False
     settled: bool = field(default=False, repr=False)
+    admin: bool = False  # may read and process every account's reports
 
     @property
     def remaining(self):
@@ -108,7 +109,7 @@ class BaseStore:
         day, budget_day, resets = self.keys()
         limit = self.check_invite(invite, now, version)
         used = int((usage or {}).get('count', 0))
-        grant = Grant(invite_id, (invite or {}).get('label', ''), day, budget_day, limit, used, resets)
+        grant = Grant(invite_id, (invite or {}).get('label', ''), day, budget_day, limit, used, resets, admin=bool((invite or {}).get('admin')))
         if used >= limit:
             raise QuotaDenied('user_exhausted', grant)
         requests, tokens = int((budget or {}).get('requests', 0)), int((budget or {}).get('tokens', 0))
@@ -136,8 +137,23 @@ class BaseStore:
     async def feedback_report(self):
         raise NotImplementedError
 
+    # Reports (bugs, wrong answers, suggestions) sent by an account; read and processed by admins.
+    async def add_report(self, doc) -> str:
+        raise NotImplementedError
+
+    async def list_reports(self, author=None, limit=300) -> list[dict]:
+        """Newest first; only `author`'s when given."""
+        raise NotImplementedError
+
+    async def update_report(self, report_id, changes) -> dict | None:
+        raise NotImplementedError
+
+    async def set_admin(self, invite_id, admin):
+        raise NotImplementedError
+
 
 FEEDBACK_DAYS = 90
+REPORT_DAYS = 365
 
 
 class MemoryStore(BaseStore):
@@ -147,6 +163,7 @@ class MemoryStore(BaseStore):
         super().__init__(settings, now)
         self.invites, self.usage, self.budget = {}, {}, {}
         self.feedback = []
+        self.reports = {}
         self._lock = asyncio.Lock()
 
     async def create_invite(self, label, daily_limit=None, days=None):
@@ -155,11 +172,11 @@ class MemoryStore(BaseStore):
                                            'created_at': self.now(), 'expires_at': self.now() + timedelta(days=days) if days else None}
         return token
 
-    async def create_account(self, username, label, password_hash, daily_limit=None, days=None):
+    async def create_account(self, username, label, password_hash, daily_limit=None, days=None, admin=False):
         from .accounts import password_version
         if username in self.invites:
             raise ValueError(f'Le compte {username} existe déjà.')
-        self.invites[username] = {'label': label, 'daily_limit': daily_limit, 'active': True, 'password_hash': password_hash,
+        self.invites[username] = {'label': label, 'daily_limit': daily_limit, 'active': True, 'password_hash': password_hash, 'admin': admin,
                                   'password_version': password_version(password_hash), 'created_at': self.now(),
                                   'expires_at': self.now() + timedelta(days=days) if days else None}
 
@@ -177,7 +194,7 @@ class MemoryStore(BaseStore):
             invite = self.invites.get(invite_id)
             limit = self.check_invite(invite, self.now(), version)
             used = int(self.usage.get((invite_id, day), {}).get('count', 0))
-            return Grant(invite_id, invite.get('label', ''), day, budget_day, limit, used, resets)
+            return Grant(invite_id, invite.get('label', ''), day, budget_day, limit, used, resets, admin=bool(invite.get('admin')))
 
     async def reserve(self, invite_id, version=None):
         async with self._lock:
@@ -206,11 +223,30 @@ class MemoryStore(BaseStore):
     async def feedback_report(self):
         return list(self.feedback)
 
+    async def add_report(self, doc):
+        report_id = new_token()[:20]
+        self.reports[report_id] = {**doc, 'id': report_id}
+        return report_id
+
+    async def list_reports(self, author=None, limit=300):
+        rows = [dict(r) for r in self.reports.values() if author is None or r['author'] == author]
+        return sorted(rows, key=lambda r: r['created_at'], reverse=True)[:limit]
+
+    async def update_report(self, report_id, changes):
+        if report_id not in self.reports:
+            return None
+        self.reports[report_id].update(changes)
+        return dict(self.reports[report_id])
+
+    async def set_admin(self, invite_id, admin):
+        self.invites[invite_id]['admin'] = admin
+
 
 class FirestoreStore(BaseStore):
     """Cloud Firestore through the Firebase Admin SDK (async client). Collections:
     <prefix>_invites/{sha256 of a link | account identifier}, <prefix>_usage/{sha256}_{day}, <prefix>_budget/{day},
-    <prefix>_feedback/{auto id} (anonymous ratings, deleted after 90 days through expire_at)."""
+    <prefix>_feedback/{auto id} (anonymous ratings, deleted after 90 days through expire_at),
+    <prefix>_reports/{auto id} (reports sent by an account, expire_at after a year)."""
 
     def __init__(self, settings, db=None, now=None):
         super().__init__(settings, now)
@@ -236,7 +272,8 @@ class FirestoreStore(BaseStore):
         self.db = db
         self._lock = asyncio.Lock()  # one reservation at a time per process: no self-inflicted contention
         prefix = settings.quota_collection_prefix
-        self.invites, self.usage, self.budget, self.feedback = (db.collection(f'{prefix}_{n}') for n in ('invites', 'usage', 'budget', 'feedback'))
+        self.invites, self.usage, self.budget, self.feedback, self.reports = (
+            db.collection(f'{prefix}_{n}') for n in ('invites', 'usage', 'budget', 'feedback', 'reports'))
 
     def refs(self, invite_id, day, budget_day):
         return self.invites.document(invite_id), self.usage.document(f'{invite_id}_{day}'), self.budget.document(budget_day)
@@ -251,7 +288,8 @@ class FirestoreStore(BaseStore):
         invite = self.data(await invite_ref.get())
         limit = self.check_invite(invite, self.now(), version)
         usage = self.data(await usage_ref.get())
-        return Grant(invite_id, invite.get('label', ''), day, budget_day, limit, int((usage or {}).get('count', 0)), resets)
+        return Grant(invite_id, invite.get('label', ''), day, budget_day, limit, int((usage or {}).get('count', 0)), resets,
+                     admin=bool(invite.get('admin')))
 
     async def reserve(self, invite_id, version=None):
         from google.cloud import firestore
@@ -312,6 +350,30 @@ class FirestoreStore(BaseStore):
     async def feedback_report(self):
         return [d.to_dict() async for d in self.feedback.stream()]
 
+    async def add_report(self, doc):
+        _, ref = await self.reports.add({**doc, 'expire_at': self.now() + timedelta(days=REPORT_DAYS)})
+        return ref.id
+
+    async def list_reports(self, author=None, limit=300):
+        from google.cloud import firestore
+        from google.cloud.firestore_v1.base_query import FieldFilter
+        if author is None:
+            query = self.reports.order_by('created_at', direction=firestore.Query.DESCENDING).limit(limit)
+        else:  # equality only (no composite index): sorted here
+            query = self.reports.where(filter=FieldFilter('author', '==', author)).limit(limit)
+        rows = [{**d.to_dict(), 'id': d.id} async for d in query.stream()]
+        return sorted(rows, key=lambda r: r['created_at'], reverse=True)
+
+    async def update_report(self, report_id, changes):
+        ref = self.reports.document(report_id)
+        if not (await ref.get()).exists:
+            return None
+        await ref.update(changes)
+        return {**(await ref.get()).to_dict(), 'id': report_id}
+
+    async def set_admin(self, invite_id, admin):
+        await self.invites.document(invite_id).update({'admin': admin})
+
     # -- administration (scripts/beta_admin.py) --
     async def create_invite(self, label, daily_limit=None, days=None):
         from google.cloud import firestore
@@ -322,13 +384,13 @@ class FirestoreStore(BaseStore):
             'expires_at': self.now() + timedelta(days=days) if days else None})
         return token
 
-    async def create_account(self, username, label, password_hash, daily_limit=None, days=None):
+    async def create_account(self, username, label, password_hash, daily_limit=None, days=None, admin=False):
         from google.cloud import firestore
         from google.api_core.exceptions import AlreadyExists
         from .accounts import password_version
         try:
             await self.invites.document(username).create({
-                'label': label, 'daily_limit': daily_limit, 'active': True, 'password_hash': password_hash,
+                'label': label, 'daily_limit': daily_limit, 'active': True, 'password_hash': password_hash, 'admin': admin,
                 'password_version': password_version(password_hash), 'created_at': firestore.SERVER_TIMESTAMP,
                 'expires_at': self.now() + timedelta(days=days) if days else None})
         except AlreadyExists:

@@ -21,7 +21,7 @@ from .embeddings import make_embedder
 from .generation import consultation_answer, generate, generate_full
 from .groq import GroqClient, LLMBusy, TOKEN_COUNTER
 from .followups import suggest_followups
-from .models import ChatRequest, FeedbackRequest, LoginRequest
+from .models import ChatRequest, FeedbackRequest, LoginRequest, ReportRequest, ReportUpdate
 from .objections import is_objection
 from .queries import plan_queries
 from .accounts import LoginLimiter, make_session, normalize_username, password_version, read_session, verify_password
@@ -53,6 +53,7 @@ def create_app(settings: Settings | None = None):
         app.state.guard = InviteGuard()
         app.state.logins = LoginLimiter()
         app.state.feedback_seen = OrderedDict()  # one rating per answer (bounded, in memory)
+        app.state.reports_sent = OrderedDict()  # (account, day) -> reports sent that day
         app.state.cache = AnswerCache(settings.answer_cache_size)
         seeded = app.state.cache.load(settings.answer_cache_file, app.state.corpus.version, settings.generation_model)
         if seeded:
@@ -195,7 +196,7 @@ def create_app(settings: Settings | None = None):
             grant = await authorize(request, reserve=False)
         except QuotaDenied as denied:  # peek never raises exhaustion, kept for completeness
             raise HTTPException(429, denied.message) from None
-        return {'beta': True, 'label': grant.label, **grant.public()}
+        return {'beta': True, 'label': grant.label, 'admin': grant.admin, **grant.public()}
 
     @app.post('/api/feedback', status_code=201)
     async def feedback(payload: FeedbackRequest, request: Request):
@@ -225,6 +226,79 @@ def create_app(settings: Settings | None = None):
         while len(app.state.feedback_seen) > 2000:
             app.state.feedback_seen.popitem(last=False)
         return {'recorded': True}
+
+    REPORTS_PER_DAY = 20
+
+    def report_view(doc, admin=False):
+        """A report as the API returns it; the author's identifier only for administrators."""
+        when = lambda v: v.isoformat() if hasattr(v, 'isoformat') else v
+        view = {k: when(doc.get(k)) for k in ('id', 'category', 'message', 'context', 'status', 'reply', 'created_at', 'updated_at')}
+        if admin:
+            view.update(author=doc.get('author'), author_label=doc.get('author_label'), user_agent=doc.get('user_agent'),
+                        updated_by=doc.get('updated_by'))
+        return view
+
+    async def reporter(request: Request, admin=False):
+        if not settings.beta_mode:
+            raise HTTPException(404, 'Not Found')  # reports belong to an account
+        try:
+            grant = await authorize(request, reserve=False)
+        except QuotaDenied as denied:
+            raise HTTPException(429, denied.message) from None
+        if admin and not grant.admin:
+            raise HTTPException(403, 'Réservé aux comptes administrateurs.')
+        return grant
+
+    async def stored(call):
+        try:
+            return await call
+        except Exception:
+            logger.exception('report store unavailable')
+            raise HTTPException(503, 'Les signalements sont momentanément indisponibles. Réessayez dans un instant.') from None
+
+    @app.post('/api/reports', status_code=201)
+    async def send_report(payload: ReportRequest, request: Request):
+        """A bug, a wrong answer or a suggestion; the question and the answer only if the user attached them."""
+        grant = await reporter(request)
+        key = (grant.invite_id, grant.day)
+        if app.state.reports_sent.get(key, 0) >= REPORTS_PER_DAY:
+            raise HTTPException(429, f'Vous avez envoyé {REPORTS_PER_DAY} signalements aujourd’hui. Réessayez demain.')
+        context = payload.context.model_dump(mode='json') if payload.context else None
+        if context and any(i not in app.state.corpus.by_id for i in context['source_ids']):
+            context['source_ids'] = [i for i in context['source_ids'] if i in app.state.corpus.by_id]
+        now = app.state.quota.now()
+        doc = {'author': grant.invite_id, 'author_label': grant.label, 'category': payload.category, 'message': payload.message.strip(),
+               'context': context, 'status': 'nouveau', 'reply': None, 'created_at': now, 'updated_at': now, 'updated_by': None,
+               'user_agent': request.headers.get('user-agent', '')[:300]}
+        report_id = await stored(app.state.quota.add_report(doc))
+        app.state.reports_sent[key] = app.state.reports_sent.get(key, 0) + 1
+        while len(app.state.reports_sent) > 5000:
+            app.state.reports_sent.popitem(last=False)
+        return report_view({**doc, 'id': report_id})
+
+    @app.get('/api/reports')
+    async def my_reports(request: Request):
+        """The reports of the signed-in account, with their status and the administrators' reply."""
+        grant = await reporter(request)
+        return {'reports': [report_view(r) for r in await stored(app.state.quota.list_reports(author=grant.invite_id, limit=100))]}
+
+    @app.get('/api/admin/reports')
+    async def all_reports(request: Request):
+        await reporter(request, admin=True)
+        return {'reports': [report_view(r, admin=True) for r in await stored(app.state.quota.list_reports(limit=300))]}
+
+    @app.patch('/api/admin/reports/{report_id}')
+    async def process_report(report_id: str, payload: ReportUpdate, request: Request):
+        grant = await reporter(request, admin=True)
+        if not 1 <= len(report_id) <= 64 or not report_id.replace('-', '').replace('_', '').isalnum():
+            raise HTTPException(404, 'Signalement introuvable.')
+        changes = {'status': payload.status, 'updated_at': app.state.quota.now(), 'updated_by': grant.invite_id}
+        if payload.reply is not None:
+            changes['reply'] = payload.reply.strip() or None
+        report = await stored(app.state.quota.update_report(report_id, changes))
+        if report is None:
+            raise HTTPException(404, 'Signalement introuvable.')
+        return report_view(report, admin=True)
 
     async def serve_cached(hit, request: Request):
         """A verified answer already given: no model call, no semaphore, no question counted.

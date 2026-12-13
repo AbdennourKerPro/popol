@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, Copy, ExternalLink, Globe, ImageDown, Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Copy, ExternalLink, Flag, Globe, ImageDown, Share2, ThumbsDown, ThumbsUp } from 'lucide-react';
 import type { ChatMessage, ChatOptions, Feedback, FeedbackReason, Source, Status } from '../lib/types';
 import AnswerBlocks from './AnswerBlocks';
 import { ChatiCat } from './ChatiCat';
@@ -35,6 +35,8 @@ interface Props {
   onRate: (feedback: Feedback) => void;
   onToggleReasons: () => void;
   onRephrase: () => void;
+  /** Report a problem with this answer (signed-in account of the beta). */
+  onReport?: () => void;
 }
 
 const cut = (text: string, length = 160) => (text.length > length ? `${text.slice(0, length - 1).trimEnd()}…` : text);
@@ -136,6 +138,7 @@ export function AssistantMessage(props: Props) {
           )}
           {!!sources.length && <button onClick={() => props.onPanel(sources)}><BookOpen size={15} />{sources.length} sources</button>}
           {props.isLast && <button disabled={busy} onClick={props.onRephrase}>Reformuler</button>}
+          {props.onReport && <button onClick={props.onReport} aria-label="Signaler un problème avec cette réponse"><Flag size={15} />Signaler</button>}
         </div>
         {props.reasonsOpen && !message.feedback && (
           <div className="feedback-reasons" role="group" aria-label="Qu’est-ce qui ne va pas ?">
