@@ -90,7 +90,7 @@ function Plan({ lieu, pause, togglePause }: { lieu?: Lieu; pause: boolean; toggl
       <div className="ville-dessin" ref={dessin} data-noms={noms || zoom === 0}
         style={{ width: zoom ? 'max(' + zoom * 112 + 'vw, ' + zoom * 150 + 'dvh)' : 'min(100vw, 115dvh)' }}>
         <div className="ville-decor" ref={decor}>
-          <img src="/panorama.webp" alt="" draggable={false} onError={() => setErreur(true)} />
+          <img src="./panorama.webp" alt="" draggable={false} onError={() => setErreur(true)} />
           <VieDeRue pause={pause} />
         </div>
         {lieux.map(l =>
