@@ -1,43 +1,164 @@
-.page > .quotidien-main { max-width: 860px; }
-.quotidien-main h1 {
-  margin: 8px 0 12px;
-  color: var(--frame);
-  font-size: clamp(30px, 5vw, 44px);
-  font-weight: 900;
-  letter-spacing: -1.4px;
+.quotidien {
+  --bord: clamp(12px, 2vw, 28px);
+  --relief: 0 3px 14px #20113440, 0 1px 3px #20113438;
+  position:fixed; inset:0; color:var(--frame); background:var(--frame);
 }
-.quotidien-lieux { display: grid; gap: 14px; margin: 24px 0; }
-.quotidien-lieu {
-  border: var(--line);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--shadow-sm);
+.ville-entete, .ville-commandes {
+  position:absolute; z-index:2; left:var(--bord); right:var(--bord);
+  display:flex; align-items:center; gap:10px; pointer-events:none;
 }
-.quotidien-lieu > summary {
-  padding: 14px;
-  border-radius: 15px;
-  color: var(--frame);
-  cursor: pointer;
-  list-style: none;
+.ville-entete { top:max(var(--bord),env(safe-area-inset-top)); }
+.ville-commandes { bottom:max(var(--bord),env(safe-area-inset-bottom)); justify-content:space-between; align-items:end; }
+.ville-entete > *, .ville-commandes > * {
+  pointer-events:auto; background:var(--cream); border-radius:16px; box-shadow:var(--relief);
+  color:var(--purple); display:flex; align-items:center; justify-content:center;
 }
-.quotidien-lieu > summary::-webkit-details-marker { display: none; }
-.quotidien-lieu > summary:hover, .quotidien-lieu[open] > summary { background: var(--lilac); }
-.quotidien-lieu-entete {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 12px;
+.ville-entete button { width:48px; height:48px; border-radius:50%; }
+.ville-entete h1 { font-size:18px; font-weight:900; letter-spacing:-.6px; min-height:48px; padding:0 18px; gap:.3em; color:var(--frame); pointer-events:none; }
+.ville-entete h1 span { color:var(--purple); }
+.ville-entete a { margin-left:auto; background:var(--purple); color:white; text-decoration:none; padding:0 18px; gap:8px; height:48px; font-weight:800; font-size:15px; }
+.ville-entete a:hover { background:var(--purple-2); }
+.ville, .ville-cadre { position:absolute; inset:0; overflow:hidden; }
+.ville-cadre { overflow:auto; scrollbar-width:none; cursor:grab; user-select:none; overscroll-behavior:contain; overflow-anchor:none; }
+.ville-cadre:active { cursor:grabbing; }
+.ville-cadre:focus-visible { outline:4px solid var(--purple); outline-offset:-4px; }
+.ville-dessin { position:relative; aspect-ratio:3/2; container-type:inline-size; }
+.ville-decor { position:absolute; inset:0; transform-origin:0 0; pointer-events:none; }
+.ville[data-overview="false"] .ville-dessin { overflow:clip; }
+.ville-dessin img { display:block; width:100%; pointer-events:none; }
+.ville-lieu { position:absolute; width:20%; height:23%; transform:translate(-50%,-100%); display:flex; align-items:end; justify-content:center; text-decoration:none; }
+.ville-lieu span {
+  position:relative; display:flex; align-items:center; gap:6px; white-space:nowrap;
+  transform:translateY(50%); background:var(--cream); color:var(--purple); box-shadow:var(--relief);
+  border:2px solid var(--purple); padding:7px 12px; border-radius:30px; font-size:15px; font-weight:800;
+  transition:transform .18s ease-out,opacity .18s;
 }
-.quotidien-lieu > summary strong { display: block; margin-bottom: 4px; color: var(--purple); }
-.quotidien-icone {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: var(--line);
-  border-radius: 12px;
-  background: var(--lilac);
-  color: var(--purple);
+.ville-lieu span::after { content:''; position:absolute; left:calc(50% - 5px); top:100%; border:6px solid transparent; border-top:8px solid var(--purple); }
+.ville-lieu:focus-visible { outline:none; }
+.ville-lieu:is(:hover,:focus-visible) span { color:white; background:var(--purple); transform:translateY(35%) scale(1.05); }
+.ville-dessin[data-noms="false"] .ville-lieu:not(:hover,:focus-visible) span,
+.ville[data-focus="true"] .ville-lieu span { opacity:0; }
+.ville[data-overview="true"] .ville-cadre { display:grid; place-items:center; background:#271341ba; }
+.ville[data-overview="true"]::before { content:''; position:absolute; inset:-30px; background:center/cover url('/panorama.webp'); filter:blur(16px); }
+.ville[data-overview="true"] .ville-repere { visibility:hidden; }
+.ville[data-focus="true"] .ville-cadre { overflow:hidden; }
+.quotidien:has(.ville-fiche[open]) :is(.ville-entete,.ville-commandes) { visibility:hidden; }
+.ville-repere { position:relative; width:108px; aspect-ratio:1.5; border:3px solid var(--cream); border-radius:12px; overflow:hidden; background:center/cover url('/panorama.webp'); cursor:crosshair; }
+.ville-repere span { position:absolute; border:2px solid white; box-shadow:0 0 0 140px #1d124099, inset 0 0 0 1px var(--purple); }
+.ville-zoom { padding:3px; }
+.ville-zoom button,.ville-fermer { display:grid; place-items:center; color:var(--purple); width:44px; height:44px; background:transparent; border-radius:12px; }
+.ville-zoom button:focus-visible { outline-offset:-4px; }
+.ville-zoom button:disabled { opacity:.45; cursor:default; }
+.ville-zoom button:hover:not(:disabled),.ville-fermer:hover,.ville-entete button:hover { background:var(--lilac); }
+.ville-secours { height:100%; overflow:auto; padding:80px 24px; background:var(--cream); }
+.quotidien .footnote { margin:16px 0; padding:0; color:var(--muted); }
+.ville-explorer { display:flex; gap:8px; align-items:center; width:fit-content; color:var(--purple); font-weight:700; font-size:15px; margin:22px auto 0; text-underline-offset:4px; }
+body:has(.ville-fiche[open]) { overflow:hidden; }
+.ville-fiche { width:min(455px,95vw); max-width:none; max-height:calc(100dvh - 40px); margin:auto var(--bord) auto auto; padding:0; background:var(--cream); color:var(--frame); border:0; border-radius:22px; box-shadow:var(--relief); overscroll-behavior-x:contain; }
+.ville-fiche::backdrop { background:#21133121; }
+.ville-contenu { padding:24px; }
+.ville-fermer { float:right; border:2px solid var(--frame); border-radius:50%; }
+.ville-fiche h2 { display:flex; align-items:center; gap:10px; min-height:44px; font-weight:900; font-size:28px; color:var(--purple); outline:none; }
+.ville-fiche h3 { font-size:19px; line-height:1.35; margin:22px 0 12px; }
+.ville-scenes { display:flex; gap:6px; margin-top:20px; }
+.ville-scenes a { flex:1; display:grid; place-items:center; text-align:center; text-decoration:none; min-height:44px; padding:8px; background:var(--lavender); color:var(--purple); border-radius:12px; font-size:14px; font-weight:800; }
+.ville-scenes [aria-current] { background:var(--purple); color:white; }
+.ville-scenes a:hover { text-decoration:underline; }
+.ville-liste { margin:14px 0; }
+.ville-liste a { display:flex; gap:12px; align-items:center; color:var(--purple); text-decoration:none; padding:14px 4px; border-top:1px solid var(--orchid); font-weight:800; }
+.ville-liste a:hover { background:var(--lilac); }
+.ville-liste svg:last-child { margin-left:auto; width:18px; }
+
+.ville-fiche[data-gauche="true"] { margin:auto auto auto var(--bord); }
+.ville-liste small { color:#605369; font-weight:600; }
+.ville-fiche .quote figcaption { flex-wrap:wrap; color:#51475f; }
+@media (max-width:760px) {
+  .ville-entete { gap:6px; }
+  .ville-entete a, .ville-entete button { width:44px; height:44px; padding:0; }
+  .ville-entete a span { display:none; }
+  .ville-entete h1 { padding:0 10px; font-size:14px; min-height:44px; }
+  .ville-repere { width:clamp(64px,21vw,100px); }
+  .ville-fiche[data-gauche] { margin:auto 0 0; width:100%; max-height:65dvh; border-radius:22px 22px 0 0; }
+  .ville-fiche[data-sud="true"] { margin:0 0 auto; border-radius:0 0 22px 22px; }
+  .ville-contenu { padding:18px 16px calc(18px + env(safe-area-inset-bottom)); }
+  .ville-fiche h2 { font-size:23px; }
+  .ville-lieu span { font-size:13px; padding:7px 9px; }
 }
-.quotidien-lieu[open] .quotidien-chevron { transform: rotate(180deg); }
-.quotidien-lieu > .quote { margin: 12px 14px 14px; }
+@media (max-width:355px) {
+  .ville-entete h1 { display:block; padding:6px 12px; }
+  .ville-entete h1 span { display:block; }
+  .ville-repere { width:58px; }
+}
+@container (max-width:640px) {
+  .ville-lieu span { font-size:clamp(10px,2.6cqw,14px); padding:4px; }
+  .ville-lieu svg, .ville-lieu span::after { display:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .quotidien[data-pause="false"] .ville-decor { transition:transform .62s cubic-bezier(.22,.74,.18,1); }
+  .quotidien[data-pause="false"] .ville-fiche[open] { animation:entree-fiche .32s ease-out; }
+  @keyframes entree-fiche { from { opacity:0; transform:translateY(20px); } }
+}
+@media (prefers-reduced-motion:reduce) { .ville-lieu span { transition:none; } }
+.vie-de-rue { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:hidden; }
+.train-rives { animation:train-rives 18s linear -4s infinite; }
+@keyframes train-rives {
+  from { transform:translate(-250px,649px); }
+  70%,to { transform:translate(1060px,649px); }
+}
+/* Les trois ponts se bombent au milieu du fleuve. */
+.velo-rives { animation:velo-rives 17s linear -8s infinite; }
+@keyframes velo-rives {
+  0% { transform:translate(445px,407px); opacity:0; }
+  4% { transform:translate(470px,403px); opacity:1; }
+  11% { transform:translate(519px,380px); }
+  18% { transform:translate(567px,404px); }
+  90% { transform:translate(1075px,404px); }
+  100% { transform:translate(1075px,404px); }
+}
+.velo-centre { animation:velo-centre 13s linear -5s infinite; }
+@keyframes velo-centre {
+  0% { transform:translate(240px,620px); opacity:0; }
+  10% { transform:translate(304px,602px); opacity:1; }
+  32% { transform:translate(455px,593px); }
+  41% { transform:translate(511px,562px); }
+  50% { transform:translate(572px,593px); }
+  93% { opacity:1; }
+  100% { transform:translate(904px,593px); opacity:0; }
+}
+.marche-rives { animation:marche-rives 16s linear -3s infinite; }
+@keyframes marche-rives {
+  0% { transform:translate(756px,206px); opacity:0; }
+  6%,90% { opacity:1; }
+  100% { transform:translate(1030px,196px); opacity:0; }
+}
+.marche-pont { animation:marche-pont 17s linear -6s infinite; }
+@keyframes marche-pont {
+  0% { transform:translate(370px,215px); opacity:0; }
+  8% { opacity:1; }
+  28% { transform:translate(460px,207px); }
+  45% { transform:translate(517px,185px); }
+  62% { transform:translate(571px,206px); }
+  90% { opacity:1; }
+  100% { transform:translate(701px,202px); opacity:0; }
+}
+.marche-gare { animation:marche-gare 12s linear -3s infinite; }
+@keyframes marche-gare {
+  0% { transform:translate(112px,196px); opacity:0; }
+  8%,82% { opacity:1; }
+  44% { transform:translate(203px,187px); }
+  92%,100% { transform:translate(305px,207px); opacity:0; }
+}
+.pas { transform-origin:0 -12px; animation:foulee .43s ease-in-out infinite alternate; }
+.bras { transform-origin:0 -19px; animation:foulee .43s ease-in-out infinite alternate-reverse; }
+.inverse { animation-direction:alternate-reverse; }
+@keyframes foulee { from { transform:rotate(-26deg); } to { transform:rotate(26deg); } }
+.roue { animation:rayons 1s linear infinite; }
+@keyframes rayons { to { transform:rotate(360deg); } }
+.pedale { transform-origin:-5px -16px; animation:pedaler .4s ease-in-out infinite alternate; }
+@keyframes pedaler { to { transform:rotate(-26deg); } }
+.vie-de-rue[data-pause="true"] * { animation-play-state:paused; }
+
+@container (min-width:500px) and (max-width:825px) {
+  .ville-lieu span { font-size:12px; padding:7px 9px; }
+  .ville-lieu svg { display:none; }
+}
