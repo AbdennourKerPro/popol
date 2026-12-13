@@ -1,12 +1,32 @@
 import { expect, test } from 'vitest';
 import { hasMesure } from '../lib/programme';
-import { LIEUX_DU_QUOTIDIEN } from './quotidien';
+import { LIEUX_DU_QUOTIDIEN as lieux } from './quotidien';
 
-test('chaque lieu a un identifiant unique et renvoie à une mesure du programme', () => {
-  const ids = LIEUX_DU_QUOTIDIEN.map((lieu) => lieu.id);
-  expect(new Set(ids).size).toBe(LIEUX_DU_QUOTIDIEN.length);
+test('les adresses sont uniques et toutes les scènes sont sourcées', () => {
+  expect(new Set(lieux.map(l => l.id)).size).toBe(lieux.length);
+  for (const lieu of lieux) {
+    expect(new Set(lieu.scenes.map(s => s.id)).size).toBe(lieu.scenes.length);
+    for (const { mesureId } of lieu.scenes) expect(hasMesure(mesureId), mesureId).toBe(true);
+  }
+});
 
-  for (const lieu of LIEUX_DU_QUOTIDIEN) {
-    expect(hasMesure(lieu.mesureId), lieu.mesureId).toBe(true);
+test('la balade permet de rejoindre tous les lieux depuis chaque départ', () => {
+  for (const depart of lieux) {
+    const visites = new Set([depart.id]);
+    for (const id of visites) {
+      const lieu = lieux.find(l => l.id === id)!;
+      expect(lieu.voisins).not.toContain(id);
+      for (const voisin of lieu.voisins) visites.add(voisin);
+    }
+    expect(visites.size).toBe(lieux.length);
+  }
+});
+
+test('les deux quartiers proposent chacun six lieux et douze scènes distinctes', () => {
+  for (const quartier of ['centre', 'rives']) {
+    const adresses = lieux.filter(l => l.quartier === quartier);
+    expect(adresses).toHaveLength(6);
+    expect(new Set(adresses.flatMap(l => l.scenes.map(s => s.mesureId))).size).toBe(12);
+    expect(adresses.some(l => l.voisins.some(id => lieux.find(v => v.id === id)?.quartier !== quartier))).toBe(true);
   }
 });

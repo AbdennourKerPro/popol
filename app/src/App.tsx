@@ -10,6 +10,7 @@ type Page = 'jeu' | 'quotidien' | 'militant' | 'mentions' | 'explorer';
 
 const readMode = (): Page | null => {
   const hash = window.location.hash.slice(1);
+  if (hash.startsWith('quotidien/')) return 'quotidien';
   return hash === 'jeu' || hash === 'quotidien' || hash === 'militant' || hash === 'mentions' || hash === 'explorer' ? hash : null;
 };
 
