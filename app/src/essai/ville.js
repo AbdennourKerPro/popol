@@ -379,39 +379,65 @@ function frame(id,instant=false){
     const viewHeight=compact?innerHeight*.46:innerHeight;
     const scale=Math.max(innerHeight/viewHeight,innerHeight/available*1.14);
     const rear=pos.z<-10;
-    const incline=id==="gare" ? .85 : rear ? .57 : .34;
+    const incline=id==="gare" ? .75 : rear ? .52 : .25;
     eye.add(new T.Vector3(pos.x>10?-.14:.14,incline,1).normalize().multiplyScalar(dist*scale));
   }
   controls.maxDistance=Math.max(95,105/camera.aspect);
   flight={from:camera.position.clone(),focus:controls.target.clone(),eye,look,offset,
-    to:id?(portrait()?-innerHeight*.261:(panel.offsetWidth+20)/2):0,
+    to:id?(portrait()?-innerHeight*.261:-(panel.offsetWidth+28)/2):0,
     start:performance.now(),duration:instant||reduced.matches?0:860};
 }
 function link(text,hash){
   const a=document.createElement('a');a.textContent=text;a.href=hash;return a;
 }
-function address(l,s=l.scenes[0]){return '#'+l.id+'/'+s.id;}
+function address(l,s){return '#'+l.id+(s?'/'+s.id:'');}
 function sync(){
   const [id,sceneId]=location.hash.slice(1).split('/');
   const l=lieux.get(id);
   menu.close();
   panel.hidden=!l;
-  select('#carte').href='./#quotidien'+(l?'/'+l.id+'/'+(sceneId||l.scenes[0].id):'');
+  const title=select('#titre');
+  title.hidden=!l;
+  const active=l?.scenes.find(item=>item.id===sceneId);
+  select('#carte').href='./#quotidien'+(l?'/'+l.id+'/'+(active??l.scenes[0]).id:'');
   if(l){
-    const s=l.scenes.find(item=>item.id===sceneId)??l.scenes[0];
-    const m=mesure(s.mesureId);
-    select('aside h2').textContent=l.titre;
-    select('#scenes').replaceChildren(...l.scenes.map(item=>{
-      const a=link(item.objet,address(l,item));
-      if(s===item)a.setAttribute('aria-current','page');
-      return a;
-    }));
-    select('aside h3').textContent=s.question;
-    select('blockquote').textContent=m.texte;
-    select('#source').href=m.url;
-    select('aside small').textContent=emplacement(m);
-    select('#voisins').replaceChildren(...l.voisins.map(v=>link(lieux.get(v).titre+' →',address(lieux.get(v)))));
-    panel.scrollTop=0;
+    title.textContent=l.titre;
+    if(current!==l){
+      select('#scenes').replaceChildren(...l.scenes.map((item,i)=>{
+        const row=document.createElement('section');
+        const trigger=document.createElement('button');
+        const number=document.createElement('span');
+        number.textContent=String(i+1).padStart(2,'0');
+        trigger.append(number,item.intitule);
+        const detail=document.createElement('div');
+        detail.id='detail-'+item.id;
+        trigger.setAttribute('aria-controls',detail.id);
+        trigger.onclick=()=>{location.hash=address(l,detail.hidden?item:null);};
+        const m=mesure(item.mesureId);
+        const quote=document.createElement('blockquote');
+        quote.textContent=m.texte;
+        const ref=document.createElement('small');
+        ref.textContent=emplacement(m);
+        const source=link('Lire le programme ↗',m.url);
+        source.target='_blank';
+        source.rel='noopener';
+        detail.append(quote,ref,source);
+        row.append(trigger,detail);
+        return row;
+      }));
+      select('#voisins').replaceChildren(...l.voisins.map(v=>link(lieux.get(v).titre+' →',address(lieux.get(v)))));
+      panel.scrollTop=0;
+    }
+    [...select('#scenes').children].forEach((row,i)=>{
+      const open=active===l.scenes[i];
+      row.firstElementChild.setAttribute('aria-expanded',String(open));
+      row.lastElementChild.hidden=!open;
+    });
+    if(active){
+      const row=select('#scenes [aria-expanded=true]').parentElement;
+      if(row.offsetTop+row.offsetHeight>panel.scrollTop+panel.clientHeight || row.offsetTop<panel.scrollTop+60)
+        panel.scrollTop=row.offsetTop-64;
+    }
   }
   document.body.classList.toggle('lecture',!!l);
   if(current!==l)frame(l?.id);
@@ -454,7 +480,7 @@ renderer.domElement.addEventListener('pointerup',e=>{
   const object=hit?.object;
   const id=object===train?'gare':object===aisle?'marche':Object.keys(sites)[targets.indexOf(object)];
   if(id){
-    if(id===current?.id)frame(id);
+    if(id===current?.id){location.hash=address(current);frame(id);}
     else location.hash=address(lieux.get(id));
   }
 });
