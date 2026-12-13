@@ -21,6 +21,7 @@ import './styles/message.css';
 import './styles/saisie.css';
 import './styles/sources.css';
 import './styles/dialogues.css';
+import './styles/connexion.css';
 
 captureInvite();
 

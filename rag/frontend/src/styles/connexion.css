@@ -1,0 +1,29 @@
+/* Connexion : écran d'accès de la bêta fermée. */
+
+.connexion {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: var(--e-7) var(--e-4);
+}
+
+.connexion form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  margin-top: var(--e-4);
+}
+
+.connexion label {
+  font-weight: 600;
+}
+
+.connexion input {
+  min-height: var(--cible);
+  padding: 0 var(--e-3);
+  font: inherit;
+}
+
+.connexion .bouton {
+  margin-top: var(--e-3);
+}

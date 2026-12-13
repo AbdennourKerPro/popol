@@ -23,6 +23,6 @@ export interface Conversation { id: string; title: string; messages: ChatMessage
 export interface Status {
   measure_count: number; text_count: number; index_ready: boolean; index_message: string | null;
   generation_available: boolean; consultation_mode: boolean; retrieval_mode: string; model: string;
-  web_search_enabled: boolean; web_available: boolean; provider?: string; beta_mode?: boolean;
+  web_search_enabled: boolean; web_available: boolean; provider?: string; beta_mode?: boolean; auth_mode?: 'links' | 'accounts';
   publics?: { id: string; label: string }[];
 }
