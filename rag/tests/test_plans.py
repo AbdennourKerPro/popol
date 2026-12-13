@@ -57,19 +57,25 @@ def test_book_counts_are_unchanged_and_plans_are_in_the_version(corpus):
     assert 'pl-' not in corpus.full_context()
 
 
-def test_an_identical_plan_measure_is_shown_in_the_book_wording(retriever, corpus):
-    plan = next(r for r in PLANS if 'equivalent_livre' in r)
-    chosen = retriever.select([[plan['id'], 'p1c01-ss01-m001']], count=4)
-    assert plan['id'] not in chosen and chosen[0] == plan['equivalent_livre']
+def test_a_measure_in_both_documents_is_shown_once_in_its_more_precise_wording(retriever, corpus):
+    for kept in ('livre', 'plan'):
+        plan = next(r for r in PLANS if r.get('version_retenue') == kept and corpus.preferred.get(r['equivalent_livre'], r['id']) in (r['id'], r['equivalent_livre']))
+        book = plan['equivalent_livre']
+        for ranking in ([plan['id'], 'p1c01-ss01-m001'], [book, 'p1c01-ss01-m001'], [plan['id'], book]):
+            chosen = retriever.select([ranking], count=4)
+            assert len({plan['id'], book} & set(chosen)) == 1
+            assert chosen[0] == corpus.preferred.get(plan['id'], corpus.preferred.get(book, plan['id']))
+    precise = next(r for r in PLANS if r.get('version_retenue') == 'plan')
+    assert corpus.preferred[precise['equivalent_livre']].startswith('pl-')
 
 
-def test_plans_leave_room_for_the_book(retriever):
+def test_plans_are_not_limited_unless_configured(retriever):
     plans = [r['id'] for r in PLANS if 'equivalent_livre' not in r][:12]
     book = ['p1c01-ss01-m001', 'p1c01-ss01-m002', 'p1c01-ss01-m003', 'p1c01-ss01-m004']
+    assert retriever.select([plans + book], count=8) == plans[:8]
+    retriever.settings = replace(retriever.settings, plan_share=0.5)
     chosen = retriever.select([plans + book], count=8)
     assert sum(i.startswith('pl-') for i in chosen) == 4 and set(book) <= set(chosen)
-    # Without book passages left, the plans fill the slots.
-    assert len(retriever.select([plans], count=8)) == 8
 
 
 def test_a_close_plan_measure_brings_the_book_measure(corpus):

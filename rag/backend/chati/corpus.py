@@ -26,6 +26,18 @@ class Corpus:
             self.enrichment_version = hashlib.sha256(content).hexdigest()
         if len(self.by_id) != len(self.rows):
             raise ValueError("Identifiants de sources dupliqués")
+        # The same measure in the book and in a plan: retrieval shows only the more precise
+        # wording (`version_retenue`, scripts/import_plans.py), the longest plan one if several.
+        self.preferred: dict[str, str] = {}
+        for row in sorted(self.rows, key=lambda r: len(r['texte'])):
+            book = row.get('equivalent_livre')
+            if book in self.by_id:
+                if row.get('version_retenue') == 'plan':
+                    self.preferred[book] = row['id']
+                else:
+                    self.preferred[row['id']] = book
+        for plan, book in list(self.preferred.items()):
+            self.preferred[plan] = self.preferred.get(book, book)
         # Optional audience annotations (scripts/sync_annotations.py). They only orient the
         # ranking for a declared profile, so they stay out of the corpus version.
         self.publics: dict[str, str] = {}
@@ -84,7 +96,7 @@ class Corpus:
             if identifier in self.by_id and identifier not in selected and len(selected) < limit:
                 selected.append(identifier)
         for identifier in ids:
-            # The book prevails: a plan measure close to a book measure comes after it.
+            # A plan measure close to a book measure comes with it: their details are combined.
             book = self.by_id.get(identifier, {}).get("mesure_du_livre")
             if book:
                 add(book)

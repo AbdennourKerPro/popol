@@ -47,8 +47,9 @@ class Settings:
     retrieval_count: int = int(os.environ.get("RETRIEVAL_COUNT", "12"))
     verify_absence: bool = os.environ.get("VERIFY_ABSENCE", "false").lower() == "true"
     keep_top: int = int(os.environ.get("RETRIEVAL_KEEP_TOP", "0"))
-    # Share of the retrieved passages that the thematic plans may take while book passages remain.
-    plan_share: float = float(os.environ.get("RETRIEVAL_PLAN_SHARE", "0.5"))
+    # Share of the retrieved passages that the thematic plans may take while book passages remain
+    # (1: no limit, the plans and the book agree).
+    plan_share: float = float(os.environ.get("RETRIEVAL_PLAN_SHARE", "1"))
     # Small bonus added to the fused score of retrieved measures that concern the declared profile.
     profile_boost: float = float(os.environ.get("PROFILE_BOOST", "0.005"))
     context_mode: str = os.environ.get("CONTEXT_MODE", "retrieval")

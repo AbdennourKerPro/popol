@@ -12,11 +12,12 @@ A plan has three moments, kept in `role`:
   items `sous_mesure`), prose paragraphs become `proposition` texts (many commitments are
   written as prose: « Nous rétablirons l’Observatoire de la laïcité »), boxes become `encart`.
 
-The book's measures prevail (the plans are complementary documents). Each plan measure is
-compared with the book: a near-identical measure gets `equivalent_livre` (retrieval then
-shows the book's wording only), a close one gets `mesure_du_livre` (the book's measure is
-sent alongside it, and the instructions say the book prevails). The close pairs are listed in
-plans-correspondances.json for human review.
+The plans and the book agree: the more precise wording is kept. Each plan measure is compared
+with the book: a near-identical measure gets `equivalent_livre` and `version_retenue` (`plan`
+when its text is more detailed, otherwise `livre`; retrieval then shows that version only), a
+close one gets `mesure_du_livre` (the book's measure is sent alongside it; the instructions
+combine their details and keep the book only on a flagrant contradiction). The pairs are listed
+in plans-correspondances.json for human review.
 
 IDs: pl-sante-c-t004 (constat), pl-sante-s-t002 (stratégie), pl-sante-m07-m003 (measure 3 of
 the 7th measure subsection), pl-sante-m07-t001 (text of that subsection).
@@ -139,7 +140,7 @@ def correspondences(plan_measures, book_measures):
                 for identifier in index[w]:
                     candidates[identifier] = candidates.get(identifier, 0) + 1
         best = (0.0, None)
-        for identifier, shared in sorted(candidates.items(), key=lambda x: -x[1])[:25]:
+        for identifier, shared in sorted(candidates.items(), key=lambda x: (-x[1], x[0]))[:25]:
             score = SequenceMatcher(None, ' '.join(words), ' '.join(book[identifier]), autojunk=False).ratio()
             best = max(best, (score, identifier))
         result[row['id']] = best
@@ -166,10 +167,17 @@ def main():
         score, identifier = pairs[row['id']]
         if score >= EQUIVALENT:
             row['equivalent_livre'] = identifier
+            book = book_by_id[identifier]
+            # The more precise wording: the plan's when it adds content words, unless the book measure
+            # announces sub-measures (its wording then only introduces them).
+            stems = lambda text: {w[:5] for w in plain(text) if len(w) > 2}
+            more = len(stems(row['texte']) - stems(book['texte'])) >= 2 and not book['sous_mesures_ids']
+            row['version_retenue'] = 'plan' if more else 'livre'
         elif score >= CLOSE:
             row['mesure_du_livre'] = identifier
         if score >= CLOSE:
             review.append({'score': round(score, 3), 'relation': 'equivalente' if score >= EQUIVALENT else 'proche',
+                           'version_retenue': row.get('version_retenue'),
                            'plan': row['id'], 'texte_plan': row['texte'], 'livre': identifier, 'texte_livre': book_by_id[identifier]['texte']})
     identifiers = [r['id'] for r in rows]
     if len(identifiers) != len(set(identifiers)) or set(identifiers) & set(book_by_id) or not all(r['texte'] for r in rows):
@@ -185,6 +193,7 @@ def main():
                'fichier_source_sha256': sha(plans_path), 'mesures_du_livre_sha256': hashlib.sha256(book_path.read_bytes()).hexdigest(),
                'plans': len(data['plans']), 'passages': len(rows), 'mesures': len(measures),
                'equivalentes_au_livre': sum('equivalent_livre' in r for r in measures),
+               'equivalentes_version_du_plan': sum(r.get('version_retenue') == 'plan' for r in measures),
                'proches_du_livre': sum('mesure_du_livre' in r for r in measures), 'par_plan': by_plan}
     (args.output / 'plans-report.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(summary, ensure_ascii=False, indent=2))

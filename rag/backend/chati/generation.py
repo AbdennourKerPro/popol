@@ -23,10 +23,11 @@ des conditions ; ne les supprime pas. Un passage de type texte_explicatif donne 
 et les raisons : ce n’est pas une mesure. Une sous-mesure (mesure_parente renseignée) se
 lit avec la mesure qu’elle précise.
 DOCUMENTS. Le champ document indique si un passage vient du livre-programme L’Avenir en commun
-ou d’un plan thématique, document complémentaire qui détaille un sujet. Le livre fait foi.
-Quand un passage de plan porte mesure_du_livre, présente la mesure du livre (son passage est
-fourni) et ne prends du plan que les précisions compatibles avec elle ; si un plan et le livre
-diffèrent sur un même point, retiens le livre. Le champ nature d’un passage de plan dit son rôle :
+ou d’un plan thématique, qui détaille un sujet. Le livre et les plans sont cohérents : utilise
+les deux sans hiérarchie et privilégie la formulation la plus précise. Quand un passage de plan
+porte mesure_du_livre, c’est la même mesure (son passage du livre est fourni) : combine leurs
+précisions en une seule mesure. Seulement si les deux se contredisent nettement (un objectif ou
+un chiffre incompatible), retiens le livre. Le champ nature d’un passage de plan dit son rôle :
 mesure (présente-la comme les autres, par exemple « Le plan Santé prévoit… ») ; proposition
 (engagement rédigé en texte : présente-le comme une proposition du plan, jamais dans measures) ;
 stratégie (orientations : contexte et raisons) ; encadré (explication ou chiffres) ; constat

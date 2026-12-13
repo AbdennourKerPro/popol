@@ -113,9 +113,9 @@ class Retriever:
         cap, keep = self.settings.per_subsection, self.settings.keep_top
         by_id = self.corpus.by_id
         group = lambda i: (by_id[i]['type'], by_id[i]['sous_section'])
-        # The book prevails: a plan measure identical to a book measure is shown in the book's
-        # wording, and the plans take at most `plan_share` of the slots while others remain.
-        rankings = [list(dict.fromkeys(by_id[i].get('equivalent_livre') or i for i in ranking)) for ranking in rankings]
+        # A measure present in the book and in a plan is shown once, in its more precise wording.
+        # `plan_share` (1 by default: no limit) can cap the plans' share while book passages remain.
+        rankings = [list(dict.fromkeys(self.corpus.preferred.get(i, i) for i in ranking)) for ranking in rankings]
         is_plan = lambda i: self.corpus.is_plan(by_id[i])
         plan_max = int(count * self.settings.plan_share)
         chosen, used = [], {}
