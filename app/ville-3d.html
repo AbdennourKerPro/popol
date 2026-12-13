@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="./src/essai/ville.css">
+<title>Le programme au quotidien · Ville 3D</title>
+</head>
+<body>
+<header>
+  <a href="./" aria-label="Retour à l’accueil">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+  </a>
+  <div><h1>Le programme au quotidien</h1><p>Choisis un bâtiment ou fais tourner la ville.</p></div>
+</header>
+<aside hidden aria-labelledby="titre">
+  <button aria-label="Retour à la ville">×</button>
+  <h2 id="titre"></h2>
+  <nav id="scenes" aria-label="Scènes"></nav>
+  <div aria-live="polite">
+    <h3></h3>
+    <blockquote></blockquote>
+    <small></small>
+    <a id="source" target="_blank" rel="noopener">Lire le programme ↗</a>
+  </div>
+  <h4>Poursuivre la balade</h4>
+  <nav id="voisins" aria-label="Lieux voisins"></nav>
+</aside>
+<footer aria-label="Commandes de la ville">
+  <button id="ensemble">Ensemble</button>
+  <button id="lieux">Les 12 lieux</button>
+  <button id="pause">Pause</button>
+  <a id="carte" href="./#quotidien">Carte 2D</a>
+</footer>
+<dialog aria-labelledby="menu-titre">
+  <button aria-label="Fermer">×</button>
+  <h2 id="menu-titre">Où veux-tu aller ?</h2>
+  <nav id="adresses"></nav>
+</dialog>
+<script type="module" src="./src/essai/ville.js"></script>
+</body></html>

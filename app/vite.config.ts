@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
+  build: { rollupOptions: { input: ['index.html', 'ville-3d.html'] } },
   server: { port: 5174 },
   // The set-aside estimations in legacy/ target the previous programme: not run.
   // design/*.test.mjs: checks of the shared design system (contrasts, guard-rails).
