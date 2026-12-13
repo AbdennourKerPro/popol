@@ -19,10 +19,13 @@ diag() {
 }
 trap diag EXIT
 p() { aws ssm get-parameter --region "$R" --name "/chati/$1" --with-decryption --query Parameter.Value --output text 2>/dev/null || true; }
-# Docker sur Amazon Linux n'embarque pas buildx : compose en a besoin pour construire.
-if ! docker buildx version >/dev/null 2>&1; then
-  V=$(curl -fsSL https://api.github.com/repos/docker/buildx/releases/latest | grep -m1 '"tag_name"' | cut -d'"' -f4)
-  curl -fSL "https://github.com/docker/buildx/releases/download/$V/buildx-$V.linux-arm64" -o /usr/local/lib/docker/cli-plugins/docker-buildx
+# Docker sur Amazon Linux embarque un buildx trop ancien : compose exige 0.17 ou plus pour construire.
+BUILDX_MIN=0.17.0; BUILDX_PIN=v0.19.3
+cur=$(docker buildx version 2>/dev/null | awk '{print $2}' | sed 's/^v//' | cut -d- -f1)
+if [ -z "$cur" ] || [ "$(printf '%s\n%s\n' "$BUILDX_MIN" "$cur" | sort -V | head -1)" != "$BUILDX_MIN" ]; then
+  echo "buildx ${cur:-absent} -> $BUILDX_PIN"
+  mkdir -p /usr/local/lib/docker/cli-plugins
+  curl -fSL "https://github.com/docker/buildx/releases/download/$BUILDX_PIN/buildx-$BUILDX_PIN.linux-arm64" -o /usr/local/lib/docker/cli-plugins/docker-buildx
   chmod +x /usr/local/lib/docker/cli-plugins/docker-buildx
 fi
 OPENAI=$(p OPENAI_API_KEY); GROQ=$(p GROQ_API_KEY); FB=$(p FIREBASE_SERVICE_ACCOUNT_JSON); FBP=$(p FIREBASE_PROJECT_ID); SS=$(p SESSION_SECRET)
