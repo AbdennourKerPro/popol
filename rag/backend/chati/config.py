@@ -47,6 +47,8 @@ class Settings:
     retrieval_count: int = int(os.environ.get("RETRIEVAL_COUNT", "12"))
     verify_absence: bool = os.environ.get("VERIFY_ABSENCE", "false").lower() == "true"
     keep_top: int = int(os.environ.get("RETRIEVAL_KEEP_TOP", "0"))
+    # Share of the retrieved passages that the thematic plans may take while book passages remain.
+    plan_share: float = float(os.environ.get("RETRIEVAL_PLAN_SHARE", "0.5"))
     # Small bonus added to the fused score of retrieved measures that concern the declared profile.
     profile_boost: float = float(os.environ.get("PROFILE_BOOST", "0.005"))
     context_mode: str = os.environ.get("CONTEXT_MODE", "retrieval")
@@ -104,6 +106,8 @@ class Settings:
             raise ValueError("CONTEXT_MODE doit valoir retrieval ou full")
         if not 1 <= self.retrieval_count <= 40:
             raise ValueError("RETRIEVAL_COUNT doit être compris entre 1 et 40")
+        if not 0 <= self.plan_share <= 1:
+            raise ValueError("RETRIEVAL_PLAN_SHARE doit être compris entre 0 et 1")
         if not 0 <= self.per_subsection <= 8:
             raise ValueError("RETRIEVAL_PER_SUBSECTION doit être compris entre 0 et 8")
         if self.concurrency < 1 or not 1 <= self.timeout <= 180:

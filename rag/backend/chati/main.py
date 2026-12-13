@@ -94,8 +94,10 @@ def create_app(settings: Settings | None = None):
     async def status():
         retriever = app.state.retriever
         return {'name': 'Chati', 'corpus_version': app.state.corpus.version,
-                'measure_count': sum(r['type'] == 'mesure' for r in app.state.corpus.rows),
-                'text_count': sum(r['type'] == 'texte_explicatif' for r in app.state.corpus.rows),
+                'measure_count': sum(r['type'] == 'mesure' and not app.state.corpus.is_plan(r) for r in app.state.corpus.rows),
+                'text_count': sum(r['type'] == 'texte_explicatif' and not app.state.corpus.is_plan(r) for r in app.state.corpus.rows),
+                'plan_count': len({r['plan'] for r in app.state.corpus.rows if app.state.corpus.is_plan(r)}),
+                'plan_measure_count': sum(r['type'] == 'mesure' and app.state.corpus.is_plan(r) for r in app.state.corpus.rows),
                 'retrieval_mode': settings.mode, 'provider': settings.llm_provider, 'beta_mode': settings.beta_mode, 'auth_mode': settings.auth_mode, 'index_enrichment': settings.index_enrichment, 'synonyms': settings.synonyms,
                 'query_planning': settings.query_planning, 'per_subsection': settings.per_subsection, 'verify_absence': settings.verify_absence, 'retrieval_count': settings.retrieval_count, 'context_mode': settings.context_mode, 'index_ready': retriever.ready,
                 'index_message': retriever.index_error, 'generation_available': bool(settings.provider_key),

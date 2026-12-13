@@ -11,7 +11,7 @@ CRITICAL = re.compile(r"\b(?:risques?|dangers?|inconv[ée]nients?|limites?|faibl
                       r"\befficace\s*\?|\bn['’]est-ce pas|\bce qu['’]en disent|\bopposition|\bcontest|\bpol[ée]mi|"
                       r"\btrop\s+(?:cher|co[uû]teu|[ée]lev[ée])|\bpourquoi pas\b|\bexemple|\bcompar",
                       re.IGNORECASE)
-IDENTIFIER = re.compile(r"\b(?:i\d|p\d(?:c\d{2})?)(?:-ss\d{2})?-[mt]\d{3}\b")
+IDENTIFIER = re.compile(r'\b(?:(?:i\d|p\d(?:c\d{2})?)(?:-ss\d{2})?|pl-[a-z]+-(?:[cs]|m\d{2}))-[mt]\d{3}\b')
 
 
 def suggest_followups(answer, rows=None, focus_measure_id=None):

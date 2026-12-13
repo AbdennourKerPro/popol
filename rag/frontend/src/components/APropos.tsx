@@ -14,11 +14,13 @@ export default function APropos({ status, onClose }: { status: Status | null; on
         <h2 id="info-title">Le programme,<br />simplement.</h2>
         <p>
           Chati vous aide à parcourir les mesures du programme, à comprendre leurs enjeux et les avantages attendus. Les
-          explications s’appuient sur le programme L’Avenir en commun, ses mesures et ses textes explicatifs.
+          explications s’appuient sur le programme L’Avenir en commun, ses mesures et ses textes explicatifs, ainsi que sur
+          ses plans thématiques, qui détaillent certains sujets. En cas de différence, le programme fait foi.
         </p>
         <div className="info-stat">
           <strong>{status?.measure_count ?? 1069}</strong><span>mesures</span>
           <strong>{status?.text_count ?? 140}</strong><span>textes explicatifs</span>
+          {!!status?.plan_count && <><strong>{status.plan_count}</strong><span>plans thématiques</span></>}
         </div>
         <p className="info-mode">{mode}{status?.retrieval_mode === 'lexical' && ' La recherche actuelle utilise les mots-clés du texte.'}</p>
         <p className="info-small">

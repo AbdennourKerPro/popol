@@ -315,7 +315,8 @@ def test_full_context_is_complete_stable_and_grouped(corpus):
     text = corpus.full_context()
     assert text == corpus.full_context()
     lines = {line.split(' ', 1)[0]: line.split(' ', 1)[1] for line in text.splitlines() if line[:1] in 'ip' and line[1:2].isdigit()}
-    assert set(lines) == set(corpus.by_id)
+    # The thematic plans are retrieval-only: the full context is the book.
+    assert set(lines) == {r['id'] for r in corpus.rows if not corpus.is_plan(r)}
     assert all(lines[i] == corpus.by_id[i]['texte'] for i in lines)
     assert text.count('## ' + corpus.by_id['p3c01-ss07-m001']['sous_section']) == 2  # one group of measures, one of texts
 

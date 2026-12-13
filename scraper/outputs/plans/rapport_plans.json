@@ -1,0 +1,155 @@
+{
+  "plans_attendus": 12,
+  "plans_extraits": 12,
+  "plans": [
+    {
+      "slug": "ruralite",
+      "titre": "Comment nous allons garantir l’égalité pour des ruralités où il fait bon vivre",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/10/plan_RURALITE_web.pdf",
+      "parties": [
+        "constat : I. Entre vision fantasmée et délaissement : les ruralités à l’épreuve de l’abandon",
+        "strategie : II. Notre stratégie : reconstruire l’autonomie et garantir l’égalité des populations",
+        "mesures : III. Comment nous allons garantir l’égalité pour des ruralités où il fait bon vivre"
+      ]
+    },
+    {
+      "slug": "esr",
+      "titre": "Comment nous allons refonder l’enseignement supérieur, la recherche et la formation continue",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/10/plan_ESR_lowres.pdf",
+      "parties": [
+        "constat : Les universités, la recherche et la formation tout au long de la vie, malades du néolibéralisme",
+        "strategie : Notre stratégie : comment nous allons reconstruire un service public de l’enseignement supérieur et de la recherche",
+        "mesures : Comment nous allons refonder l’enseignement supérieur, la recherche et la formation continue",
+        "mesures : Nos mesures pour refonder le service public de l’enseignement supérieur, de la recherche et de la formation continue"
+      ]
+    },
+    {
+      "slug": "sante",
+      "titre": "Comment nous allons reconstruire notre système de santé",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/11/plan_SANTE_lowres.pdf",
+      "parties": [
+        "constat : 1. Emmanuel Macron : le fossoyeur de notre système de santé",
+        "strategie : 2. Notre stratégie pour faire de la santé un bien commun et vaincre les maladies écologiques",
+        "mesures : 3. Comment nous allons reconstruire notre système de santé"
+      ]
+    },
+    {
+      "slug": "pauvrete",
+      "titre": "Comment nous allons abolir la pauvreté",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ABOLIR-LA-PAUVRETE.pdf",
+      "parties": [
+        "constat : I. Deux quinquennats d’inégalités et de mépris",
+        "strategie : II. Notre stratégie pour répondre à l’urgence sociale",
+        "mesures : III. Comment nous allons abolir la pauvreté"
+      ]
+    },
+    {
+      "slug": "enfance",
+      "titre": "Comment nous allons garantir les droits des enfants",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ENFANCE_ST.pdf",
+      "parties": [
+        "constat : I. Grandir en macronie : entre violences et surenchère autoritaire",
+        "strategie : II. Notre stratégie : construire une République à hauteur d’enfants",
+        "mesures : III. Comment nous allons garantir les droits des enfants"
+      ]
+    },
+    {
+      "slug": "mer",
+      "titre": "Comment nous allons redonner à la mer le goût du futur",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-MER_ST.pdf",
+      "parties": [
+        "constat : I. La mer en macronie : entre saccage et oubli",
+        "strategie : II. Notre stratégie : une politique maritime intégrée",
+        "mesures : III. Comment nous allons redonner à la mer le goût du futur"
+      ]
+    },
+    {
+      "slug": "feminisme",
+      "titre": "Comment nous allons construire une société féministe et émancipatrice",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-CONSTRUIRE-UNE-SOCIETE-FEMINISTE-ET-EMANCIPATRICE.pdf",
+      "parties": [
+        "constat : I. La domination patriarcale comme violence systémique",
+        "strategie : II. Notre stratégie : l’égalité réelle, ici et maintenant !",
+        "mesures : III. Comment nous allons construire une société féministe et émancipatrice"
+      ]
+    },
+    {
+      "slug": "handicap",
+      "titre": "Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-HANDICAP_ST.pdf",
+      "parties": [
+        "constat : I. Une société qui continue d’organiser l’exclusion",
+        "strategie : II. Notre stratégie : l’autonomie et l’égalité",
+        "mesures : III. Nos mesures pour lever les obstacles à l’accès aux droits et en finir avec le validisme"
+      ]
+    },
+    {
+      "slug": "eau",
+      "titre": "Comment nous allons faire de l’eau un bien commun",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/12/plan_EAU_web.pdf",
+      "parties": [
+        "constat : 1. L’eau, un bien commun sacrifié",
+        "strategie : 2. Notre stratégie pour faire face au dérèglement du cycle de l’eau, dont dépend la vie",
+        "mesures : 3. Comment nous allons faire de l’eau un bien commun"
+      ]
+    },
+    {
+      "slug": "condition-animale",
+      "titre": "Comment nous allons en finir avec la maltraitance animale",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-CONDITION-ANIMAL_version-web.pdf",
+      "parties": [
+        "constat : I. Les animaux en macronie, entre ressources et dommages collatéraux",
+        "strategie : II. Notre stratégie pour protéger tous les animaux",
+        "mesures : III. Comment nous allons en finir avec la maltraitance animale"
+      ]
+    },
+    {
+      "slug": "laicite",
+      "titre": "Comment nous allons remettre la laïcité au service de l’émancipation",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN_THEMATIQUE_LAICITE_Version-Web.pdf",
+      "parties": [
+        "constat : I. La laïcité est un outil pour la liberté et l’unité du peuple",
+        "strategie : II. Notre stratégie : la République Laïque émancipatrice",
+        "mesures : III. Nos mesures pour une république laïque"
+      ]
+    },
+    {
+      "slug": "outre-mer",
+      "titre": "Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain",
+      "pdf": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_ST_web.pdf",
+      "parties": [
+        "constat : I. Les dits Outre-mer entre colonies et territoires abandonnés de la République",
+        "strategie : II. Notre stratégie pour mettre fin à la rupture d’égalité entre les dits Outre-mer et l’Hexagone",
+        "mesures : III. Comment nous allons faire des dits Outre-mer les avant-postes du progrès humain"
+      ]
+    }
+  ],
+  "blocs_par_type": {
+    "titre": 216,
+    "paragraphe": 650,
+    "liste": 222,
+    "encart": 11
+  },
+  "elements_de_liste_des_parties_mesures": {
+    "ruralite": 82,
+    "esr": 47,
+    "sante": 126,
+    "pauvrete": 32,
+    "enfance": 104,
+    "mer": 141,
+    "feminisme": 95,
+    "handicap": 48,
+    "eau": 51,
+    "condition-animale": 119,
+    "laicite": 7,
+    "outre-mer": 167
+  },
+  "erreurs_reseau": {},
+  "erreurs_structure": {},
+  "avertissements": {
+    "https://melenchon2027.fr/programme/plans-thematiques/handicap/": [
+      "Ignoré avant le premier h2 : Versions audio et FALC à venir"
+    ]
+  },
+  "extraction_complete": true
+}

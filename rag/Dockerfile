@@ -19,7 +19,8 @@ RUN pip install --no-cache-dir -r backend/requirements.lock \
     && mkdir -p /app/runtime/index && chown -R chati:chati /app/runtime
 COPY backend/chati /app/backend/chati
 COPY data/programme/mesures.jsonl data/programme/textes.jsonl data/programme/enrichment.jsonl \
-     data/programme/answers.jsonl data/programme/annotations.jsonl data/programme/publics.json /app/data/programme/
+     data/programme/answers.jsonl data/programme/annotations.jsonl data/programme/publics.json \
+     data/programme/plans.jsonl /app/data/programme/
 # Local multilingual embeddings (no API, no key): the model and the search index are built once,
 # at image build time, so that the server starts without downloading anything.
 RUN EMBEDDING_PROVIDER=local INDEX_DIR=/app/index-local PYTHONPATH=/app/backend python -m chati.index \
